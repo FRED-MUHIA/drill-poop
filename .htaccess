@@ -1,0 +1,10 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Redirect /public/ requests to root (remove public from URL)
+    RewriteCond %{THE_REQUEST} /public/(\S*) [NC]
+    RewriteRule ^ /%1 [L,R=301,NE]
+
+    # Rewrite all other requests to the public directory
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
