@@ -1,0 +1,125 @@
+@extends('layouts.app')
+
+@section('title', 'Shop Tools & Essentials | Drillpop')
+
+@section('content')
+<main class="page-shell shop-page">
+    <section class="shop-hero" data-reveal>
+        <div class="container shop-hero-grid">
+            <div class="shop-hero-copy">
+                <span class="shop-eyebrow">Tools selected by tradespeople</span>
+                <h1>Good work starts with<br><em>the right tools.</em></h1>
+                <p>Reliable tools and workshop essentials chosen by the same team that uses them on the job.</p>
+                <a class="shop-hero-action" href="#catalog">Shop the collection <i class="fa-solid fa-arrow-down"></i></a>
+                <div class="shop-perks" aria-label="Shopping benefits">
+                    <span><i class="fa-solid fa-truck-fast"></i> Fast delivery</span>
+                    <span><i class="fa-solid fa-rotate-left"></i> 30-day returns</span>
+                    <span><i class="fa-solid fa-shield-halved"></i> 1-year cover</span>
+                </div>
+            </div>
+            @php
+                $shopSlides = [
+                    ['image' => asset('images/slides/shop-power-tools.png'), 'alt' => 'Professional power tools', 'price' => '$89'],
+                    ['image' => asset('images/slides/shop-drill.png'), 'alt' => 'Cordless drill ready for use', 'price' => '$129'],
+                    ['image' => asset('images/slides/shop-toolkit.png'), 'alt' => 'Professional hand tool collection', 'price' => '$54'],
+                ];
+            @endphp
+            <div class="shop-hero-visual image-slider shop-image-slider" data-image-slider data-interval="4000" aria-label="Featured shop products">
+                <div class="shop-hero-orbit"></div>
+                <div class="slider-track">
+                    @foreach ($shopSlides as $index => $slide)
+                        <img src="{{ $slide['image'] }}" alt="{{ $slide['alt'] }}" class="image-slide {{ $index === 0 ? 'active' : '' }}" data-slide data-slide-price="{{ $slide['price'] }}" aria-hidden="{{ $index === 0 ? 'false' : 'true' }}">
+                    @endforeach
+                </div>
+                <div class="slider-dots" aria-label="Choose a featured product">
+                    @foreach ($shopSlides as $index => $slide)
+                        <button type="button" class="{{ $index === 0 ? 'active' : '' }}" data-slider-dot aria-label="Show product {{ $index + 1 }}" aria-current="{{ $index === 0 ? 'true' : 'false' }}"></button>
+                    @endforeach
+                </div>
+                <div class="hero-price-tag"><small>Featured from</small><strong data-slider-price>$89</strong></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="shop-catalog" id="catalog">
+        <div class="container">
+            <div class="catalog-heading" data-reveal>
+                <div>
+                    <span class="shop-eyebrow dark">Built to get it done</span>
+                    <h2>Shop our essentials</h2>
+                </div>
+                <p>Professional quality without the trade counter guesswork.</p>
+            </div>
+
+            <form class="shop-toolbar" method="GET" action="{{ route('shop') }}" data-reveal>
+                <div class="category-tabs" aria-label="Product categories">
+                    <a class="{{ $activeCategory === '' ? 'active' : '' }}" href="{{ route('shop', array_filter(['q' => $search])) }}">All tools</a>
+                    @foreach ($categories as $slug => $category)
+                        <a class="{{ $activeCategory === $slug ? 'active' : '' }}" href="{{ route('shop', array_filter(['category' => $slug, 'q' => $search])) }}">{{ $category }}</a>
+                    @endforeach
+                </div>
+                <label class="product-search">
+                    <span class="sr-only">Search products</span>
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" name="q" value="{{ $search }}" placeholder="Search products">
+                    @if ($activeCategory)
+                        <input type="hidden" name="category" value="{{ $activeCategory }}">
+                    @endif
+                </label>
+            </form>
+
+            @if ($products->isEmpty())
+                <div class="shop-empty" data-reveal>
+                    <i class="fa-solid fa-toolbox"></i>
+                    <h2>No tools found</h2>
+                    <p>Try a different search or browse the complete collection.</p>
+                    <a href="{{ route('shop') }}">View all products</a>
+                </div>
+            @else
+                <div class="product-grid" data-reveal>
+                    @foreach ($products as $product)
+                        @php($cartProduct = ['slug' => $product['slug'], 'name' => $product['name'], 'price' => $product['price'], 'image' => $product['image']])
+                        <article class="product-card">
+                            <a class="product-image" href="{{ route('products.show', $product['slug']) }}">
+                                @if ($product['badge'])
+                                    <span class="product-badge">{{ $product['badge'] }}</span>
+                                @endif
+                                <img src="{{ $product['image'] }}" alt="{{ $product['name'] }}" loading="lazy">
+                                <span class="product-view">View product <i class="fa-solid fa-arrow-right"></i></span>
+                            </a>
+                            <div class="product-card-body">
+                                <span class="product-category">{{ $product['category'] }}</span>
+                                <h3><a href="{{ route('products.show', $product['slug']) }}">{{ $product['name'] }}</a></h3>
+                                <div class="product-rating" aria-label="Rated {{ $product['rating'] }} out of 5">
+                                    <span>★★★★★</span> {{ $product['rating'] }} <small>({{ $product['reviews'] }})</small>
+                                </div>
+                                <div class="product-card-foot">
+                                    <p class="product-price">
+                                        ${{ number_format($product['price'], 2) }}
+                                        @if ($product['old_price'])<del>${{ number_format($product['old_price'], 2) }}</del>@endif
+                                    </p>
+                                    <button class="add-to-cart" type="button" aria-label="Add {{ $product['name'] }} to cart"
+                                        data-product="{{ json_encode($cartProduct) }}">
+                                        <i class="fa-solid fa-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
+            @endif
+        </div>
+    </section>
+
+    <section class="shop-support" data-reveal>
+        <div class="container shop-support-inner">
+            <div>
+                <span class="shop-eyebrow">Need a little help?</span>
+                <h2>Ask someone who uses the tools.</h2>
+                <p>Our repair team can help you choose the right kit for the job.</p>
+            </div>
+            <a href="{{ route('contact') }}">Talk to an expert <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+    </section>
+</main>
+@endsection

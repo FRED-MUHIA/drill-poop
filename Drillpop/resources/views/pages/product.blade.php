@@ -1,0 +1,93 @@
+@extends('layouts.app')
+
+@section('title', $product['name'].' | Drillpop Shop')
+
+@section('content')
+@php($cartProduct = ['slug' => $product['slug'], 'name' => $product['name'], 'price' => $product['price'], 'image' => $product['image']])
+<main class="page-shell product-detail-page">
+    <nav class="product-breadcrumb" aria-label="Breadcrumb">
+        <div class="container">
+            <a href="{{ route('home') }}">Home</a><i class="fa-solid fa-chevron-right"></i>
+            <a href="{{ route('shop') }}">Shop</a><i class="fa-solid fa-chevron-right"></i>
+            <span>{{ $product['name'] }}</span>
+        </div>
+    </nav>
+
+    <section class="product-detail-section" data-reveal>
+        <div class="container product-detail-grid">
+            <div class="product-gallery">
+                @if ($product['badge'])<span class="product-badge">{{ $product['badge'] }}</span>@endif
+                <img src="{{ $product['image'] }}" alt="{{ $product['name'] }}">
+            </div>
+            <div class="product-info">
+                <span class="product-category">{{ $product['category'] }}</span>
+                <h1>{{ $product['name'] }}</h1>
+                <div class="product-rating detail-rating" aria-label="Rated {{ $product['rating'] }} out of 5">
+                    <span>★★★★★</span> <strong>{{ $product['rating'] }}</strong> <small>{{ $product['reviews'] }} verified reviews</small>
+                </div>
+                <p class="detail-price">${{ number_format($product['price'], 2) }} @if ($product['old_price'])<del>${{ number_format($product['old_price'], 2) }}</del>@endif</p>
+                <p class="product-description">{{ $product['description'] }}</p>
+
+                <ul class="product-features">
+                    @foreach ($product['features'] as $feature)
+                        <li><i class="fa-solid fa-check"></i>{{ $feature }}</li>
+                    @endforeach
+                </ul>
+
+                <div class="product-purchase">
+                    <label class="quantity-control">
+                        <span>Quantity</span>
+                        <select id="productQuantity">
+                            @for ($quantity = 1; $quantity <= min(8, $product['stock']); $quantity++)
+                                <option value="{{ $quantity }}">{{ $quantity }}</option>
+                            @endfor
+                        </select>
+                    </label>
+                    <button class="detail-add-to-cart add-to-cart" type="button"
+                        data-quantity-source="productQuantity"
+                        data-product="{{ json_encode($cartProduct) }}">
+                        <i class="fa-solid fa-bag-shopping"></i> Add to cart
+                    </button>
+                </div>
+                <p class="stock-note"><i class="fa-solid fa-circle-check"></i> In stock — {{ $product['stock'] }} ready to dispatch</p>
+
+                <div class="detail-assurances">
+                    <span><i class="fa-solid fa-truck-fast"></i><strong>Fast delivery</strong><small>Tracked to your door</small></span>
+                    <span><i class="fa-solid fa-rotate-left"></i><strong>Easy returns</strong><small>30-day return window</small></span>
+                    <span><i class="fa-solid fa-shield-halved"></i><strong>1-year cover</strong><small>Drillpop guarantee</small></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    @if ($relatedProducts->isNotEmpty())
+        <section class="related-products" data-reveal>
+            <div class="container">
+                <div class="catalog-heading">
+                    <div><span class="shop-eyebrow dark">More to explore</span><h2>Related products</h2></div>
+                    <a href="{{ route('shop', ['category' => $product['category_slug']]) }}">View category <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="product-grid compact-grid">
+                    @foreach ($relatedProducts as $related)
+                        @php($relatedCartProduct = ['slug' => $related['slug'], 'name' => $related['name'], 'price' => $related['price'], 'image' => $related['image']])
+                        <article class="product-card">
+                            <a class="product-image" href="{{ route('products.show', $related['slug']) }}">
+                                <img src="{{ $related['image'] }}" alt="{{ $related['name'] }}" loading="lazy">
+                            </a>
+                            <div class="product-card-body">
+                                <span class="product-category">{{ $related['category'] }}</span>
+                                <h3><a href="{{ route('products.show', $related['slug']) }}">{{ $related['name'] }}</a></h3>
+                                <div class="product-card-foot">
+                                    <p class="product-price">${{ number_format($related['price'], 2) }}</p>
+                                    <button class="add-to-cart" type="button" aria-label="Add {{ $related['name'] }} to cart"
+                                        data-product="{{ json_encode($relatedCartProduct) }}"><i class="fa-solid fa-plus"></i></button>
+                                </div>
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+</main>
+@endsection

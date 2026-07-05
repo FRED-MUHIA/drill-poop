@@ -1,0 +1,17 @@
+@extends('layouts.admin')
+@section('title', $invoice->invoice_number)
+@section('page-title', 'Invoice '.$invoice->invoice_number)
+
+@section('content')
+<div class="admin-heading no-print"><div><h2>{{ $invoice->invoice_number }}</h2><p>Created {{ $invoice->created_at->format('M d, Y \a\t g:i A') }}</p></div><div class="heading-actions"><button class="admin-secondary" type="button" onclick="window.print()"><i class="fa-solid fa-print"></i> Print</button>@if($invoice->balance > 0)<a class="admin-primary" href="{{ route('admin.receipts.create', ['invoice' => $invoice->id]) }}"><i class="fa-solid fa-receipt"></i> Record payment</a>@endif</div></div>
+
+<article class="financial-document invoice-document">
+    <header class="document-head"><div class="document-brand"><span><i class="fa-solid fa-screwdriver-wrench"></i></span><div><strong>DRILLPOP</strong><small>SOLUTIONS</small></div></div><div class="document-title"><span class="status {{ $invoice->status }}">{{ ucfirst($invoice->status) }}</span><h1>INVOICE</h1><strong>{{ $invoice->invoice_number }}</strong></div></header>
+    <div class="document-meta"><section><small>Bill to</small><h3>{{ $invoice->customer_name }}</h3>@if($invoice->customer_address)<p>{!! nl2br(e($invoice->customer_address)) !!}</p>@endif<p>{{ $invoice->customer_email }}@if($invoice->customer_email && $invoice->customer_phone)<br>@endif{{ $invoice->customer_phone }}</p></section><section><dl><div><dt>Issue date</dt><dd>{{ $invoice->issue_date->format('F d, Y') }}</dd></div><div><dt>Due date</dt><dd>{{ $invoice->due_date?->format('F d, Y') ?? 'On receipt' }}</dd></div><div><dt>Created by</dt><dd>{{ $invoice->creator?->name ?? 'Drillpop Admin' }}</dd></div></dl></section></div>
+    <table class="document-table"><thead><tr><th>Description</th><th>Quantity</th><th>Unit price</th><th>Amount</th></tr></thead><tbody>@foreach($invoice->items as $item)<tr><td>{{ $item->description }}</td><td>{{ number_format($item->quantity, 2) }}</td><td>${{ number_format($item->unit_price, 2) }}</td><td>${{ number_format($item->total, 2) }}</td></tr>@endforeach</tbody></table>
+    <div class="document-bottom"><div>@if($invoice->notes)<small>Notes</small><p>{{ $invoice->notes }}</p>@endif</div><dl class="document-totals"><div><dt>Subtotal</dt><dd>${{ number_format($invoice->subtotal, 2) }}</dd></div><div><dt>Tax ({{ number_format($invoice->tax_rate, 2) }}%)</dt><dd>${{ number_format($invoice->tax_amount, 2) }}</dd></div><div class="grand-total"><dt>Total</dt><dd>${{ number_format($invoice->total, 2) }}</dd></div><div><dt>Paid</dt><dd>${{ number_format($invoice->paid_amount, 2) }}</dd></div><div class="balance-total"><dt>Balance due</dt><dd>${{ number_format($invoice->balance, 2) }}</dd></div></dl></div>
+    <footer class="document-footer"><p>Thank you for choosing Drillpop Solutions.</p><span>info@drillpop.com · 1-800-456-7890</span></footer>
+</article>
+
+@if($invoice->receipts->isNotEmpty())<section class="admin-panel payment-history no-print"><div class="panel-head"><div><h3>Payment history</h3></div></div>@foreach($invoice->receipts as $receipt)<a href="{{ route('admin.receipts.show', $receipt) }}"><span>{{ $receipt->receipt_date->format('M d, Y') }}</span><strong>{{ $receipt->receipt_number }}</strong><em>{{ ucwords(str_replace('_', ' ', $receipt->payment_method)) }}</em><b>${{ number_format($receipt->amount, 2) }}</b></a>@endforeach</section>@endif
+@endsection
