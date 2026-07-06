@@ -19,9 +19,9 @@
             </div>
             @php
                 $shopSlides = [
-                    ['image' => asset('images/slides/shop-power-tools.png'), 'alt' => 'Professional power tools', 'price' => 'KSH 89'],
-                    ['image' => asset('images/slides/shop-drill.png'), 'alt' => 'Cordless drill ready for use', 'price' => 'KSH 129'],
-                    ['image' => asset('images/slides/shop-toolkit.png'), 'alt' => 'Professional hand tool collection', 'price' => 'KSH 54'],
+                    ['image' => asset(App\Models\ContentBlock::get('shop_slide_1_image', 'images/slides/shop-power-tools.png')), 'alt' => App\Models\ContentBlock::get('shop_slide_1_alt', 'Professional power tools'), 'price' => App\Models\ContentBlock::get('shop_slide_1_price', 'KSH 89')],
+                    ['image' => asset(App\Models\ContentBlock::get('shop_slide_2_image', 'images/slides/shop-drill.png')), 'alt' => App\Models\ContentBlock::get('shop_slide_2_alt', 'Cordless drill ready for use'), 'price' => App\Models\ContentBlock::get('shop_slide_2_price', 'KSH 129')],
+                    ['image' => asset(App\Models\ContentBlock::get('shop_slide_3_image', 'images/slides/shop-toolkit.png')), 'alt' => App\Models\ContentBlock::get('shop_slide_3_alt', 'Professional hand tool collection'), 'price' => App\Models\ContentBlock::get('shop_slide_3_price', 'KSH 54')],
                 ];
             @endphp
             <div class="shop-hero-visual image-slider shop-image-slider" data-image-slider data-interval="4000" aria-label="Featured shop products">

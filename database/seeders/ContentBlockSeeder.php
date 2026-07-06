@@ -49,6 +49,12 @@ class ContentBlockSeeder extends Seeder
         ['home_hero_text', 'Home — Hero Text', 'home', 'textarea', 'Since we started, we have worked hard to earn a reputation for dependable service, quality repairs, and honest communication.'],
         ['home_hero_btn', 'Home — Hero Button', 'home', 'text', 'View All Services'],
         ['home_hero_btn_url', 'Home — Hero Button URL', 'home', 'text', '/services'],
+        ['home_hero_slide_1_image', 'Home — Hero Slide 1 Image', 'home', 'text', 'images/slides/home-electrician.png'],
+        ['home_hero_slide_1_alt', 'Home — Hero Slide 1 Alt Text', 'home', 'text', 'Electrician ready for a home service visit'],
+        ['home_hero_slide_2_image', 'Home — Hero Slide 2 Image', 'home', 'text', 'images/slides/home-painter.png'],
+        ['home_hero_slide_2_alt', 'Home — Hero Slide 2 Alt Text', 'home', 'text', 'Professional painter working in a home'],
+        ['home_hero_slide_3_image', 'Home — Hero Slide 3 Image', 'home', 'text', 'images/slides/home-technician.png'],
+        ['home_hero_slide_3_alt', 'Home — Hero Slide 3 Alt Text', 'home', 'text', 'Home maintenance technician at work'],
 
         // ─── Homepage — Appointment Form ────────────────────────
         ['home_appointment_title', 'Home — Appointment Title', 'home', 'text', 'Schedule an Appointment'],
@@ -223,6 +229,15 @@ class ContentBlockSeeder extends Seeder
         ['shop_catalog_subtitle', 'Shop — Catalog Subtitle', 'shop', 'text', 'Shop our essentials'],
         ['shop_support_title', 'Shop — Support Title', 'shop', 'text', 'Need a little help?'],
         ['shop_support_text', 'Shop — Support Text', 'shop', 'textarea', 'Ask someone who uses the tools.'],
+        ['shop_slide_1_image', 'Shop — Slide 1 Image', 'shop', 'text', 'images/slides/shop-power-tools.png'],
+        ['shop_slide_1_alt', 'Shop — Slide 1 Alt Text', 'shop', 'text', 'Professional power tools'],
+        ['shop_slide_1_price', 'Shop — Slide 1 Price', 'shop', 'text', 'KSH 89'],
+        ['shop_slide_2_image', 'Shop — Slide 2 Image', 'shop', 'text', 'images/slides/shop-drill.png'],
+        ['shop_slide_2_alt', 'Shop — Slide 2 Alt Text', 'shop', 'text', 'Cordless drill ready for use'],
+        ['shop_slide_2_price', 'Shop — Slide 2 Price', 'shop', 'text', 'KSH 129'],
+        ['shop_slide_3_image', 'Shop — Slide 3 Image', 'shop', 'text', 'images/slides/shop-toolkit.png'],
+        ['shop_slide_3_alt', 'Shop — Slide 3 Alt Text', 'shop', 'text', 'Professional hand tool collection'],
+        ['shop_slide_3_price', 'Shop — Slide 3 Price', 'shop', 'text', 'KSH 54'],
 
         // ─── Footer ─────────────────────────────────────────────
         ['footer_newsletter_label', 'Footer — Newsletter Label', 'footer', 'text', 'Subscribe to our newsletter'],

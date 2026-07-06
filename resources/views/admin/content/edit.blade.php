@@ -21,6 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelectorAll('.image-block').forEach(block => {
         const fileInput = block.querySelector('.image-file-input');
+        const urlInput = block.querySelector('.image-url-input');
         const preview = block.querySelector('.image-preview');
         if (fileInput) {
             fileInput.addEventListener('change', () => {
@@ -29,7 +30,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     const reader = new FileReader();
                     reader.onload = e => { preview.src = e.target.result; preview.style.display = 'block'; };
                     reader.readAsDataURL(file);
+                    if (urlInput) urlInput.value = '';
                 }
+            });
+        }
+        if (urlInput) {
+            urlInput.addEventListener('input', () => {
+                if (urlInput.value && fileInput) fileInput.value = '';
             });
         }
     });
@@ -72,6 +79,10 @@ document.addEventListener('DOMContentLoaded', () => {
                                 <i class="fa-solid fa-upload"></i><span>Upload image</span>
                                 <input class="image-file-input" type="file" name="blocks[{{ $block->id }}][file]" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/x-icon,image/vnd.microsoft.icon">
                             </label>
+                            <div style="padding:0 20px;margin-bottom:10px">
+                                <small style="color:var(--muted)">Or paste an image URL:</small>
+                                <input class="image-url-input" type="url" name="blocks[{{ $block->id }}][value]" value="{{ old("blocks.{$block->id}.value", $block->value) }}" placeholder="https://...">
+                            </div>
                             @if($block->value)
                                 <label class="toggle-field" style="margin:0 20px;padding:10px 0 0">
                                     <input type="checkbox" name="blocks[{{ $block->id }}][remove_image]" value="1">
