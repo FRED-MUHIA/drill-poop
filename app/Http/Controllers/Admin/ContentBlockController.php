@@ -53,8 +53,6 @@ class ContentBlockController extends Controller
                         Storage::disk('public')->delete($value);
                     }
                     $value = '';
-                } elseif (isset($data['value']) && $data['value'] !== '') {
-                    $value = $data['value'];
                 }
             } else {
                 $value = $data['value'] ?? $value;
