@@ -18,12 +18,16 @@ class HomeController extends Controller
         $projects = $this->projects();
         $testimonials = $this->testimonials();
 
-        $content = ContentBlock::where('page', 'home')
-            ->where('is_active', true)
-            ->orderBy('sort_order')
-            ->get()
-            ->keyBy('key')
-            ->map(fn ($block) => $block->value);
+        if (Schema::hasTable('content_blocks')) {
+            $content = ContentBlock::where('page', 'home')
+                ->where('is_active', true)
+                ->orderBy('sort_order')
+                ->get()
+                ->keyBy('key')
+                ->map(fn ($block) => $block->value);
+        } else {
+            $content = collect();
+        }
 
         return view('home', compact('services', 'projects', 'testimonials', 'content'));
     }

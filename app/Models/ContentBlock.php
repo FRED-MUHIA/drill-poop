@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Schema;
 
 class ContentBlock extends Model
 {
@@ -21,6 +22,10 @@ class ContentBlock extends Model
 
     public static function get(string $key, string $default = ''): string
     {
+        if (! Schema::hasTable('content_blocks')) {
+            return $default;
+        }
+
         return Cache::rememberForever("content_block.{$key}", function () use ($key, $default) {
             return static::where('key', $key)
                 ->where('is_active', true)
