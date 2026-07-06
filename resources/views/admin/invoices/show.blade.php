@@ -15,7 +15,7 @@
 
 @if($invoice->receipts->isNotEmpty())<section class="admin-panel payment-history no-print"><div class="panel-head"><div><h3>Payment history</h3></div></div>@foreach($invoice->receipts as $receipt)<a href="{{ route('admin.receipts.show', $receipt) }}"><span>{{ $receipt->receipt_date->format('M d, Y') }}</span><strong>{{ $receipt->receipt_number }}</strong><em>{{ ucwords(str_replace('_', ' ', $receipt->payment_method)) }}</em><b>KSH {{ number_format($receipt->amount, 2) }}</b></a>@endforeach</section>@endif
 
-<section class="admin-panel no-print" style="margin-top:24px">
+@if($invoice->verification_code)<section class="admin-panel no-print" style="margin-top:24px">
     <div class="panel-head"><div><h3>Verification &amp; sharing</h3></div></div>
     <div class="form-grid two" style="margin:16px">
         <div>
@@ -35,5 +35,5 @@
             <a class="admin-primary small" href="{{ route('invoice.download', $invoice) }}" style="display:inline-flex"><i class="fa-solid fa-file-pdf"></i> Download invoice</a>
         </div>
     </div>
-</section>
+</section>@endif
 @endsection
