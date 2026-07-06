@@ -3,19 +3,17 @@
 namespace App\Http\Controllers;
 
 use App\Models\Invoice;
-use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\View\View;
 
 class InvoiceDownloadController extends Controller
 {
-    public function download(Invoice $invoice)
+    public function download(Invoice $invoice): View
     {
         $invoice->load(['items', 'receipts', 'creator']);
 
-        $pdf = Pdf::loadView('pdf.invoice', [
+        return view('pdf.invoice', [
             'invoice' => $invoice,
             'currency' => 'KSH',
         ]);
-
-        return $pdf->download("{$invoice->invoice_number}.pdf");
     }
 }
