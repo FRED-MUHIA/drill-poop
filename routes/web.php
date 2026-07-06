@@ -2,9 +2,12 @@
 
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\InvoiceDownloadController;
+use App\Http\Controllers\InvoiceVerifyController;
 use App\Http\Controllers\ShopController;
 use App\Http\Controllers\Admin\AuthController as AdminAuthController;
 use App\Http\Controllers\Admin\ContentBlockController as AdminContentBlockController;
+use App\Http\Controllers\Admin\CustomerController as AdminCustomerController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\InvoiceController as AdminInvoiceController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
@@ -29,6 +32,9 @@ Route::get('/shop', [ShopController::class, 'index'])->name('shop');
 Route::get('/shop/{slug}', [ShopController::class, 'show'])->name('products.show');
 Route::post('/bookings', [BookingController::class, 'store'])->name('bookings.store');
 
+Route::get('/invoice/verify/{code}', [InvoiceVerifyController::class, 'verify'])->name('invoice.verify');
+Route::get('/invoice/{invoice}/download', [InvoiceDownloadController::class, 'download'])->name('invoice.download');
+
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/login', [AdminAuthController::class, 'create'])->name('login');
     Route::post('/login', [AdminAuthController::class, 'store'])->name('login.store');
@@ -38,6 +44,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/logout', [AdminAuthController::class, 'destroy'])->name('logout');
         Route::resource('products', AdminProductController::class)->except('show');
         Route::resource('invoices', AdminInvoiceController::class)->only(['index', 'create', 'store', 'show']);
+        Route::resource('customers', AdminCustomerController::class)->except('show');
         Route::resource('receipts', AdminReceiptController::class)->only(['index', 'create', 'store', 'show']);
         Route::resource('services', AdminServiceController::class)->except('show');
         Route::resource('projects', AdminProjectController::class)->except('show');

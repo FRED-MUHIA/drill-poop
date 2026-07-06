@@ -19,9 +19,9 @@
             </div>
             @php
                 $shopSlides = [
-                    ['image' => asset('images/slides/shop-power-tools.png'), 'alt' => 'Professional power tools', 'price' => '$89'],
-                    ['image' => asset('images/slides/shop-drill.png'), 'alt' => 'Cordless drill ready for use', 'price' => '$129'],
-                    ['image' => asset('images/slides/shop-toolkit.png'), 'alt' => 'Professional hand tool collection', 'price' => '$54'],
+                    ['image' => asset('images/slides/shop-power-tools.png'), 'alt' => 'Professional power tools', 'price' => 'KSH 89'],
+                    ['image' => asset('images/slides/shop-drill.png'), 'alt' => 'Cordless drill ready for use', 'price' => 'KSH 129'],
+                    ['image' => asset('images/slides/shop-toolkit.png'), 'alt' => 'Professional hand tool collection', 'price' => 'KSH 54'],
                 ];
             @endphp
             <div class="shop-hero-visual image-slider shop-image-slider" data-image-slider data-interval="4000" aria-label="Featured shop products">
@@ -36,7 +36,7 @@
                         <button type="button" class="{{ $index === 0 ? 'active' : '' }}" data-slider-dot aria-label="Show product {{ $index + 1 }}" aria-current="{{ $index === 0 ? 'true' : 'false' }}"></button>
                     @endforeach
                 </div>
-                <div class="hero-price-tag"><small>Featured from</small><strong data-slider-price>$89</strong></div>
+                <div class="hero-price-tag"><small>Featured from</small><strong data-slider-price>KSH 89</strong></div>
             </div>
         </div>
     </section>
@@ -95,8 +95,8 @@
                                 </div>
                                 <div class="product-card-foot">
                                     <p class="product-price">
-                                        ${{ number_format($product['price'], 2) }}
-                                        @if ($product['old_price'])<del>${{ number_format($product['old_price'], 2) }}</del>@endif
+KSH {{ number_format($product['price'], 2) }}
+                                                        @if ($product['old_price'])<del>KSH {{ number_format($product['old_price'], 2) }}</del>@endif
                                     </p>
                                     <button class="add-to-cart" type="button" aria-label="Add {{ $product['name'] }} to cart"
                                         data-product="{{ json_encode($cartProduct) }}">

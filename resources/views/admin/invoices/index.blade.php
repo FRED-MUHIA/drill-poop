@@ -14,8 +14,8 @@
             <td><a class="table-link" href="{{ route('admin.invoices.show', $invoice) }}">{{ $invoice->invoice_number }}</a></td>
             <td><strong>{{ $invoice->customer_name }}</strong><small>{{ $invoice->customer_email ?: $invoice->customer_phone }}</small></td>
             <td>{{ $invoice->issue_date->format('M d, Y') }}<small>@if($invoice->due_date)Due {{ $invoice->due_date->format('M d') }}@endif</small></td>
-            <td><strong>${{ number_format($invoice->total, 2) }}</strong></td>
-            <td>${{ number_format(max(0, $invoice->total - ($invoice->receipts_sum_amount ?? 0)), 2) }}</td>
+            <td><strong>KSH {{ number_format($invoice->total, 2) }}</strong></td>
+            <td>KSH {{ number_format(max(0, $invoice->total - ($invoice->receipts_sum_amount ?? 0)), 2) }}</td>
             <td><span class="status {{ $invoice->status }}">{{ ucfirst($invoice->status) }}</span></td>
             <td><a class="icon-action" href="{{ route('admin.invoices.show', $invoice) }}" aria-label="View invoice"><i class="fa-solid fa-arrow-right"></i></a></td>
         </tr>@empty<tr><td colspan="7" class="empty-row">No invoices found.</td></tr>@endforelse

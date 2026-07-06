@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Customer;
 use App\Models\Invoice;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -23,12 +24,15 @@ class InvoiceController extends Controller
 
     public function create(): View
     {
-        return view('admin.invoices.create');
+        return view('admin.invoices.create', [
+            'customers' => Customer::orderBy('name')->get(),
+        ]);
     }
 
     public function store(Request $request): RedirectResponse
     {
         $data = $request->validate([
+            'customer_id' => ['nullable', 'integer', 'exists:customers,id'],
             'customer_name' => ['required', 'string', 'max:160'],
             'customer_email' => ['nullable', 'email', 'max:160'],
             'customer_phone' => ['nullable', 'string', 'max:50'],

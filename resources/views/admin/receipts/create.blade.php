@@ -10,16 +10,16 @@
     <section class="admin-panel form-panel">
         <div class="panel-head"><div><h3>Payment information</h3><p>Select the invoice and enter the amount received.</p></div></div>
         <div class="form-grid two">
-            <label class="span-two">Invoice<select name="invoice_id" id="receiptInvoice" required><option value="">Select outstanding invoice</option>@foreach($invoices as $invoice)@php($balance = max(0, $invoice->total - ($invoice->receipts_sum_amount ?? 0)))<option value="{{ $invoice->id }}" data-balance="{{ $balance }}" @selected((int)old('invoice_id', $selectedInvoice) === $invoice->id)>{{ $invoice->invoice_number }} — {{ $invoice->customer_name }} (${{ number_format($balance, 2) }} due)</option>@endforeach</select></label>
+            <label class="span-two">Invoice<select name="invoice_id" id="receiptInvoice" required><option value="">Select outstanding invoice</option>@foreach($invoices as $invoice)@php($balance = max(0, $invoice->total - ($invoice->receipts_sum_amount ?? 0)))<option value="{{ $invoice->id }}" data-balance="{{ $balance }}" @selected((int)old('invoice_id', $selectedInvoice) === $invoice->id)>{{ $invoice->invoice_number }} — {{ $invoice->customer_name }} (KSH {{ number_format($balance, 2) }} due)</option>@endforeach</select></label>
             <label>Payment date<input type="date" name="receipt_date" value="{{ old('receipt_date', now()->toDateString()) }}" required></label>
-            <label>Amount received ($)<input id="receiptAmount" type="number" name="amount" value="{{ old('amount') }}" min="0.01" step="0.01" required></label>
+            <label>Amount received (KSH)<input id="receiptAmount" type="number" name="amount" value="{{ old('amount') }}" min="0.01" step="0.01" required></label>
             <label>Payment method<select name="payment_method" required>@foreach(['cash'=>'Cash','card'=>'Card','bank_transfer'=>'Bank transfer','mobile_money'=>'Mobile money','cheque'=>'Cheque','other'=>'Other'] as $value=>$label)<option value="{{ $value }}" @selected(old('payment_method')===$value)>{{ $label }}</option>@endforeach</select></label>
             <label>Payment reference<input type="text" name="reference" value="{{ old('reference') }}" placeholder="Transaction or cheque number"></label>
             <label class="span-two">Notes<textarea name="notes" rows="4">{{ old('notes') }}</textarea></label>
         </div>
     </section>
     <aside class="form-side">
-        <section class="admin-panel payment-preview"><span>Outstanding balance</span><strong id="outstandingBalance">$0.00</strong><p>The invoice status updates automatically after this payment.</p></section>
+        <section class="admin-panel payment-preview"><span>Outstanding balance</span><strong id="outstandingBalance">KSH 0.00</strong><p>The invoice status updates automatically after this payment.</p></section>
         <button class="admin-primary wide save-button" type="submit"><i class="fa-solid fa-receipt"></i> Save and create receipt</button>
     </aside>
 </form>
@@ -33,7 +33,7 @@
     const output = document.getElementById('outstandingBalance');
     const update = () => {
         const balance = parseFloat(invoice.selectedOptions[0]?.dataset.balance || 0);
-        output.textContent = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD'}).format(balance);
+        output.textContent = 'KSH ' + (balance || 0).toLocaleString('en', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         amount.max = balance || '';
         if (!amount.value && balance) amount.value = balance.toFixed(2);
     };

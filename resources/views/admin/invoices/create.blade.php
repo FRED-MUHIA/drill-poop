@@ -11,10 +11,18 @@
         <section class="admin-panel form-panel">
             <div class="panel-head"><div><h3>Customer</h3><p>Who is this invoice for?</p></div></div>
             <div class="form-grid two">
-                <label class="span-two">Customer or company name<input type="text" name="customer_name" value="{{ old('customer_name') }}" required></label>
-                <label>Email<input type="email" name="customer_email" value="{{ old('customer_email') }}"></label>
-                <label>Phone<input type="text" name="customer_phone" value="{{ old('customer_phone') }}"></label>
-                <label class="span-two">Billing address<textarea name="customer_address" rows="3">{{ old('customer_address') }}</textarea></label>
+                <label class="span-two">Customer
+                    <select name="customer_id" id="customerSelect">
+                        <option value="">— New customer (type below) —</option>
+                        @foreach($customers as $c)
+                            <option value="{{ $c->id }}" data-name="{{ $c->name }}" data-email="{{ $c->email }}" data-phone="{{ $c->phone }}" data-address="{{ $c->address }}" @selected((int)old('customer_id') === $c->id)>{{ $c->name }} @if($c->company)({{ $c->company }})@endif</option>
+                        @endforeach
+                    </select>
+                </label>
+                <label class="span-two">Customer or company name<input type="text" name="customer_name" id="customerName" value="{{ old('customer_name') }}" required></label>
+                <label>Email<input type="email" name="customer_email" id="customerEmail" value="{{ old('customer_email') }}"></label>
+                <label>Phone<input type="text" name="customer_phone" id="customerPhone" value="{{ old('customer_phone') }}"></label>
+                <label class="span-two">Billing address<textarea name="customer_address" id="customerAddress" rows="3">{{ old('customer_address') }}</textarea></label>
             </div>
         </section>
         <section class="admin-panel form-panel invoice-items-panel">
@@ -27,7 +35,7 @@
                         <input type="text" name="items[{{ $index }}][description]" value="{{ $item['description'] ?? '' }}" placeholder="Item description" required>
                         <input class="item-quantity" type="number" name="items[{{ $index }}][quantity]" value="{{ $item['quantity'] ?? 1 }}" min="0.01" step="0.01" required>
                         <input class="item-price" type="number" name="items[{{ $index }}][unit_price]" value="{{ $item['unit_price'] ?? '' }}" min="0" step="0.01" placeholder="0.00" required>
-                        <strong class="item-total">$0.00</strong>
+                        <strong class="item-total">KSH 0.00</strong>
                         <button class="remove-line" type="button" aria-label="Remove line"><i class="fa-solid fa-xmark"></i></button>
                     </div>
                 @endforeach
@@ -44,7 +52,7 @@
                 <label>Notes<textarea name="notes" rows="4" placeholder="Payment terms or customer notes">{{ old('notes') }}</textarea></label>
             </div>
         </section>
-        <section class="admin-panel invoice-summary"><h3>Invoice summary</h3><p><span>Subtotal</span><strong id="invoiceSubtotal">$0.00</strong></p><p><span>Tax</span><strong id="invoiceTax">$0.00</strong></p><p class="summary-total"><span>Total</span><strong id="invoiceTotal">$0.00</strong></p></section>
+        <section class="admin-panel invoice-summary"><h3>Invoice summary</h3><p><span>Subtotal</span><strong id="invoiceSubtotal">KSH 0.00</strong></p><p><span>Tax</span><strong id="invoiceTax">KSH 0.00</strong></p><p class="summary-total"><span>Total</span><strong id="invoiceTotal">KSH 0.00</strong></p></section>
         <button class="admin-primary wide save-button" type="submit"><i class="fa-solid fa-file-circle-plus"></i> Create invoice</button>
     </aside>
 </form>
@@ -56,7 +64,7 @@
     const items = document.getElementById('invoiceItems');
     const taxRate = document.getElementById('taxRate');
     let nextIndex = items.children.length;
-    const money = value => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value || 0);
+    const money = value => 'KSH ' + (value || 0).toLocaleString('en', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const calculate = () => {
         let subtotal = 0;
         items.querySelectorAll('.invoice-item-row').forEach(row => {
@@ -72,7 +80,7 @@
     document.getElementById('addInvoiceItem').addEventListener('click', () => {
         const row = document.createElement('div');
         row.className = 'invoice-item-row';
-        row.innerHTML = `<input type="text" name="items[${nextIndex}][description]" placeholder="Item description" required><input class="item-quantity" type="number" name="items[${nextIndex}][quantity]" value="1" min="0.01" step="0.01" required><input class="item-price" type="number" name="items[${nextIndex}][unit_price]" min="0" step="0.01" placeholder="0.00" required><strong class="item-total">$0.00</strong><button class="remove-line" type="button" aria-label="Remove line"><i class="fa-solid fa-xmark"></i></button>`;
+        row.innerHTML = `<input type="text" name="items[${nextIndex}][description]" placeholder="Item description" required><input class="item-quantity" type="number" name="items[${nextIndex}][quantity]" value="1" min="0.01" step="0.01" required><input class="item-price" type="number" name="items[${nextIndex}][unit_price]" min="0" step="0.01" placeholder="0.00" required><strong class="item-total">KSH 0.00</strong><button class="remove-line" type="button" aria-label="Remove line"><i class="fa-solid fa-xmark"></i></button>`;
         items.appendChild(row); nextIndex++;
     });
     items.addEventListener('input', calculate);
@@ -83,6 +91,15 @@
         button.closest('.invoice-item-row').remove(); calculate();
     });
     calculate();
+
+    const customerSelect = document.getElementById('customerSelect');
+    if (customerSelect) customerSelect.addEventListener('change', () => {
+        const opt = customerSelect.selectedOptions[0];
+        document.getElementById('customerName').value = opt?.dataset.name || '';
+        document.getElementById('customerEmail').value = opt?.dataset.email || '';
+        document.getElementById('customerPhone').value = opt?.dataset.phone || '';
+        document.getElementById('customerAddress').value = opt?.dataset.address || '';
+    });
 })();
 </script>
 @endpush

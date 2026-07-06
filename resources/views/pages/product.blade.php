@@ -25,7 +25,7 @@
                 <div class="product-rating detail-rating" aria-label="Rated {{ $product['rating'] }} out of 5">
                     <span>★★★★★</span> <strong>{{ $product['rating'] }}</strong> <small>{{ $product['reviews'] }} verified reviews</small>
                 </div>
-                <p class="detail-price">${{ number_format($product['price'], 2) }} @if ($product['old_price'])<del>${{ number_format($product['old_price'], 2) }}</del>@endif</p>
+                <p class="detail-price">KSH {{ number_format($product['price'], 2) }} @if ($product['old_price'])<del>KSH {{ number_format($product['old_price'], 2) }}</del>@endif</p>
                 <p class="product-description">{{ $product['description'] }}</p>
 
                 <ul class="product-features">
@@ -78,7 +78,7 @@
                                 <span class="product-category">{{ $related['category'] }}</span>
                                 <h3><a href="{{ route('products.show', $related['slug']) }}">{{ $related['name'] }}</a></h3>
                                 <div class="product-card-foot">
-                                    <p class="product-price">${{ number_format($related['price'], 2) }}</p>
+                                    <p class="product-price">KSH {{ number_format($related['price'], 2) }}</p>
                                     <button class="add-to-cart" type="button" aria-label="Add {{ $related['name'] }} to cart"
                                         data-product="{{ json_encode($relatedCartProduct) }}"><i class="fa-solid fa-plus"></i></button>
                                 </div>
