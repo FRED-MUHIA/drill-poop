@@ -17,11 +17,11 @@
             <a class="admin-brand" href="{{ route('admin.dashboard') }}">
                 @php($logo = App\Models\ContentBlock::get('logo_image'))
                 @if($logo)
-                    <img src="{{ App\Models\ContentBlock::imageUrl('logo_image') }}" alt="Drillpop" style="height:44px;width:auto;border-radius:6px">
+                    <img src="{{ App\Models\ContentBlock::imageUrl('logo_image') }}" alt="Drillpop" style="max-height:56px;width:auto;max-width:180px;border-radius:6px;display:block;margin:0 auto 8px">
                 @else
-                    <span><i class="fa-solid fa-screwdriver-wrench"></i></span>
+                    <span style="align-self:center;margin-bottom:8px"><i class="fa-solid fa-screwdriver-wrench"></i></span>
                 @endif
-                <div><strong>DRILLPOP</strong><small>ADMIN CONSOLE</small></div>
+                <small style="display:block;text-align:center;font-size:10px;letter-spacing:2px;color:#9edfd1">ADMIN CONSOLE</small>
             </a>
             <nav class="admin-nav" aria-label="Admin navigation">
                 <a class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
