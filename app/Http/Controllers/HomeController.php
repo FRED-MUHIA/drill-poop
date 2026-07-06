@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ContentBlock;
 use App\Models\Project;
 use App\Models\Service;
 use App\Models\Testimonial;
@@ -17,14 +18,14 @@ class HomeController extends Controller
         $projects = $this->projects();
         $testimonials = $this->testimonials();
 
-        $stats = [
-            'completed_jobs' => 1280,
-            'years_experience' => 17,
-            'response_time' => '30 min',
-            'satisfaction' => '99.2%',
-        ];
+        $content = ContentBlock::where('page', 'home')
+            ->where('is_active', true)
+            ->orderBy('sort_order')
+            ->get()
+            ->keyBy('key')
+            ->map(fn ($block) => $block->value);
 
-        return view('home', compact('services', 'projects', 'testimonials', 'stats'));
+        return view('home', compact('services', 'projects', 'testimonials', 'content'));
     }
 
     private function services(): Collection

@@ -5,29 +5,29 @@
     <section class="page-hero compact" data-reveal>
         <div class="container page-hero-grid">
             <div>
-                <span class="section-kicker light">Booking</span>
-                <h1>Schedule a Drillpop appointment.</h1>
-                <p>Tell us what needs attention and our team will call you to confirm timing, access, and service details.</p>
+                <span class="section-kicker light">{{ App\Models\ContentBlock::get('booking_hero_kicker') }}</span>
+                <h1>{{ App\Models\ContentBlock::get('booking_hero_title') }}</h1>
+                <p>{{ App\Models\ContentBlock::get('booking_hero_text') }}</p>
             </div>
-            <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=760&q=85" alt="Cleaner preparing a home service visit">
+            <img src="{{ App\Models\ContentBlock::get('booking_hero_image') }}" alt="Cleaner preparing a home service visit">
         </div>
     </section>
 
     <section class="page-section" data-reveal>
         <div class="container booking-page-grid">
             <div class="booking-note">
-                <span class="section-kicker">Fast Estimate</span>
-                <h2>Help is on the way.</h2>
-                <p>Use the form and include any useful details, such as fixture type, room, urgency, parking, or access notes.</p>
+                <span class="section-kicker">{{ App\Models\ContentBlock::get('booking_note_kicker') }}</span>
+                <h2>{{ App\Models\ContentBlock::get('booking_note_title') }}</h2>
+                <p>{{ App\Models\ContentBlock::get('booking_note_text') }}</p>
                 <div class="contact-stack">
-                    <span><i class="fa-solid fa-phone"></i> 1-800-456-7890</span>
-                    <span><i class="fa-regular fa-envelope"></i> info@drillpop.com</span>
-                    <span><i class="fa-solid fa-location-dot"></i> Northern Virginia, Washington DC, and Maryland</span>
+                    <span><i class="fa-solid fa-phone"></i> {{ App\Models\ContentBlock::get('site_phone') }}</span>
+                    <span><i class="fa-regular fa-envelope"></i> {{ App\Models\ContentBlock::get('site_email') }}</span>
+                    <span><i class="fa-solid fa-location-dot"></i> {{ App\Models\ContentBlock::get('site_service_area') }}</span>
                 </div>
             </div>
 
             <aside class="appointment-panel page-form-panel" aria-label="Schedule an appointment">
-                <h2><span>Schedule</span> an Appointment</h2>
+                <h2><span>{{ App\Models\ContentBlock::get('booking_note_kicker') }}</span> an Appointment</h2>
 
                 @if (session('booking_success'))
                     <div class="alert-success">{{ session('booking_success') }}</div>
@@ -35,27 +35,27 @@
 
                 <form action="{{ route('bookings.store') }}" method="POST" class="appointment-form">
                     @csrf
-                    <input type="text" name="full_name" placeholder="Name:" value="{{ old('full_name') }}" required>
-                    <input type="email" name="email" placeholder="Email:" value="{{ old('email') }}">
-                    <input type="text" name="phone" placeholder="Phone:" value="{{ old('phone') }}" required>
-                    <input type="text" name="location" placeholder="Address:" value="{{ old('location') }}" required>
+                    <input type="text" name="full_name" placeholder="{{ App\Models\ContentBlock::get('home_form_name_plh') }}" value="{{ old('full_name') }}" required>
+                    <input type="email" name="email" placeholder="{{ App\Models\ContentBlock::get('home_form_email_plh') }}" value="{{ old('email') }}">
+                    <input type="text" name="phone" placeholder="{{ App\Models\ContentBlock::get('home_form_phone_plh') }}" value="{{ old('phone') }}" required>
+                    <input type="text" name="location" placeholder="{{ App\Models\ContentBlock::get('home_form_address_plh') }}" value="{{ old('location') }}" required>
                     <select name="service_id" aria-label="Select service" required>
-                        <option value="">Select a service</option>
+                        <option value="">{{ App\Models\ContentBlock::get('home_form_service_plh') }}</option>
                         @foreach ($services as $service)
                             <option value="{{ $service->id }}" @selected((string) old('service_id') === (string) $service->id)>{{ $service->name }}</option>
                         @endforeach
                     </select>
                     <div class="form-row">
-                        <input type="date" name="preferred_date" value="{{ old('preferred_date') }}" aria-label="Preferred date">
+                        <input type="date" name="preferred_date" value="{{ old('preferred_date') }}" aria-label="{{ App\Models\ContentBlock::get('home_form_date_label') }}">
                         <select name="preferred_time" aria-label="Preferred time">
-                            <option value="">Select time</option>
-                            @foreach (['Morning', 'Afternoon', 'Evening'] as $time)
+                            <option value="">{{ App\Models\ContentBlock::get('home_form_time_plh') }}</option>
+                            @foreach ([App\Models\ContentBlock::get('home_form_time_morning'), App\Models\ContentBlock::get('home_form_time_afternoon'), App\Models\ContentBlock::get('home_form_time_evening')] as $time)
                                 <option value="{{ $time }}" @selected(old('preferred_time') === $time)>{{ $time }}</option>
                             @endforeach
                         </select>
                     </div>
-                    <textarea name="message" placeholder="Comments:">{{ old('message') }}</textarea>
-                    <button type="submit">Make an Appointment</button>
+                    <textarea name="message" placeholder="{{ App\Models\ContentBlock::get('home_form_comments_plh') }}">{{ old('message') }}</textarea>
+                    <button type="submit">{{ App\Models\ContentBlock::get('home_form_submit') }}</button>
                 </form>
 
                 @if ($errors->any())

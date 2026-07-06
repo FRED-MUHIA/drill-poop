@@ -52,9 +52,9 @@
                 <p class="stock-note"><i class="fa-solid fa-circle-check"></i> In stock — {{ $product['stock'] }} ready to dispatch</p>
 
                 <div class="detail-assurances">
-                    <span><i class="fa-solid fa-truck-fast"></i><strong>Fast delivery</strong><small>Tracked to your door</small></span>
+                    <span><i class="fa-solid fa-truck-fast"></i><strong>{{ App\Models\ContentBlock::get('shop_perk_1') }}</strong><small>Tracked to your door</small></span>
                     <span><i class="fa-solid fa-rotate-left"></i><strong>Easy returns</strong><small>30-day return window</small></span>
-                    <span><i class="fa-solid fa-shield-halved"></i><strong>1-year cover</strong><small>Drillpop guarantee</small></span>
+                    <span><i class="fa-solid fa-shield-halved"></i><strong>{{ App\Models\ContentBlock::get('shop_perk_3') }}</strong><small>Drillpop guarantee</small></span>
                 </div>
             </div>
         </div>

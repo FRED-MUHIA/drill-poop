@@ -21,20 +21,20 @@
                         <i class="fa-solid fa-screwdriver-wrench"></i>
                     </span>
                     <span>
-                        <strong>DRILLPOP</strong>
-                        <small>SOLUTIONS</small>
+                        <strong>{{ App\Models\ContentBlock::get('brand_name') }}</strong>
+                        <small>{{ App\Models\ContentBlock::get('brand_subtitle') }}</small>
                     </span>
                 </a>
 
                 <div class="header-contact">
                     <span class="contact-item">
                         <i class="fa-solid fa-envelope-open-text"></i>
-                        <span><small>Email Us:</small> info@drillpop.com</span>
+                        <span><small>{{ App\Models\ContentBlock::get('header_email_label') }}:</small> {{ App\Models\ContentBlock::get('site_email') }}</span>
                     </span>
                     <span class="contact-divider"></span>
                     <span class="contact-item">
                         <i class="fa-solid fa-phone-volume"></i>
-                        <span><small>Call Us Today:</small> 1-800-456-7890</span>
+                        <span><small>{{ App\Models\ContentBlock::get('header_phone_label') }}:</small> {{ App\Models\ContentBlock::get('site_phone') }}</span>
                     </span>
                 </div>
             </div>
@@ -47,14 +47,14 @@
                 </button>
 
                 <nav class="menu-links" id="menuLinks" aria-label="Main navigation">
-                    <a class="{{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Home</a>
-                    <a class="{{ request()->routeIs('about') ? 'active' : '' }}" href="{{ route('about') }}">About Us</a>
-                    <a class="{{ request()->routeIs('services') ? 'active' : '' }}" href="{{ route('services') }}">Services</a>
-                    <a class="{{ request()->routeIs('shop', 'products.*') ? 'active' : '' }}" href="{{ route('shop') }}">Shop</a>
-                    <a class="{{ request()->routeIs('projects') ? 'active' : '' }}" href="{{ route('projects') }}">Projects</a>
-                    <a class="{{ request()->routeIs('booking') ? 'active' : '' }}" href="{{ route('booking') }}">Booking</a>
-                    <a class="{{ request()->routeIs('blog') ? 'active' : '' }}" href="{{ route('blog') }}">Blog</a>
-                    <a class="{{ request()->routeIs('contact') ? 'active' : '' }}" href="{{ route('contact') }}">Contact Us</a>
+                    <a class="{{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">{{ App\Models\ContentBlock::get('nav_home') }}</a>
+                    <a class="{{ request()->routeIs('about') ? 'active' : '' }}" href="{{ route('about') }}">{{ App\Models\ContentBlock::get('nav_about') }}</a>
+                    <a class="{{ request()->routeIs('services') ? 'active' : '' }}" href="{{ route('services') }}">{{ App\Models\ContentBlock::get('nav_services') }}</a>
+                    <a class="{{ request()->routeIs('shop', 'products.*') ? 'active' : '' }}" href="{{ route('shop') }}">{{ App\Models\ContentBlock::get('nav_shop') }}</a>
+                    <a class="{{ request()->routeIs('projects') ? 'active' : '' }}" href="{{ route('projects') }}">{{ App\Models\ContentBlock::get('nav_projects') }}</a>
+                    <a class="{{ request()->routeIs('booking') ? 'active' : '' }}" href="{{ route('booking') }}">{{ App\Models\ContentBlock::get('nav_booking') }}</a>
+                    <a class="{{ request()->routeIs('blog') ? 'active' : '' }}" href="{{ route('blog') }}">{{ App\Models\ContentBlock::get('nav_blog') }}</a>
+                    <a class="{{ request()->routeIs('contact') ? 'active' : '' }}" href="{{ route('contact') }}">{{ App\Models\ContentBlock::get('nav_contact') }}</a>
                 </nav>
 
                 <div class="nav-tools" aria-label="Quick tools">
@@ -65,7 +65,7 @@
                     </button>
                 </div>
 
-                <a class="appointment-link" href="{{ route('booking') }}">Book Appointment</a>
+                <a class="appointment-link" href="{{ route('booking') }}">{{ App\Models\ContentBlock::get('header_book_btn') }}</a>
             </div>
         </div>
     </header>
@@ -75,9 +75,9 @@
     <footer class="site-footer" id="contact">
         <div class="footer-contact">
             <div class="container footer-contact-grid">
-                <span><i class="fa-solid fa-location-dot"></i> 548 Talabari Town, Suite 2323<br>London, LA 252204</span>
-                <span><i class="fa-regular fa-envelope"></i> Email Us:<br>info@drillpop.com</span>
-                <span><i class="fa-solid fa-phone"></i> Call Us:<br>1-800-456-7890</span>
+                <span><i class="fa-solid fa-location-dot"></i> {{ App\Models\ContentBlock::get('site_address') }}</span>
+                <span><i class="fa-regular fa-envelope"></i> {{ App\Models\ContentBlock::get('header_email_label') }}:<br>{{ App\Models\ContentBlock::get('site_email') }}</span>
+                <span><i class="fa-solid fa-phone"></i> {{ App\Models\ContentBlock::get('header_phone_label') }}:<br>{{ App\Models\ContentBlock::get('site_phone') }}</span>
             </div>
         </div>
 
@@ -88,8 +88,8 @@
                         <i class="fa-solid fa-screwdriver-wrench"></i>
                     </span>
                     <span>
-                        <strong>DRILLPOP</strong>
-                        <small>SOLUTIONS</small>
+                        <strong>{{ App\Models\ContentBlock::get('brand_name') }}</strong>
+                        <small>{{ App\Models\ContentBlock::get('brand_subtitle') }}</small>
                     </span>
                 </a>
                 <div class="footer-social">
@@ -101,22 +101,22 @@
             </div>
 
             <div class="footer-links">
-                <h3>Useful Links</h3>
-                <a href="{{ route('home') }}">Home</a>
-                <a href="{{ route('about') }}">About Us</a>
-                <a href="{{ route('shop') }}">Shop Tools</a>
-                <a href="{{ route('booking') }}">Schedule an Appointment</a>
-                <a href="{{ route('projects') }}">Testimonials</a>
-                <a href="{{ route('contact') }}">Contact Us</a>
+                <h3>{{ App\Models\ContentBlock::get('footer_useful_links_title') }}</h3>
+                <a href="{{ route('home') }}">{{ App\Models\ContentBlock::get('footer_link_home') }}</a>
+                <a href="{{ route('about') }}">{{ App\Models\ContentBlock::get('footer_link_about') }}</a>
+                <a href="{{ route('shop') }}">{{ App\Models\ContentBlock::get('footer_link_shop') }}</a>
+                <a href="{{ route('booking') }}">{{ App\Models\ContentBlock::get('footer_link_booking') }}</a>
+                <a href="{{ route('projects') }}">{{ App\Models\ContentBlock::get('footer_link_projects') }}</a>
+                <a href="{{ route('contact') }}">{{ App\Models\ContentBlock::get('footer_link_contact') }}</a>
             </div>
 
             <div class="footer-links">
-                <h3>Services</h3>
-                <a href="{{ route('services') }}">Home Maintenance</a>
-                <a href="{{ route('services') }}">Electrical Service</a>
-                <a href="{{ route('services') }}">Plumbing Service</a>
-                <a href="{{ route('services') }}">Garden Service</a>
-                <a href="{{ route('services') }}">Painting Service</a>
+                <h3>{{ App\Models\ContentBlock::get('footer_services_title') }}</h3>
+                <a href="{{ route('services') }}">{{ App\Models\ContentBlock::get('footer_service_1') }}</a>
+                <a href="{{ route('services') }}">{{ App\Models\ContentBlock::get('footer_service_2') }}</a>
+                <a href="{{ route('services') }}">{{ App\Models\ContentBlock::get('footer_service_3') }}</a>
+                <a href="{{ route('services') }}">{{ App\Models\ContentBlock::get('footer_service_4') }}</a>
+                <a href="{{ route('services') }}">{{ App\Models\ContentBlock::get('footer_service_5') }}</a>
             </div>
 
             <div class="footer-mascot" aria-hidden="true">
@@ -128,8 +128,8 @@
 
         <div class="footer-bottom">
             <div class="container footer-bottom-inner">
-                <p>&copy; {{ now()->year }} Drillpop. All rights reserved.</p>
-                <span>Privacy Policy | Terms and Conditions</span>
+                <p>{!! App\Models\ContentBlock::get('footer_copyright') !!}</p>
+                <span>{{ App\Models\ContentBlock::get('footer_privacy') }}</span>
             </div>
         </div>
     </footer>
@@ -138,8 +138,8 @@
     <aside class="cart-drawer" id="cartDrawer" aria-labelledby="cartTitle" aria-hidden="true">
         <div class="cart-drawer-head">
             <div>
-                <span>Your order</span>
-                <h2 id="cartTitle">Shopping cart</h2>
+                <span>{{ App\Models\ContentBlock::get('header_cart_label') }}</span>
+                <h2 id="cartTitle">{{ App\Models\ContentBlock::get('header_cart_title') }}</h2>
             </div>
             <button id="cartClose" type="button" aria-label="Close shopping cart"><i class="fa-solid fa-xmark"></i></button>
         </div>

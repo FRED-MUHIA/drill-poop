@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
             WebsiteContentSeeder::class,
             ProductSeeder::class,
             AdminUserSeeder::class,
+            ContentBlockSeeder::class,
         ]);
     }
 }

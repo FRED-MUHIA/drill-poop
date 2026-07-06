@@ -23,6 +23,11 @@
                 <a class="{{ request()->routeIs('admin.products.*') ? 'active' : '' }}" href="{{ route('admin.products.index') }}"><i class="fa-solid fa-box-open"></i> Products</a>
                 <a class="{{ request()->routeIs('admin.invoices.*') ? 'active' : '' }}" href="{{ route('admin.invoices.index') }}"><i class="fa-solid fa-file-invoice-dollar"></i> Invoices</a>
                 <a class="{{ request()->routeIs('admin.receipts.*') ? 'active' : '' }}" href="{{ route('admin.receipts.index') }}"><i class="fa-solid fa-receipt"></i> Receipts</a>
+                <hr class="admin-nav-divider">
+                <a class="{{ request()->routeIs('admin.content.*') ? 'active' : '' }}" href="{{ route('admin.content.index') }}"><i class="fa-solid fa-pencil"></i> Website Content</a>
+                <a class="{{ request()->routeIs('admin.services.*') ? 'active' : '' }}" href="{{ route('admin.services.index') }}"><i class="fa-solid fa-wrench"></i> Services</a>
+                <a class="{{ request()->routeIs('admin.projects.*') ? 'active' : '' }}" href="{{ route('admin.projects.index') }}"><i class="fa-solid fa-hard-hat"></i> Projects</a>
+                <a class="{{ request()->routeIs('admin.testimonials.*') ? 'active' : '' }}" href="{{ route('admin.testimonials.index') }}"><i class="fa-solid fa-quote-right"></i> Testimonials</a>
             </nav>
             <div class="admin-sidebar-foot">
                 <a href="{{ route('home') }}" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i> View website</a>

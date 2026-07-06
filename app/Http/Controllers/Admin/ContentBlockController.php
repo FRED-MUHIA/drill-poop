@@ -1,0 +1,53 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\ContentBlock;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+
+class ContentBlockController extends Controller
+{
+    public function index(): View
+    {
+        $pages = ContentBlock::orderBy('sort_order')
+            ->get()
+            ->groupBy(fn ($block) => $block->page ?? 'general');
+
+        return view('admin.content.index', compact('pages'));
+    }
+
+    public function edit(string $page): View
+    {
+        $blocks = ContentBlock::where('page', $page)
+            ->orderBy('sort_order')
+            ->get();
+
+        abort_if($blocks->isEmpty(), 404);
+
+        return view('admin.content.edit', compact('blocks', 'page'));
+    }
+
+    public function update(Request $request, string $page): RedirectResponse
+    {
+        $blocks = ContentBlock::where('page', $page)->get()->keyBy('id');
+
+        foreach ($request->input('blocks', []) as $id => $data) {
+            if (! $blocks->has((int) $id)) continue;
+
+            $block = $blocks->get((int) $id);
+
+            $value = match ($block->type) {
+                'image' => $data['value'] ?? '',
+                default => $data['value'] ?? '',
+            };
+
+            $block->update(['value' => $value, 'is_active' => (bool) ($data['is_active'] ?? true)]);
+        }
+
+        return redirect()->route('admin.content.edit', $page)
+            ->with('success', 'Website content updated successfully.');
+    }
+}

@@ -7,14 +7,14 @@
     <section class="shop-hero" data-reveal>
         <div class="container shop-hero-grid">
             <div class="shop-hero-copy">
-                <span class="shop-eyebrow">Tools selected by tradespeople</span>
-                <h1>Good work starts with<br><em>the right tools.</em></h1>
-                <p>Reliable tools and workshop essentials chosen by the same team that uses them on the job.</p>
+                <span class="shop-eyebrow">{{ App\Models\ContentBlock::get('shop_eyebrow') }}</span>
+                <h1>{{ App\Models\ContentBlock::get('shop_title') }}</h1>
+                <p>{{ App\Models\ContentBlock::get('shop_text') }}</p>
                 <a class="shop-hero-action" href="#catalog">Shop the collection <i class="fa-solid fa-arrow-down"></i></a>
                 <div class="shop-perks" aria-label="Shopping benefits">
-                    <span><i class="fa-solid fa-truck-fast"></i> Fast delivery</span>
-                    <span><i class="fa-solid fa-rotate-left"></i> 30-day returns</span>
-                    <span><i class="fa-solid fa-shield-halved"></i> 1-year cover</span>
+                    <span><i class="fa-solid fa-truck-fast"></i> {{ App\Models\ContentBlock::get('shop_perk_1') }}</span>
+                    <span><i class="fa-solid fa-rotate-left"></i> {{ App\Models\ContentBlock::get('shop_perk_2') }}</span>
+                    <span><i class="fa-solid fa-shield-halved"></i> {{ App\Models\ContentBlock::get('shop_perk_3') }}</span>
                 </div>
             </div>
             @php
@@ -45,10 +45,10 @@
         <div class="container">
             <div class="catalog-heading" data-reveal>
                 <div>
-                    <span class="shop-eyebrow dark">Built to get it done</span>
-                    <h2>Shop our essentials</h2>
+                    <span class="shop-eyebrow dark">{{ App\Models\ContentBlock::get('shop_catalog_title') }}</span>
+                    <h2>{{ App\Models\ContentBlock::get('shop_catalog_subtitle') }}</h2>
                 </div>
-                <p>Professional quality without the trade counter guesswork.</p>
+                <p>{{ App\Models\ContentBlock::get('shop_text') }}</p>
             </div>
 
             <form class="shop-toolbar" method="GET" action="{{ route('shop') }}" data-reveal>
@@ -114,9 +114,9 @@
     <section class="shop-support" data-reveal>
         <div class="container shop-support-inner">
             <div>
-                <span class="shop-eyebrow">Need a little help?</span>
-                <h2>Ask someone who uses the tools.</h2>
-                <p>Our repair team can help you choose the right kit for the job.</p>
+                <span class="shop-eyebrow">{{ App\Models\ContentBlock::get('shop_support_title') }}</span>
+                <h2>{{ App\Models\ContentBlock::get('shop_support_text') }}</h2>
+                <p>{{ App\Models\ContentBlock::get('shop_text') }}</p>
             </div>
             <a href="{{ route('contact') }}">Talk to an expert <i class="fa-solid fa-arrow-right"></i></a>
         </div>

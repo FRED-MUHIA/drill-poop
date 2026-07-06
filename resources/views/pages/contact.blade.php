@@ -5,12 +5,12 @@
     <section class="page-hero compact" data-reveal>
         <div class="container page-hero-grid">
             <div>
-                <span class="section-kicker light">Contact Us</span>
-                <h1>Talk to the Drillpop team.</h1>
-                <p>Call, email, or schedule a visit. We will help route your request to the right repair specialist.</p>
-                <a class="primary-btn" href="{{ route('booking') }}">Request Service <i class="fa-regular fa-circle-right"></i></a>
+                <span class="section-kicker light">{{ App\Models\ContentBlock::get('contact_hero_kicker') }}</span>
+                <h1>{{ App\Models\ContentBlock::get('contact_hero_title') }}</h1>
+                <p>{{ App\Models\ContentBlock::get('contact_hero_text') }}</p>
+                <a class="primary-btn" href="{{ route('booking') }}">{{ App\Models\ContentBlock::get('contact_hero_btn') }} <i class="fa-regular fa-circle-right"></i></a>
             </div>
-            <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=760&q=85" alt="Customer support team at work">
+            <img src="{{ App\Models\ContentBlock::get('contact_hero_image') }}" alt="Customer support team at work">
         </div>
     </section>
 
@@ -18,18 +18,18 @@
         <div class="container contact-page-grid">
             <article class="page-card contact-card">
                 <i class="fa-solid fa-phone"></i>
-                <h2>Call Us Today</h2>
-                <p>1-800-456-7890</p>
+                <h2>{{ App\Models\ContentBlock::get('contact_card_1_title') }}</h2>
+                <p>{{ App\Models\ContentBlock::get('contact_card_1_value') }}</p>
             </article>
             <article class="page-card contact-card">
                 <i class="fa-regular fa-envelope"></i>
-                <h2>Email Us</h2>
-                <p>info@drillpop.com</p>
+                <h2>{{ App\Models\ContentBlock::get('contact_card_2_title') }}</h2>
+                <p>{{ App\Models\ContentBlock::get('contact_card_2_value') }}</p>
             </article>
             <article class="page-card contact-card">
                 <i class="fa-solid fa-location-dot"></i>
-                <h2>Service Area</h2>
-                <p>Northern Virginia, Washington DC, and Maryland</p>
+                <h2>{{ App\Models\ContentBlock::get('contact_card_3_title') }}</h2>
+                <p>{{ App\Models\ContentBlock::get('contact_card_3_value') }}</p>
             </article>
         </div>
     </section>

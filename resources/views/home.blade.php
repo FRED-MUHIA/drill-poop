@@ -8,11 +8,14 @@
         'bookingSuccess' => session('booking_success'),
         'errors' => $errors->all(),
         'bookingServices' => $services->map(fn ($service) => ['id' => $service->id, 'name' => $service->name])->values(),
+        'services' => $services->map(fn ($s) => ['icon' => $s->icon, 'title' => [$s->name]]),
+        'testimonials' => $testimonials->map(fn ($t) => ['name' => $t->customer_name, 'role' => $t->customer_role, 'message' => $t->message, 'rating' => $t->rating]),
         'heroSlides' => [
             ['image' => asset('images/slides/home-electrician.png'), 'alt' => 'Electrician ready for a home service visit'],
             ['image' => asset('images/slides/home-painter.png'), 'alt' => 'Professional painter working in a home'],
             ['image' => asset('images/slides/home-technician.png'), 'alt' => 'Home maintenance technician at work'],
         ],
+        'content' => $content->toArray(),
         'old' => [
             'full_name' => old('full_name', ''),
             'email' => old('email', ''),
