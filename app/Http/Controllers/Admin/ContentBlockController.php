@@ -43,16 +43,16 @@ class ContentBlockController extends Controller
             $value = $block->value;
 
             if ($block->type === 'image') {
-                if (! empty($data['remove_image'])) {
-                    if ($value && Storage::disk('public')->exists($value)) {
-                        Storage::disk('public')->delete($value);
-                    }
-                    $value = '';
-                } elseif ($request->hasFile("blocks.{$id}.file")) {
+                if ($request->hasFile("blocks.{$id}.file")) {
                     if ($value && Storage::disk('public')->exists($value)) {
                         Storage::disk('public')->delete($value);
                     }
                     $value = $request->file("blocks.{$id}.file")->store('content', 'public');
+                } elseif (! empty($data['remove_image'])) {
+                    if ($value && Storage::disk('public')->exists($value)) {
+                        Storage::disk('public')->delete($value);
+                    }
+                    $value = '';
                 } elseif (isset($data['value']) && $data['value'] !== '') {
                     $value = $data['value'];
                 }
