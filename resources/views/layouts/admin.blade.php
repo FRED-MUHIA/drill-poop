@@ -27,6 +27,7 @@
                 <a class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
                 <a class="{{ request()->routeIs('admin.products.*') ? 'active' : '' }}" href="{{ route('admin.products.index') }}"><i class="fa-solid fa-box-open"></i> Products</a>
                 <a class="{{ request()->routeIs('admin.invoices.*') ? 'active' : '' }}" href="{{ route('admin.invoices.index') }}"><i class="fa-solid fa-file-invoice-dollar"></i> Invoices</a>
+                <a class="{{ request()->routeIs('admin.quotations.*') ? 'active' : '' }}" href="{{ route('admin.quotations.index') }}"><i class="fa-solid fa-file-invoice"></i> Quotations</a>
                 <a class="{{ request()->routeIs('admin.receipts.*') ? 'active' : '' }}" href="{{ route('admin.receipts.index') }}"><i class="fa-solid fa-receipt"></i> Receipts</a>
                 <a class="{{ request()->routeIs('admin.customers.*') ? 'active' : '' }}" href="{{ route('admin.customers.index') }}"><i class="fa-solid fa-address-book"></i> Customers</a>
                 <hr class="admin-nav-divider">

@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\InvoiceController as AdminInvoiceController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\ProjectController as AdminProjectController;
+use App\Http\Controllers\Admin\QuotationController as AdminQuotationController;
 use App\Http\Controllers\Admin\ReceiptController as AdminReceiptController;
 use App\Http\Controllers\Admin\ServiceController as AdminServiceController;
 use App\Http\Controllers\Admin\TestimonialController as AdminTestimonialController;
@@ -44,6 +45,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/logout', [AdminAuthController::class, 'destroy'])->name('logout');
         Route::resource('products', AdminProductController::class)->except('show');
         Route::resource('invoices', AdminInvoiceController::class)->only(['index', 'create', 'store', 'show']);
+        Route::resource('quotations', AdminQuotationController::class);
         Route::resource('customers', AdminCustomerController::class)->except('show');
         Route::resource('receipts', AdminReceiptController::class)->only(['index', 'create', 'store', 'show']);
         Route::resource('services', AdminServiceController::class)->except('show');
