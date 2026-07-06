@@ -16,8 +16,8 @@
             <label class="span-two">Product name<input type="text" name="name" value="{{ old('name', $product->name) }}" required></label>
             <label>SKU<input type="text" name="sku" value="{{ old('sku', $product->sku) }}" placeholder="DP-TOOL-001" required></label>
             <label>Category<input type="text" name="category" value="{{ old('category', $product->category) }}" placeholder="Power Tools" required></label>
-            <label>Price ($)<input type="number" step="0.01" min="0" name="price" value="{{ old('price', $product->price) }}" required></label>
-            <label>Previous price ($)<input type="number" step="0.01" min="0" name="old_price" value="{{ old('old_price', $product->old_price) }}"></label>
+            <label>Price (KSH)<input type="number" step="0.01" min="0" name="price" value="{{ old('price', $product->price) }}" required></label>
+            <label>Previous price (KSH)<input type="number" step="0.01" min="0" name="old_price" value="{{ old('old_price', $product->old_price) }}"></label>
             <label>Stock quantity<input type="number" min="0" name="stock" value="{{ old('stock', $product->stock ?? 0) }}" required></label>
             <label>Badge<input type="text" name="badge" value="{{ old('badge', $product->badge) }}" placeholder="New, Best seller..."></label>
             <label class="span-two">Description<textarea name="description" rows="5" required>{{ old('description', $product->description) }}</textarea></label>

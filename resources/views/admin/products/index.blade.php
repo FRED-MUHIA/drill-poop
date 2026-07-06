@@ -19,7 +19,7 @@
             <tr>
                 <td><div class="table-product"><img src="{{ $product->image_src }}" alt=""><div><strong>{{ $product->name }}</strong><small>{{ $product->category }}</small></div></div></td>
                 <td>{{ $product->sku }}</td>
-                <td><strong>${{ number_format($product->price, 2) }}</strong>@if($product->old_price)<small><s>${{ number_format($product->old_price, 2) }}</s></small>@endif</td>
+                <td><strong>KSH {{ number_format($product->price, 2) }}</strong>@if($product->old_price)<small><s>KSH {{ number_format($product->old_price, 2) }}</s></small>@endif</td>
                 <td><span class="stock {{ $product->stock <= 5 ? 'low' : '' }}">{{ $product->stock }} units</span></td>
                 <td><span class="status {{ $product->is_active ? 'paid' : 'draft' }}">{{ $product->is_active ? 'Published' : 'Hidden' }}</span></td>
                 <td><div class="table-actions"><a href="{{ route('admin.products.edit', $product) }}" aria-label="Edit {{ $product->name }}"><i class="fa-solid fa-pen"></i></a><form method="POST" action="{{ route('admin.products.destroy', $product) }}" onsubmit="return confirm('Remove this product?')">@csrf @method('DELETE')<button type="submit" aria-label="Delete {{ $product->name }}"><i class="fa-solid fa-trash"></i></button></form></div></td>
