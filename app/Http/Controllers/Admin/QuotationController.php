@@ -6,13 +6,22 @@ use App\Http\Controllers\Controller;
 use App\Models\Quotation;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
 
 class QuotationController extends Controller
 {
     public function index(Request $request): View
     {
+        if (!Schema::hasTable('quotations')) {
+            return view('admin.quotations.index', [
+                'quotations' => new LengthAwarePaginator([], 0, 15),
+                'status' => '',
+            ]);
+        }
+
         $status = $request->string('status')->toString();
         $quotations = Quotation::withCount('items')
             ->when($status, fn ($q) => $q->where('status', $status))
