@@ -6,12 +6,17 @@ use App\Http\Controllers\Controller;
 use App\Models\Customer;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
 
 class CustomerController extends Controller
 {
     public function index(Request $request): View
     {
+        if (!Schema::hasTable('customers')) {
+            return view('admin.customers.index', ['customers' => collect(), 'search' => '']);
+        }
+
         $search = $request->string('q')->trim()->toString();
         $customers = Customer::when($search, fn ($q) => $q->where(fn ($n) => $n
             ->where('name', 'like', "%{$search}%")

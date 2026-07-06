@@ -8,6 +8,7 @@ use App\Models\Invoice;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
 
 class InvoiceController extends Controller
@@ -25,7 +26,7 @@ class InvoiceController extends Controller
     public function create(): View
     {
         return view('admin.invoices.create', [
-            'customers' => Customer::orderBy('name')->get(),
+            'customers' => Schema::hasTable('customers') ? Customer::orderBy('name')->get() : collect(),
         ]);
     }
 
