@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\ContentBlock;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class ContentBlockController extends Controller
@@ -43,6 +44,13 @@ class ContentBlockController extends Controller
                 'image' => $data['value'] ?? '',
                 default => $data['value'] ?? '',
             };
+
+            if ($block->type === 'image' && $request->hasFile("blocks.{$id}.file")) {
+                if ($value && Storage::disk('public')->exists($value)) {
+                    Storage::disk('public')->delete($value);
+                }
+                $value = $request->file("blocks.{$id}.file")->store('content', 'public');
+            }
 
             $block->update(['value' => $value, 'is_active' => (bool) ($data['is_active'] ?? true)]);
         }

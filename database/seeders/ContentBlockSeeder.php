@@ -12,6 +12,8 @@ class ContentBlockSeeder extends Seeder
         ['site_name', 'Site Name', 'site', 'text', 'Drillpop'],
         ['brand_name', 'Brand Name', 'site', 'text', 'DRILLPOP'],
         ['brand_subtitle', 'Brand Subtitle', 'site', 'text', 'SOLUTIONS'],
+        ['logo_image', 'Logo Image', 'site', 'image', ''],
+        ['favicon_image', 'Favicon Image', 'site', 'image', ''],
         ['site_phone', 'Phone Number', 'site', 'text', '1-800-456-7890'],
         ['site_email', 'Email Address', 'site', 'text', 'info@drillpop.com'],
         ['site_address', 'Street Address', 'site', 'text', '548 Talabari Town, Suite 2323, London, LA 252204'],

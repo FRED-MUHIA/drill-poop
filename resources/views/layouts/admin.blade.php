@@ -15,7 +15,12 @@
     <div class="admin-shell">
         <aside class="admin-sidebar" id="adminSidebar">
             <a class="admin-brand" href="{{ route('admin.dashboard') }}">
-                <span><i class="fa-solid fa-screwdriver-wrench"></i></span>
+                @php($logo = App\Models\ContentBlock::get('logo_image'))
+                @if($logo)
+                    <img src="{{ Storage::url($logo) }}" alt="Drillpop" style="height:44px;width:auto;border-radius:6px">
+                @else
+                    <span><i class="fa-solid fa-screwdriver-wrench"></i></span>
+                @endif
                 <div><strong>DRILLPOP</strong><small>ADMIN CONSOLE</small></div>
             </a>
             <nav class="admin-nav" aria-label="Admin navigation">

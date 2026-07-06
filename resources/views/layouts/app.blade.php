@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', config('app.name', 'Drillpop Handyman'))</title>
+    @php($favicon = App\Models\ContentBlock::get('favicon_image'))
+    <link rel="icon" href="{{ $favicon ? Storage::url($favicon) : asset('favicon.ico') }}">
     <link rel="preconnect" href="https://images.unsplash.com">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,13 +19,18 @@
         <div class="header-top">
             <div class="container header-top-inner">
                 <a class="brand" href="{{ route('home') }}" aria-label="Drillpop home">
-                    <span class="brand-worker">
-                        <i class="fa-solid fa-screwdriver-wrench"></i>
-                    </span>
-                    <span>
-                        <strong>{{ App\Models\ContentBlock::get('brand_name') }}</strong>
-                        <small>{{ App\Models\ContentBlock::get('brand_subtitle') }}</small>
-                    </span>
+                    @php($logo = App\Models\ContentBlock::get('logo_image'))
+                    @if($logo)
+                        <img src="{{ Storage::url($logo) }}" alt="{{ App\Models\ContentBlock::get('brand_name') }}" style="height:48px;width:auto">
+                    @else
+                        <span class="brand-worker">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </span>
+                        <span>
+                            <strong>{{ App\Models\ContentBlock::get('brand_name') }}</strong>
+                            <small>{{ App\Models\ContentBlock::get('brand_subtitle') }}</small>
+                        </span>
+                    @endif
                 </a>
 
                 <div class="header-contact">
@@ -84,13 +91,18 @@
         <div class="container footer-main">
             <div class="footer-brand">
                 <a class="brand" href="{{ route('home') }}" aria-label="Drillpop home">
-                    <span class="brand-worker">
-                        <i class="fa-solid fa-screwdriver-wrench"></i>
-                    </span>
-                    <span>
-                        <strong>{{ App\Models\ContentBlock::get('brand_name') }}</strong>
-                        <small>{{ App\Models\ContentBlock::get('brand_subtitle') }}</small>
-                    </span>
+                    @php($logo = App\Models\ContentBlock::get('logo_image'))
+                    @if($logo)
+                        <img src="{{ Storage::url($logo) }}" alt="{{ App\Models\ContentBlock::get('brand_name') }}" style="height:48px;width:auto">
+                    @else
+                        <span class="brand-worker">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </span>
+                        <span>
+                            <strong>{{ App\Models\ContentBlock::get('brand_name') }}</strong>
+                            <small>{{ App\Models\ContentBlock::get('brand_subtitle') }}</small>
+                        </span>
+                    @endif
                 </a>
                 <div class="footer-social">
                     <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>

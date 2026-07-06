@@ -6,9 +6,8 @@
 <script src="https://cdn.tiny.cloud/1/no-api-key/tinymce/7/tinymce.min.js" referrerpolicy="origin"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-    @if(config('app.env') !== 'production' || true)
-    const loaded = document.querySelectorAll('.tinymce-editor');
-    if (loaded.length && typeof tinymce !== 'undefined') {
+    const editors = document.querySelectorAll('.tinymce-editor');
+    if (editors.length && typeof tinymce !== 'undefined') {
         tinymce.init({
             selector: '.tinymce-editor',
             plugins: 'lists link image',
@@ -19,7 +18,6 @@ document.addEventListener('DOMContentLoaded', () => {
             height: 300,
         });
     }
-    @endif
 });
 </script>
 @endpush
@@ -30,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
     <a class="admin-secondary" href="{{ route('admin.content.index') }}"><i class="fa-solid fa-arrow-left"></i> All pages</a>
 </div>
 
-<form method="POST" action="{{ route('admin.content.update', $page) }}">
+<form method="POST" action="{{ route('admin.content.update', $page) }}" enctype="multipart/form-data">
     @csrf
     <div class="admin-form-layout single-col">
         @foreach ($blocks as $block)
@@ -48,18 +46,29 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
 
                 @switch($block->type)
+                    @case('image')
+                        @if($block->value)
+                            <img src="{{ Storage::url($block->value) }}" alt="" style="max-width:200px;display:block;margin:0 20px .5rem;border-radius:6px">
+                        @endif
+                        <label class="file-field" style="margin:0 20px 10px">
+                            <i class="fa-solid fa-upload"></i><span>Upload image</span>
+                            <input type="file" name="blocks[{{ $block->id }}][file]" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/x-icon,image/vnd.microsoft.icon">
+                        </label>
+                        <div style="padding:0 20px">
+                            <small style="color:var(--muted)">Or enter a URL:</small>
+                            <input type="url" name="blocks[{{ $block->id }}][value]" value="{{ old("blocks.{$block->id}.value", $block->value) }}" placeholder="https://... or storage path">
+                        </div>
+                        @break
                     @case('textarea')
-                        <textarea class="tinymce-editor" name="blocks[{{ $block->id }}][value]" rows="4">{{ old("blocks.{$block->id}.value", $block->value) }}</textarea>
+                        <textarea class="tinymce-editor" name="blocks[{{ $block->id }}][value]" rows="4" style="margin:0 20px">{{ old("blocks.{$block->id}.value", $block->value) }}</textarea>
                         @break
                     @case('html')
-                        <textarea class="tinymce-editor" name="blocks[{{ $block->id }}][value]" rows="8">{{ old("blocks.{$block->id}.value", $block->value) }}</textarea>
-                        @break
-                    @case('image')
-                        @if($block->value)<img src="{{ $block->value }}" alt="" style="max-width:200px;display:block;margin-bottom:.5rem;border-radius:6px">@endif
-                        <input type="url" name="blocks[{{ $block->id }}][value]" value="{{ old("blocks.{$block->id}.value", $block->value) }}" placeholder="https://...">
+                        <textarea class="tinymce-editor" name="blocks[{{ $block->id }}][value]" rows="8" style="margin:0 20px">{{ old("blocks.{$block->id}.value", $block->value) }}</textarea>
                         @break
                     @default
-                        <input type="text" name="blocks[{{ $block->id }}][value]" value="{{ old("blocks.{$block->id}.value", $block->value) }}">
+                        <div style="padding:0 20px">
+                            <input type="text" name="blocks[{{ $block->id }}][value]" value="{{ old("blocks.{$block->id}.value", $block->value) }}">
+                        </div>
                 @endswitch
             </section>
         @endforeach
