@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Storage;
 
 class ContentBlock extends Model
 {
@@ -31,6 +32,20 @@ class ContentBlock extends Model
                 ->where('is_active', true)
                 ->value('value') ?? $default;
         });
+    }
+
+    public static function imageUrl(string $key, string $default = ''): string
+    {
+        $path = static::get($key);
+
+        if (! $path) {
+            return $default;
+        }
+
+        $url = Storage::url($path);
+        $version = '?v=' . md5($path . (file_exists(Storage::disk('public')->path($path)) ? filemtime(Storage::disk('public')->path($path)) : ''));
+
+        return $url . $version;
     }
 
     public static function getPage(string $page): array

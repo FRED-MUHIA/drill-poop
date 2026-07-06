@@ -6,7 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', config('app.name', 'Drillpop Handyman'))</title>
     @php($favicon = App\Models\ContentBlock::get('favicon_image'))
-    <link rel="icon" href="{{ $favicon ? Storage::url($favicon) : asset('favicon.ico') }}">
+    <link rel="icon" href="{{ $favicon ? App\Models\ContentBlock::imageUrl('favicon_image') : asset('favicon.ico') }}">
     <link rel="preconnect" href="https://images.unsplash.com">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,7 +21,7 @@
                 <a class="brand" href="{{ route('home') }}" aria-label="Drillpop home">
                     @php($logo = App\Models\ContentBlock::get('logo_image'))
                     @if($logo)
-                        <img src="{{ Storage::url($logo) }}" alt="{{ App\Models\ContentBlock::get('brand_name') }}" style="height:48px;width:auto">
+                        <img src="{{ App\Models\ContentBlock::imageUrl('logo_image') }}" alt="{{ App\Models\ContentBlock::get('brand_name') }}" style="height:48px;width:auto">
                     @else
                         <span class="brand-worker">
                             <i class="fa-solid fa-screwdriver-wrench"></i>
@@ -93,7 +93,7 @@
                 <a class="brand" href="{{ route('home') }}" aria-label="Drillpop home">
                     @php($logo = App\Models\ContentBlock::get('logo_image'))
                     @if($logo)
-                        <img src="{{ Storage::url($logo) }}" alt="{{ App\Models\ContentBlock::get('brand_name') }}" style="height:48px;width:auto">
+                        <img src="{{ App\Models\ContentBlock::imageUrl('logo_image') }}" alt="{{ App\Models\ContentBlock::get('brand_name') }}" style="height:48px;width:auto">
                     @else
                         <span class="brand-worker">
                             <i class="fa-solid fa-screwdriver-wrench"></i>

@@ -17,7 +17,7 @@
             <a class="admin-brand" href="{{ route('admin.dashboard') }}">
                 @php($logo = App\Models\ContentBlock::get('logo_image'))
                 @if($logo)
-                    <img src="{{ Storage::url($logo) }}" alt="Drillpop" style="height:44px;width:auto;border-radius:6px">
+                    <img src="{{ App\Models\ContentBlock::imageUrl('logo_image') }}" alt="Drillpop" style="height:44px;width:auto;border-radius:6px">
                 @else
                     <span><i class="fa-solid fa-screwdriver-wrench"></i></span>
                 @endif

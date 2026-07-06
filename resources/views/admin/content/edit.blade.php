@@ -18,6 +18,28 @@ document.addEventListener('DOMContentLoaded', () => {
             height: 300,
         });
     }
+
+    document.querySelectorAll('.image-block').forEach(block => {
+        const fileInput = block.querySelector('.image-file-input');
+        const urlInput = block.querySelector('.image-url-input');
+        const preview = block.querySelector('.image-preview');
+        if (fileInput) {
+            fileInput.addEventListener('change', () => {
+                const file = fileInput.files?.[0];
+                if (file && preview) {
+                    const reader = new FileReader();
+                    reader.onload = e => { preview.src = e.target.result; preview.style.display = 'block'; };
+                    reader.readAsDataURL(file);
+                    if (urlInput) urlInput.value = '';
+                }
+            });
+        }
+        if (urlInput) {
+            urlInput.addEventListener('input', () => {
+                if (urlInput.value && fileInput) fileInput.value = '';
+            });
+        }
+    });
 });
 </script>
 @endpush
@@ -47,16 +69,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 @switch($block->type)
                     @case('image')
-                        @if($block->value)
-                            <img src="{{ Storage::url($block->value) }}" alt="" style="max-width:200px;display:block;margin:0 20px .5rem;border-radius:6px">
-                        @endif
-                        <label class="file-field" style="margin:0 20px 10px">
-                            <i class="fa-solid fa-upload"></i><span>Upload image</span>
-                            <input type="file" name="blocks[{{ $block->id }}][file]" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/x-icon,image/vnd.microsoft.icon">
-                        </label>
-                        <div style="padding:0 20px">
-                            <small style="color:var(--muted)">Or enter a URL:</small>
-                            <input type="url" name="blocks[{{ $block->id }}][value]" value="{{ old("blocks.{$block->id}.value", $block->value) }}" placeholder="https://... or storage path">
+                        <div class="image-block">
+                            @if($block->value)
+                                <img class="image-preview" src="{{ Storage::url($block->value) }}" alt="" style="max-width:200px;display:block;margin:0 20px .5rem;border-radius:6px">
+                            @else
+                                <img class="image-preview" src="" alt="" style="display:none;max-width:200px;margin:0 20px .5rem;border-radius:6px">
+                            @endif
+                            <label class="file-field" style="margin:0 20px 10px">
+                                <i class="fa-solid fa-upload"></i><span>Upload image</span>
+                                <input class="image-file-input" type="file" name="blocks[{{ $block->id }}][file]" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/x-icon,image/vnd.microsoft.icon">
+                            </label>
+                            <div style="padding:0 20px">
+                                <small style="color:var(--muted)">Or enter a URL:</small>
+                                <input class="image-url-input" type="url" name="blocks[{{ $block->id }}][value]" value="{{ old("blocks.{$block->id}.value", $block->value) }}" placeholder="https://... or storage path">
+                            </div>
                         </div>
                         @break
                     @case('textarea')

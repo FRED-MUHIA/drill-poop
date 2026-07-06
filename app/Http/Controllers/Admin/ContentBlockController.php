@@ -40,16 +40,19 @@ class ContentBlockController extends Controller
 
             $block = $blocks->get((int) $id);
 
-            $value = match ($block->type) {
-                'image' => $data['value'] ?? '',
-                default => $data['value'] ?? '',
-            };
+            $value = $block->value;
 
-            if ($block->type === 'image' && $request->hasFile("blocks.{$id}.file")) {
-                if ($value && Storage::disk('public')->exists($value)) {
-                    Storage::disk('public')->delete($value);
+            if ($block->type === 'image') {
+                if ($request->hasFile("blocks.{$id}.file")) {
+                    if ($value && Storage::disk('public')->exists($value)) {
+                        Storage::disk('public')->delete($value);
+                    }
+                    $value = $request->file("blocks.{$id}.file")->store('content', 'public');
+                } elseif (isset($data['value']) && $data['value'] !== '') {
+                    $value = $data['value'];
                 }
-                $value = $request->file("blocks.{$id}.file")->store('content', 'public');
+            } else {
+                $value = $data['value'] ?? $value;
             }
 
             $block->update(['value' => $value, 'is_active' => (bool) ($data['is_active'] ?? true)]);
