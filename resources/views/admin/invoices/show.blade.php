@@ -28,7 +28,11 @@
         </div>
         <div>
             <label style="font-weight:700;font-size:12px;color:#6b7d8c;margin-bottom:4px;display:block">Public verification link</label>
-            <a href="{{ route('invoice.verify', $invoice->verification_code) }}" target="_blank">{{ route('invoice.verify', $invoice->verification_code) }}</a>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                <input id="invoiceLink" type="text" value="{{ route('invoice.verify', $invoice->verification_code) }}" readonly style="flex:1;min-width:200px;padding:8px 10px;border:1px solid #d1d9e6;border-radius:6px;font-size:12px;background:#fff" onclick="this.select()">
+                <a class="admin-primary small" href="{{ route('invoice.verify', $invoice->verification_code) }}" target="_blank" style="display:inline-flex"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open</a>
+                <button class="admin-secondary small" type="button" style="display:inline-flex" onclick="document.getElementById('invoiceLink').select();navigator.clipboard.writeText(document.getElementById('invoiceLink').value)"><i class="fa-solid fa-copy"></i> Copy</button>
+            </div>
         </div>
         <div>
             <label style="font-weight:700;font-size:12px;color:#6b7d8c;margin-bottom:4px;display:block">Download PDF</label>
