@@ -83,6 +83,13 @@ document.addEventListener('DOMContentLoaded', () => {
                                 <small style="color:var(--muted)">Or enter a URL:</small>
                                 <input class="image-url-input" type="url" name="blocks[{{ $block->id }}][value]" value="{{ old("blocks.{$block->id}.value", $block->value) }}" placeholder="https://... or storage path">
                             </div>
+                            @if($block->value)
+                                <label class="toggle-field" style="margin:0 20px;padding:10px 0 0">
+                                    <input type="checkbox" name="blocks[{{ $block->id }}][remove_image]" value="1">
+                                    <span></span>
+                                    <div><strong style="color:#c62828;font-size:12px">Remove this image</strong></div>
+                                </label>
+                            @endif
                         </div>
                         @break
                     @case('textarea')

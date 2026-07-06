@@ -43,7 +43,12 @@ class ContentBlockController extends Controller
             $value = $block->value;
 
             if ($block->type === 'image') {
-                if ($request->hasFile("blocks.{$id}.file")) {
+                if (! empty($data['remove_image'])) {
+                    if ($value && Storage::disk('public')->exists($value)) {
+                        Storage::disk('public')->delete($value);
+                    }
+                    $value = '';
+                } elseif ($request->hasFile("blocks.{$id}.file")) {
                     if ($value && Storage::disk('public')->exists($value)) {
                         Storage::disk('public')->delete($value);
                     }
