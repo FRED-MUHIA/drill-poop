@@ -16,7 +16,7 @@
 @if($invoice->receipts->isNotEmpty())<section class="admin-panel payment-history no-print"><div class="panel-head"><div><h3>Payment history</h3></div></div>@foreach($invoice->receipts as $receipt)<a href="{{ route('admin.receipts.show', $receipt) }}"><span>{{ $receipt->receipt_date->format('M d, Y') }}</span><strong>{{ $receipt->receipt_number }}</strong><em>{{ ucwords(str_replace('_', ' ', $receipt->payment_method)) }}</em><b>KSH {{ number_format($receipt->amount, 2) }}</b></a>@endforeach</section>@endif
 
 @if($invoice->verification_code)<section class="admin-panel no-print" style="margin-top:24px">
-    <div class="panel-head"><div><h3>Verification &amp; sharing</h3></div></div>
+    <div class="panel-head"><div><h3>Share invoice</h3></div></div>
     <div class="form-grid two" style="margin:16px">
         <div>
             <label style="font-weight:700;font-size:12px;color:#6b7d8c;margin-bottom:4px;display:block">Verification code</label>
@@ -24,13 +24,13 @@
         </div>
         <div>
             <label style="font-weight:700;font-size:12px;color:#6b7d8c;margin-bottom:4px;display:block">QR code</label>
-            <img src="https://chart.googleapis.com/chart?cht=qr&chs=120x120&chl={{ urlencode(route('invoice.verify', $invoice->verification_code)) }}" alt="QR" style="border-radius:8px" width="120" height="120">
+            <img src="https://chart.googleapis.com/chart?cht=qr&chs=120x120&chl={{ urlencode(route('invoice.share', $invoice->verification_code)) }}" alt="QR" style="border-radius:8px" width="120" height="120">
         </div>
         <div>
-            <label style="font-weight:700;font-size:12px;color:#6b7d8c;margin-bottom:4px;display:block">Public verification link</label>
+            <label style="font-weight:700;font-size:12px;color:#6b7d8c;margin-bottom:4px;display:block">Share invoice link</label>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-                <input id="invoiceLink" type="text" value="{{ route('invoice.verify', $invoice->verification_code) }}" readonly style="flex:1;min-width:200px;padding:8px 10px;border:1px solid #d1d9e6;border-radius:6px;font-size:12px;background:#fff" onclick="this.select()">
-                <a class="admin-primary small" href="{{ route('invoice.verify', $invoice->verification_code) }}" target="_blank" style="display:inline-flex"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open</a>
+                <input id="invoiceLink" type="text" value="{{ route('invoice.share', $invoice->verification_code) }}" readonly style="flex:1;min-width:200px;padding:8px 10px;border:1px solid #d1d9e6;border-radius:6px;font-size:12px;background:#fff" onclick="this.select()">
+                <a class="admin-primary small" href="{{ route('invoice.share', $invoice->verification_code) }}" target="_blank" style="display:inline-flex"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open</a>
                 <button class="admin-secondary small" type="button" style="display:inline-flex" onclick="document.getElementById('invoiceLink').select();navigator.clipboard.writeText(document.getElementById('invoiceLink').value)"><i class="fa-solid fa-copy"></i> Copy</button>
             </div>
         </div>

@@ -32,7 +32,7 @@ Route::get('/shop', [ShopController::class, 'index'])->name('shop');
 Route::get('/shop/{slug}', [ShopController::class, 'show'])->name('products.show');
 Route::post('/bookings', [BookingController::class, 'store'])->name('bookings.store');
 
-Route::get('/invoice/verify/{code}', [InvoiceVerifyController::class, 'verify'])->name('invoice.verify');
+Route::get('/invoice/{code}', [InvoiceVerifyController::class, 'verify'])->name('invoice.share');
 Route::get('/invoice/{invoice}/download', [InvoiceDownloadController::class, 'download'])->name('invoice.download');
 
 Route::prefix('admin')->name('admin.')->group(function () {
