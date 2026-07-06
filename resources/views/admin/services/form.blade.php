@@ -3,22 +3,6 @@
 @section('page-title', $service->exists ? 'Edit Service' : 'Add Service')
 
 @push('scripts')
-<script src="https://cdn.tiny.cloud/1/no-api-key/tinymce/7/tinymce.min.js" referrerpolicy="origin"></script>
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-    if (typeof tinymce !== 'undefined') {
-        tinymce.init({
-            selector: '.tinymce-editor',
-            plugins: 'lists link image',
-            toolbar: 'undo redo | bold italic | bullist numlist | link image',
-            menubar: false,
-            branding: false,
-            promotion: false,
-            height: 350,
-        });
-    }
-});
-</script>
 @endpush
 
 @section('content')
@@ -36,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <label class="span-two">Short description<input type="text" name="short_description" value="{{ old('short_description', $service->short_description) }}" required></label>
             <label>Icon class<small>e.g. fa-solid fa-faucet-drip</small><input type="text" name="icon" value="{{ old('icon', $service->icon) }}" placeholder="fa-solid fa-wrench"></label>
             <label>Image URL<input type="url" name="image_url" value="{{ old('image_url', $service->image_url) }}" placeholder="https://..."></label>
-            <label class="span-two">Full description<textarea class="tinymce-editor" name="description" rows="8">{{ old('description', $service->description) }}</textarea></label>
+            <label class="span-two">Full description<textarea name="description" rows="8">{{ old('description', $service->description) }}</textarea></label>
         </div>
     </section>
     <aside class="form-side">

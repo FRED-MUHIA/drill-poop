@@ -3,22 +3,6 @@
 @section('page-title', $project->exists ? 'Edit Project' : 'Add Project')
 
 @push('scripts')
-<script src="https://cdn.tiny.cloud/1/no-api-key/tinymce/7/tinymce.min.js" referrerpolicy="origin"></script>
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-    if (typeof tinymce !== 'undefined') {
-        tinymce.init({
-            selector: '.tinymce-editor',
-            plugins: 'lists link image',
-            toolbar: 'undo redo | bold italic | bullist numlist | link image',
-            menubar: false,
-            branding: false,
-            promotion: false,
-            height: 300,
-        });
-    }
-});
-</script>
 @endpush
 
 @section('content')
@@ -35,7 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <label class="span-two">Title<input type="text" name="title" value="{{ old('title', $project->title) }}" required></label>
             <label>Location<input type="text" name="location" value="{{ old('location', $project->location) }}" placeholder="City, State"></label>
             <label>Completed date<input type="date" name="completed_at" value="{{ old('completed_at', $project->completed_at?->format('Y-m-d')) }}"></label>
-            <label class="span-two">Summary<textarea class="tinymce-editor" name="summary" rows="5">{{ old('summary', $project->summary) }}</textarea></label>
+            <label class="span-two">Summary<textarea name="summary" rows="5">{{ old('summary', $project->summary) }}</textarea></label>
             <label class="span-two">Image URL<input type="url" name="image_url" value="{{ old('image_url', $project->image_url) }}" placeholder="https://..."></label>
             <label>Budget ($)<input type="number" step="0.01" min="0" name="budget" value="{{ old('budget', $project->budget) }}"></label>
         </div>

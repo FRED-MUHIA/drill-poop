@@ -3,22 +3,8 @@
 @section('page-title', "Website Content — ".ucfirst($page))
 
 @push('scripts')
-<script src="https://cdn.tiny.cloud/1/no-api-key/tinymce/7/tinymce.min.js" referrerpolicy="origin"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-    const editors = document.querySelectorAll('.tinymce-editor');
-    if (editors.length && typeof tinymce !== 'undefined') {
-        tinymce.init({
-            selector: '.tinymce-editor',
-            plugins: 'lists link image',
-            toolbar: 'undo redo | bold italic | bullist numlist | link image',
-            menubar: false,
-            branding: false,
-            promotion: false,
-            height: 300,
-        });
-    }
-
     document.querySelectorAll('.image-block').forEach(block => {
         const fileInput = block.querySelector('.image-file-input');
         const urlInput = block.querySelector('.image-url-input');
@@ -93,10 +79,10 @@ document.addEventListener('DOMContentLoaded', () => {
                         </div>
                         @break
                     @case('textarea')
-                        <textarea class="tinymce-editor" name="blocks[{{ $block->id }}][value]" rows="4" style="margin:0 20px">{{ old("blocks.{$block->id}.value", $block->value) }}</textarea>
+                        <textarea name="blocks[{{ $block->id }}][value]" rows="4" style="margin:0 20px">{{ old("blocks.{$block->id}.value", $block->value) }}</textarea>
                         @break
                     @case('html')
-                        <textarea class="tinymce-editor" name="blocks[{{ $block->id }}][value]" rows="8" style="margin:0 20px">{{ old("blocks.{$block->id}.value", $block->value) }}</textarea>
+                        <textarea name="blocks[{{ $block->id }}][value]" rows="8" style="margin:0 20px">{{ old("blocks.{$block->id}.value", $block->value) }}</textarea>
                         @break
                     @default
                         <div style="padding:0 20px">
