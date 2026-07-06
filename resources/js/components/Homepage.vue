@@ -44,8 +44,8 @@ const articles = [
 ];
 
 const coupons = [
-    { amount: c("home_coupon_1_amount", "$30"), off: c("home_coupon_1_off", "Off"), title: c("home_coupon_1_title", "New Faucet Replacement"), tag: c("home_coupon_1_tag", "All Repair Coupons"), color: "blue" },
-    { amount: c("home_coupon_2_amount", "$15"), off: c("home_coupon_2_off", "Off"), title: c("home_coupon_2_title", "Water Filter Installation"), tag: c("home_coupon_2_tag", "All Repair Coupons"), color: "red" },
+    { amount: c("home_coupon_1_amount", "KSH 30"), off: c("home_coupon_1_off", "Off"), title: c("home_coupon_1_title", "New Faucet Replacement"), tag: c("home_coupon_1_tag", "All Repair Coupons"), color: "blue" },
+    { amount: c("home_coupon_2_amount", "KSH 15"), off: c("home_coupon_2_off", "Off"), title: c("home_coupon_2_title", "Water Filter Installation"), tag: c("home_coupon_2_tag", "All Repair Coupons"), color: "red" },
 ];
 
 const clients = [

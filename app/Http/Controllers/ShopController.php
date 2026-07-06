@@ -103,7 +103,7 @@ class ShopController extends Controller
                 'old_price' => 69.00,
                 'rating' => 4.7,
                 'reviews' => 39,
-                'badge' => 'Save $15',
+                'badge' => 'Save KSH 15',
                 'stock' => 9,
                 'image' => 'https://images.unsplash.com/photo-1581147036324-c1c89c2c8b5c?auto=format&fit=crop&w=900&q=88',
                 'description' => 'Fast, reliable measurements with area, volume, and continuous measuring modes.',
