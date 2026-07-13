@@ -60,7 +60,6 @@
                     <a class="{{ request()->routeIs('shop', 'products.*') ? 'active' : '' }}" href="{{ route('shop') }}">{{ App\Models\ContentBlock::get('nav_shop') }}</a>
                     <a class="{{ request()->routeIs('projects') ? 'active' : '' }}" href="{{ route('projects') }}">{{ App\Models\ContentBlock::get('nav_projects') }}</a>
                     <a class="{{ request()->routeIs('booking') ? 'active' : '' }}" href="{{ route('booking') }}">{{ App\Models\ContentBlock::get('nav_booking') }}</a>
-                    <a class="{{ request()->routeIs('blog') ? 'active' : '' }}" href="{{ route('blog') }}">{{ App\Models\ContentBlock::get('nav_blog') }}</a>
                     <a class="{{ request()->routeIs('contact') ? 'active' : '' }}" href="{{ route('contact') }}">{{ App\Models\ContentBlock::get('nav_contact') }}</a>
                 </nav>
 

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 
 class Project extends Model
 {
@@ -21,4 +22,21 @@ class Project extends Model
         'completed_at' => 'date',
         'is_featured' => 'boolean',
     ];
+
+    public function getImageSrcAttribute(): ?string
+    {
+        if (! $this->image_url) {
+            return null;
+        }
+
+        if (str_starts_with($this->image_url, 'http')) {
+            return $this->image_url;
+        }
+
+        if (str_starts_with($this->image_url, '/')) {
+            return asset(ltrim($this->image_url, '/'));
+        }
+
+        return Storage::url($this->image_url);
+    }
 }

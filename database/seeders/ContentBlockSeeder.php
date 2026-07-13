@@ -28,7 +28,6 @@ class ContentBlockSeeder extends Seeder
         ['nav_shop', 'Nav — Shop', 'nav', 'text', 'Shop'],
         ['nav_projects', 'Nav — Projects', 'nav', 'text', 'Projects'],
         ['nav_booking', 'Nav — Booking', 'nav', 'text', 'Booking'],
-        ['nav_blog', 'Nav — Blog', 'nav', 'text', 'Blog'],
         ['nav_contact', 'Nav — Contact Us', 'nav', 'text', 'Contact Us'],
 
         // ─── Header ──────────────────────────────────────────────
@@ -114,20 +113,6 @@ class ContentBlockSeeder extends Seeder
         ['home_cta_btn', 'Home — CTA Button', 'home', 'text', 'Request a Free Estimate'],
         ['home_cta_btn_url', 'Home — CTA Button URL', 'home', 'text', '/booking'],
 
-        // ─── Homepage — Blog / News ─────────────────────────────
-        ['home_news_kicker', 'Home — News Kicker', 'home', 'text', 'Company News'],
-        ['home_news_title', 'Home — News Title', 'home', 'text', 'Latest Articles & Blogs'],
-        ['home_news_text', 'Home — News Text', 'home', 'textarea', 'Need repair or replacement help? Call 1-800-456-7890 and speak with a Drillpop specialist today.'],
-        ['home_news_btn', 'Home — News Button', 'home', 'text', 'Explore More'],
-        ['home_news_btn_url', 'Home — News Button URL', 'home', 'text', '/blog'],
-        ['home_article_1_image', 'Home — Article 1 Image', 'home', 'text', 'https://images.unsplash.com/photo-1607400201515-c2c41c07d307?auto=format&fit=crop&w=760&q=85'],
-        ['home_article_1_title', 'Home — Article 1 Title', 'home', 'text', 'How our team solves common household repair issues.'],
-        ['home_article_2_image', 'Home — Article 2 Image', 'home', 'text', 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=760&q=85'],
-        ['home_article_2_title', 'Home — Article 2 Title', 'home', 'text', 'When to call a handyman for plumbing maintenance.'],
-        ['home_article_tag', 'Home — Article Tag', 'home', 'text', 'Company Insights'],
-        ['home_article_date', 'Home — Article Date', 'home', 'text', 'March 07, 2022'],
-        ['home_article_link', 'Home — Article Link Text', 'home', 'text', 'Continue Reading'],
-
         // ─── Homepage — Coupons ─────────────────────────────────
         ['home_coupons_kicker', 'Home — Coupons Kicker', 'home', 'text', 'Discounts & Offers'],
         ['home_coupons_title', 'Home — Coupons Title', 'home', 'text', 'Get Coupons'],
@@ -178,23 +163,6 @@ class ContentBlockSeeder extends Seeder
         ['projects_hero_title', 'Projects — Hero Title', 'projects', 'text', 'Finished work with practical results.'],
         ['projects_hero_text', 'Projects — Hero Text', 'projects', 'textarea', 'Browse examples of the home repair, maintenance, and improvement jobs our team handles every week.'],
         ['projects_hero_image', 'Projects — Hero Image URL', 'projects', 'text', 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=760&q=85'],
-
-        // ─── Blog Page ──────────────────────────────────────────
-        ['blog_hero_kicker', 'Blog — Hero Kicker', 'blog', 'text', 'Company News'],
-        ['blog_hero_title', 'Blog — Hero Title', 'blog', 'text', 'Helpful repair notes from Drillpop.'],
-        ['blog_hero_text', 'Blog — Hero Text', 'blog', 'textarea', 'Short guides for preventing common home issues and knowing when it is time to call a specialist.'],
-        ['blog_hero_image', 'Blog — Hero Image URL', 'blog', 'text', 'https://images.unsplash.com/photo-1591955506264-3f5a6834570a?auto=format&fit=crop&w=760&q=85'],
-        ['blog_article_1_image', 'Blog — Article 1 Image', 'blog', 'text', 'https://images.unsplash.com/photo-1607400201515-c2c41c07d307?auto=format&fit=crop&w=760&q=85'],
-        ['blog_article_1_title', 'Blog — Article 1 Title', 'blog', 'text', 'How we solve common household repair problems.'],
-        ['blog_article_1_text', 'Blog — Article 1 Text', 'blog', 'textarea', 'A look at how simple preparation helps technicians finish work faster and cleaner.'],
-        ['blog_article_2_image', 'Blog — Article 2 Image', 'blog', 'text', 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=760&q=85'],
-        ['blog_article_2_title', 'Blog — Article 2 Title', 'blog', 'text', 'When to call for plumbing maintenance.'],
-        ['blog_article_2_text', 'Blog — Article 2 Text', 'blog', 'textarea', 'The early signs that a leak, clog, or fixture issue needs professional attention.'],
-        ['blog_article_3_image', 'Blog — Article 3 Image', 'blog', 'text', 'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=760&q=85'],
-        ['blog_article_3_title', 'Blog — Article 3 Title', 'blog', 'text', 'What to prepare before a handyman visit.'],
-        ['blog_article_3_text', 'Blog — Article 3 Text', 'blog', 'textarea', 'A quick checklist that helps homeowners get the most from a scheduled appointment.'],
-        ['blog_article_tag', 'Blog — Article Tag', 'blog', 'text', 'Company Insights'],
-        ['blog_article_link', 'Blog — Article Link Text', 'blog', 'text', 'Ask Drillpop'],
 
         // ─── Contact Page ───────────────────────────────────────
         ['contact_hero_kicker', 'Contact — Hero Kicker', 'contact', 'text', 'Contact Us'],

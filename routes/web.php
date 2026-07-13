@@ -27,7 +27,6 @@ Route::get('/about', fn () => view('pages.about'))->name('about');
 Route::get('/services', fn () => view('pages.services', ['services' => Service::orderByDesc('is_featured')->orderBy('sort_order')->get()]))->name('services');
 Route::get('/projects', fn () => view('pages.projects', ['projects' => Project::orderByDesc('is_featured')->orderBy('sort_order')->get()]))->name('projects');
 Route::get('/booking', [BookingController::class, 'create'])->name('booking');
-Route::get('/blog', fn () => view('pages.blog'))->name('blog');
 Route::get('/contact', fn () => view('pages.contact'))->name('contact');
 Route::get('/shop', [ShopController::class, 'index'])->name('shop');
 Route::get('/shop/{slug}', [ShopController::class, 'show'])->name('products.show');

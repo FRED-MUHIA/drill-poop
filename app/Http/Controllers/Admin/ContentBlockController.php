@@ -11,9 +11,27 @@ use Illuminate\View\View;
 
 class ContentBlockController extends Controller
 {
+    private const REMOVED_CONTENT_KEYS = [
+        'nav_blog',
+        'home_news_kicker',
+        'home_news_title',
+        'home_news_text',
+        'home_news_btn',
+        'home_news_btn_url',
+        'home_article_1_image',
+        'home_article_1_title',
+        'home_article_2_image',
+        'home_article_2_title',
+        'home_article_tag',
+        'home_article_date',
+        'home_article_link',
+    ];
+
     public function index(): View
     {
         $pages = ContentBlock::orderBy('sort_order')
+            ->where('page', '!=', 'blog')
+            ->whereNotIn('key', self::REMOVED_CONTENT_KEYS)
             ->get()
             ->groupBy(fn ($block) => $block->page ?? 'general');
 
@@ -22,7 +40,10 @@ class ContentBlockController extends Controller
 
     public function edit(string $page): View
     {
+        abort_if($page === 'blog', 404);
+
         $blocks = ContentBlock::where('page', $page)
+            ->whereNotIn('key', self::REMOVED_CONTENT_KEYS)
             ->orderBy('sort_order')
             ->get();
 

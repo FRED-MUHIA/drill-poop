@@ -38,11 +38,6 @@ const homeServices = props.services.length
         { icon: "fa-solid fa-key", title: ["Locksmith", "Service"] },
     ];
 
-const articles = [
-    { image: c("home_article_1_image"), title: c("home_article_1_title", "How our team solves common household repair issues.") },
-    { image: c("home_article_2_image"), title: c("home_article_2_title", "When to call a handyman for plumbing maintenance.") },
-];
-
 const coupons = [
     { amount: c("home_coupon_1_amount", "KSH 30"), off: c("home_coupon_1_off", "Off"), title: c("home_coupon_1_title", "New Faucet Replacement"), tag: c("home_coupon_1_tag", "All Repair Coupons"), color: "blue" },
     { amount: c("home_coupon_2_amount", "KSH 15"), off: c("home_coupon_2_off", "Off"), title: c("home_coupon_2_title", "Water Filter Installation"), tag: c("home_coupon_2_tag", "All Repair Coupons"), color: "red" },
@@ -186,24 +181,6 @@ const statItems = [
                     </div>
                 </div>
                 <a :href="c('home_cta_btn_url', '/booking')">{{ c("home_cta_btn", "Request a Free Estimate") }}</a>
-            </div>
-        </section>
-
-        <section class="news-section" id="blog" data-reveal>
-            <div class="container news-grid">
-                <div class="news-intro">
-                    <span class="section-kicker blue">{{ c("home_news_kicker", "Company News") }}</span>
-                    <h2>{{ c("home_news_title", "Latest Articles & Blogs") }}</h2>
-                    <p>{{ c("home_news_text", "Need repair or replacement help? Call 1-800-456-7890 and speak with a Drillpop specialist today.") }}</p>
-                    <a :href="c('home_news_btn_url', '/blog')">{{ c("home_news_btn", "Explore More") }} <i class="fa-solid fa-arrow-right"></i></a>
-                </div>
-
-                <article v-for="article in articles" :key="article.image" class="article-card">
-                    <img :src="article.image" :alt="article.title">
-                    <span>{{ c("home_article_tag", "Company Insights") }}{{ c("home_article_date") ? ', ' + c('home_article_date') : '' }}</span>
-                    <h3>{{ article.title }}</h3>
-                    <a :href="c('home_news_btn_url', '/blog')">{{ c("home_article_link", "Continue Reading") }}</a>
-                </article>
             </div>
         </section>
 

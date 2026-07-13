@@ -1601,96 +1601,6 @@ textarea {
     box-shadow: 0 12px 22px rgba(2, 17, 32, 0.18);
 }
 
-.news-section {
-    background:
-        linear-gradient(135deg, #1a68ac 0%, var(--brand-blue) 100%);
-    padding: 86px 0 92px;
-}
-
-.news-grid {
-    display: grid;
-    grid-template-columns: 0.8fr 1fr 1fr;
-    gap: 26px;
-    align-items: start;
-}
-
-.section-kicker.blue {
-    color: #9ee4d4;
-}
-
-.news-intro h2 {
-    margin: 12px 0 44px;
-    color: #ffffff;
-    font-size: 32px;
-    line-height: 0.95;
-    font-weight: 900;
-}
-
-.news-intro p {
-    max-width: 240px;
-    margin: 0 0 18px;
-    color: #ffffff;
-    font-size: 12px;
-    line-height: 1.65;
-    font-weight: 800;
-}
-
-.news-intro a,
-.article-card a {
-    color: #ffffff;
-    font-size: 11px;
-    font-weight: 900;
-    letter-spacing: 0.4px;
-    text-transform: uppercase;
-}
-
-.article-card {
-    color: #ffffff;
-    transition: transform 0.25s ease;
-}
-
-.article-card:hover {
-    transform: translateY(-4px);
-}
-
-.article-card img {
-    width: 100%;
-    height: 158px;
-    object-fit: cover;
-    border-radius: var(--radius-sm);
-    margin-bottom: 22px;
-    box-shadow: var(--shadow-md);
-}
-
-.article-card span {
-    display: block;
-    color: #d9e6ff;
-    font-size: 9px;
-    line-height: 1.4;
-    font-weight: 900;
-    letter-spacing: 0.4px;
-    text-transform: uppercase;
-}
-
-.article-card h3 {
-    max-width: 270px;
-    margin: 7px 0 14px;
-    color: #ffffff;
-    font-size: 16px;
-    line-height: 1.35;
-    font-weight: 900;
-}
-
-.article-card a::before {
-    content: "";
-    display: inline-block;
-    width: 18px;
-    height: 2px;
-    margin-right: 8px;
-    vertical-align: middle;
-    background: #ffffff;
-}
-
 .coupons-section {
     background: #ffffff;
     padding: 78px 0 56px;
@@ -1957,8 +1867,7 @@ textarea {
 }
 
 .page-card:hover,
-.project-card:hover,
-.blog-card:hover {
+.project-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 18px 32px rgba(2, 17, 32, 0.12);
 }
@@ -1995,8 +1904,7 @@ textarea {
     flex-direction: column;
 }
 
-.service-page-card a,
-.blog-card a {
+.service-page-card a {
     margin-top: auto;
     color: var(--red);
     font-size: 12px;
@@ -2005,15 +1913,13 @@ textarea {
     text-transform: uppercase;
 }
 
-.project-grid,
-.blog-page-grid {
+.project-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 26px;
 }
 
-.project-card,
-.blog-card {
+.project-card {
     overflow: hidden;
     background: var(--surface);
     border: 1px solid rgba(220, 227, 235, 0.78);
@@ -2022,20 +1928,17 @@ textarea {
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.project-card img,
-.blog-card img {
+.project-card img {
     width: 100%;
     height: 210px;
     object-fit: cover;
 }
 
-.project-card div,
-.blog-card div {
+.project-card div {
     padding: 24px;
 }
 
-.project-card span,
-.blog-card span {
+.project-card span {
     color: var(--red);
     font-size: 10px;
     font-weight: 900;
@@ -2043,8 +1946,7 @@ textarea {
     text-transform: uppercase;
 }
 
-.project-card h2,
-.blog-card h2 {
+.project-card h2 {
     margin: 8px 0 11px;
     color: var(--ink);
     font-size: 23px;
@@ -2052,8 +1954,7 @@ textarea {
     font-weight: 900;
 }
 
-.project-card p,
-.blog-card p {
+.project-card p {
     margin: 0 0 18px;
     color: #42566d;
     font-size: 14px;
@@ -2392,7 +2293,6 @@ textarea {
         gap: 16px;
     }
 
-    .news-grid,
     .coupons-grid {
         grid-template-columns: 0.72fr 1fr 1fr;
     }
@@ -2415,8 +2315,7 @@ textarea {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
-    .project-grid,
-    .blog-page-grid {
+    .project-grid {
         gap: 20px;
     }
 }
@@ -2522,17 +2421,10 @@ textarea {
         justify-content: center;
     }
 
-    .news-grid,
     .coupons-grid {
         grid-template-columns: 1fr;
     }
 
-    .news-intro h2 {
-        margin-bottom: 18px;
-    }
-
-    .news-intro p,
-    .article-card h3,
     .coupons-copy p {
         max-width: none;
     }
@@ -2579,7 +2471,6 @@ textarea {
 
     .services-page-grid,
     .project-grid,
-    .blog-page-grid,
     .contact-page-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -2731,14 +2622,9 @@ textarea {
         font-size: 19px;
     }
 
-    .news-section,
     .coupons-section {
         padding-top: 58px;
         padding-bottom: 60px;
-    }
-
-    .article-card img {
-        height: 205px;
     }
 
     .coupon-card strong {
@@ -2777,7 +2663,6 @@ textarea {
     .page-card-grid,
     .services-page-grid,
     .project-grid,
-    .blog-page-grid,
     .contact-page-grid {
         grid-template-columns: 1fr;
     }
@@ -2787,8 +2672,7 @@ textarea {
         font-size: 28px;
     }
 
-    .project-card img,
-    .blog-card img {
+    .project-card img {
         height: 205px;
     }
 }
