@@ -124,7 +124,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
     </div>
 
-    <form method="POST" action="{{ route('admin.content.update', $page) }}" enctype="multipart/form-data" data-builder-form>
+    <form method="POST" action="{{ route('admin.content.update', $page) }}" enctype="multipart/form-data" novalidate data-builder-form>
         @csrf
 
         <div class="builder-workbench">
@@ -235,7 +235,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                     @else
                                         <label class="builder-input-label">
                                             <span>{{ $block->builder_input === 'url' ? 'Link or path' : 'Text' }}</span>
-                                            <input type="{{ in_array($block->builder_input, ['email', 'tel'], true) ? $block->builder_input : 'text' }}"
+                                            <input type="text"
                                                 name="blocks[{{ $block->id }}][value]"
                                                 value="{{ $fieldValue }}"
                                                 data-count-field>
