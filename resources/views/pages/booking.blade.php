@@ -27,7 +27,7 @@
             </div>
 
             <aside class="appointment-panel page-form-panel" aria-label="Schedule an appointment">
-                <h2><span>{{ App\Models\ContentBlock::get('booking_note_kicker') }}</span> an Appointment</h2>
+                <h2><span>{{ App\Models\ContentBlock::get('booking_note_kicker') }}</span> {{ App\Models\ContentBlock::get('home_appointment_title', 'an Appointment') }}</h2>
 
                 @if (session('booking_success'))
                     <div class="alert-success">{{ session('booking_success') }}</div>

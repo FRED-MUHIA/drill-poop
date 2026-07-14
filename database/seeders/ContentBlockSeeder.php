@@ -41,6 +41,10 @@ class ContentBlockSeeder extends Seeder
         ['header_cart_subtotal', 'Header — Cart Subtotal Label', 'header', 'text', 'Subtotal'],
         ['header_cart_taxes', 'Header — Cart Tax Notice', 'header', 'textarea', 'Taxes and delivery are confirmed with your order.'],
         ['header_cart_checkout', 'Header — Cart Checkout Btn', 'header', 'text', 'Request order'],
+        ['header_cart_subject', 'Header — Cart Email Subject', 'header', 'text', 'Drillpop product order'],
+        ['header_cart_email_intro', 'Header — Cart Email Intro', 'header', 'textarea', 'Hello Drillpop, I would like to order:'],
+        ['header_cart_email_total', 'Header — Cart Email Total Label', 'header', 'text', 'Estimated subtotal:'],
+        ['header_cart_added_suffix', 'Header — Cart Added Toast Suffix', 'header', 'text', 'added to your cart'],
 
         // ─── Homepage — Hero ────────────────────────────────────
         ['home_hero_kicker', 'Home — Hero Kicker', 'home', 'text', 'Handyman Expertise'],
@@ -157,12 +161,15 @@ class ContentBlockSeeder extends Seeder
         ['services_hero_title', 'Services — Hero Title', 'services', 'text', 'One team for everyday repairs.'],
         ['services_hero_text', 'Services — Hero Text', 'services', 'textarea', 'Choose the service you need and we will match the right Drillpop specialist to your home.'],
         ['services_hero_image', 'Services — Hero Image URL', 'services', 'text', 'https://images.unsplash.com/photo-1607400201515-c2c41c07d307?auto=format&fit=crop&w=760&q=85'],
+        ['services_empty_text', 'Services — Empty Text', 'services', 'text', 'No services available yet.'],
 
         // ─── Projects Page ──────────────────────────────────────
         ['projects_hero_kicker', 'Projects — Hero Kicker', 'projects', 'text', 'Projects'],
         ['projects_hero_title', 'Projects — Hero Title', 'projects', 'text', 'Finished work with practical results.'],
         ['projects_hero_text', 'Projects — Hero Text', 'projects', 'textarea', 'Browse examples of the home repair, maintenance, and improvement jobs our team handles every week.'],
         ['projects_hero_image', 'Projects — Hero Image URL', 'projects', 'text', 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=760&q=85'],
+        ['projects_card_label', 'Projects — Card Label', 'projects', 'text', 'Drillpop Project'],
+        ['projects_empty_text', 'Projects — Empty Text', 'projects', 'text', 'No projects available yet.'],
 
         // ─── Contact Page ───────────────────────────────────────
         ['contact_hero_kicker', 'Contact — Hero Kicker', 'contact', 'text', 'Contact Us'],
@@ -193,10 +200,31 @@ class ContentBlockSeeder extends Seeder
         ['shop_perk_1', 'Shop — Perk 1', 'shop', 'text', 'Fast delivery'],
         ['shop_perk_2', 'Shop — Perk 2', 'shop', 'text', '30-day returns'],
         ['shop_perk_3', 'Shop — Perk 3', 'shop', 'text', '1-year cover'],
+        ['shop_hero_action', 'Shop — Hero Action', 'shop', 'text', 'Shop the collection'],
+        ['shop_featured_from', 'Shop — Featured From Label', 'shop', 'text', 'Featured from'],
         ['shop_catalog_title', 'Shop — Catalog Title', 'shop', 'text', 'Built to get it done'],
         ['shop_catalog_subtitle', 'Shop — Catalog Subtitle', 'shop', 'text', 'Shop our essentials'],
+        ['shop_all_tools', 'Shop — All Tools Filter', 'shop', 'text', 'All tools'],
+        ['shop_search_placeholder', 'Shop — Search Placeholder', 'shop', 'text', 'Search products'],
+        ['shop_empty_title', 'Shop — Empty Title', 'shop', 'text', 'No tools found'],
+        ['shop_empty_text', 'Shop — Empty Text', 'shop', 'textarea', 'Try a different search or browse the complete collection.'],
+        ['shop_empty_button', 'Shop — Empty Button', 'shop', 'text', 'View all products'],
+        ['shop_product_view', 'Shop — Product View Label', 'shop', 'text', 'View product'],
         ['shop_support_title', 'Shop — Support Title', 'shop', 'text', 'Need a little help?'],
         ['shop_support_text', 'Shop — Support Text', 'shop', 'textarea', 'Ask someone who uses the tools.'],
+        ['shop_support_button', 'Shop — Support Button', 'shop', 'text', 'Talk to an expert'],
+        ['product_quantity_label', 'Product — Quantity Label', 'shop', 'text', 'Quantity'],
+        ['product_add_to_cart', 'Product — Add To Cart Button', 'shop', 'text', 'Add to cart'],
+        ['product_stock_prefix', 'Product — Stock Prefix', 'shop', 'text', 'In stock'],
+        ['product_stock_suffix', 'Product — Stock Suffix', 'shop', 'text', 'ready to dispatch'],
+        ['product_reviews_label', 'Product — Reviews Label', 'shop', 'text', 'verified reviews'],
+        ['product_assurance_delivery', 'Product — Delivery Assurance', 'shop', 'text', 'Tracked to your door'],
+        ['product_assurance_returns_title', 'Product — Returns Title', 'shop', 'text', 'Easy returns'],
+        ['product_assurance_returns_text', 'Product — Returns Text', 'shop', 'text', '30-day return window'],
+        ['product_assurance_guarantee', 'Product — Guarantee Assurance', 'shop', 'text', 'Drillpop guarantee'],
+        ['product_related_kicker', 'Product — Related Kicker', 'shop', 'text', 'More to explore'],
+        ['product_related_title', 'Product — Related Title', 'shop', 'text', 'Related products'],
+        ['product_related_button', 'Product — Related Button', 'shop', 'text', 'View category'],
         ['shop_slide_1_image', 'Shop — Slide 1 Image', 'shop', 'text', 'images/slides/shop-power-tools.png'],
         ['shop_slide_1_alt', 'Shop — Slide 1 Alt Text', 'shop', 'text', 'Professional power tools'],
         ['shop_slide_1_price', 'Shop — Slide 1 Price', 'shop', 'text', 'KSH 89'],
@@ -229,17 +257,19 @@ class ContentBlockSeeder extends Seeder
         $sort = 0;
 
         foreach ($this->blocks as [$key, $label, $page, $type, $value]) {
-            ContentBlock::updateOrCreate(
-                ['key' => $key],
-                [
-                    'label' => $label,
-                    'page' => $page,
-                    'type' => $type,
-                    'value' => $value,
-                    'sort_order' => $sort++,
-                    'is_active' => true,
-                ]
-            );
+            $block = ContentBlock::firstOrNew(['key' => $key]);
+
+            $block->label = $label;
+            $block->page = $page;
+            $block->type = $type;
+            $block->sort_order = $sort++;
+
+            if (! $block->exists) {
+                $block->value = $value;
+                $block->is_active = true;
+            }
+
+            $block->save();
         }
     }
 }

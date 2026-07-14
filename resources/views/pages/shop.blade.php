@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Shop Tools & Essentials | Drillpop')
+@section('title', App\Models\ContentBlock::get('shop_catalog_subtitle', 'Shop Tools').' | '.App\Models\ContentBlock::get('site_name', 'Drillpop'))
 
 @section('content')
 <main class="page-shell shop-page">
@@ -10,7 +10,7 @@
                 <span class="shop-eyebrow">{{ App\Models\ContentBlock::get('shop_eyebrow') }}</span>
                 <h1>{{ App\Models\ContentBlock::get('shop_title') }}</h1>
                 <p>{{ App\Models\ContentBlock::get('shop_text') }}</p>
-                <a class="shop-hero-action" href="#catalog">Shop the collection <i class="fa-solid fa-arrow-down"></i></a>
+                <a class="shop-hero-action" href="#catalog">{{ App\Models\ContentBlock::get('shop_hero_action', 'Shop the collection') }} <i class="fa-solid fa-arrow-down"></i></a>
                 <div class="shop-perks" aria-label="Shopping benefits">
                     <span><i class="fa-solid fa-truck-fast"></i> {{ App\Models\ContentBlock::get('shop_perk_1') }}</span>
                     <span><i class="fa-solid fa-rotate-left"></i> {{ App\Models\ContentBlock::get('shop_perk_2') }}</span>
@@ -36,7 +36,7 @@
                         <button type="button" class="{{ $index === 0 ? 'active' : '' }}" data-slider-dot aria-label="Show product {{ $index + 1 }}" aria-current="{{ $index === 0 ? 'true' : 'false' }}"></button>
                     @endforeach
                 </div>
-                <div class="hero-price-tag"><small>Featured from</small><strong data-slider-price>KSH 89</strong></div>
+                <div class="hero-price-tag"><small>{{ App\Models\ContentBlock::get('shop_featured_from', 'Featured from') }}</small><strong data-slider-price>{{ App\Models\ContentBlock::get('shop_slide_1_price', 'KSH 89') }}</strong></div>
             </div>
         </div>
     </section>
@@ -53,15 +53,15 @@
 
             <form class="shop-toolbar" method="GET" action="{{ route('shop') }}" data-reveal>
                 <div class="category-tabs" aria-label="Product categories">
-                    <a class="{{ $activeCategory === '' ? 'active' : '' }}" href="{{ route('shop', array_filter(['q' => $search])) }}">All tools</a>
+                    <a class="{{ $activeCategory === '' ? 'active' : '' }}" href="{{ route('shop', array_filter(['q' => $search])) }}">{{ App\Models\ContentBlock::get('shop_all_tools', 'All tools') }}</a>
                     @foreach ($categories as $slug => $category)
                         <a class="{{ $activeCategory === $slug ? 'active' : '' }}" href="{{ route('shop', array_filter(['category' => $slug, 'q' => $search])) }}">{{ $category }}</a>
                     @endforeach
                 </div>
                 <label class="product-search">
-                    <span class="sr-only">Search products</span>
+                    <span class="sr-only">{{ App\Models\ContentBlock::get('shop_search_placeholder', 'Search products') }}</span>
                     <i class="fa-solid fa-magnifying-glass"></i>
-                    <input type="search" name="q" value="{{ $search }}" placeholder="Search products">
+                    <input type="search" name="q" value="{{ $search }}" placeholder="{{ App\Models\ContentBlock::get('shop_search_placeholder', 'Search products') }}">
                     @if ($activeCategory)
                         <input type="hidden" name="category" value="{{ $activeCategory }}">
                     @endif
@@ -71,9 +71,9 @@
             @if ($products->isEmpty())
                 <div class="shop-empty" data-reveal>
                     <i class="fa-solid fa-toolbox"></i>
-                    <h2>No tools found</h2>
-                    <p>Try a different search or browse the complete collection.</p>
-                    <a href="{{ route('shop') }}">View all products</a>
+                    <h2>{{ App\Models\ContentBlock::get('shop_empty_title', 'No tools found') }}</h2>
+                    <p>{{ App\Models\ContentBlock::get('shop_empty_text', 'Try a different search or browse the complete collection.') }}</p>
+                    <a href="{{ route('shop') }}">{{ App\Models\ContentBlock::get('shop_empty_button', 'View all products') }}</a>
                 </div>
             @else
                 <div class="product-grid" data-reveal>
@@ -85,7 +85,7 @@
                                     <span class="product-badge">{{ $product['badge'] }}</span>
                                 @endif
                                 <img src="{{ $product['image'] }}" alt="{{ $product['name'] }}" loading="lazy">
-                                <span class="product-view">View product <i class="fa-solid fa-arrow-right"></i></span>
+                                <span class="product-view">{{ App\Models\ContentBlock::get('shop_product_view', 'View product') }} <i class="fa-solid fa-arrow-right"></i></span>
                             </a>
                             <div class="product-card-body">
                                 <span class="product-category">{{ $product['category'] }}</span>
@@ -118,7 +118,7 @@ KSH {{ number_format($product['price'], 2) }}
                 <h2>{{ App\Models\ContentBlock::get('shop_support_text') }}</h2>
                 <p>{{ App\Models\ContentBlock::get('shop_text') }}</p>
             </div>
-            <a href="{{ route('contact') }}">Talk to an expert <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="{{ route('contact') }}">{{ App\Models\ContentBlock::get('shop_support_button', 'Talk to an expert') }} <i class="fa-solid fa-arrow-right"></i></a>
         </div>
     </section>
 </main>

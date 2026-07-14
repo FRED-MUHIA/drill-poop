@@ -24,7 +24,7 @@
                         <a href="{{ route('booking') }}">{{ App\Models\ContentBlock::get('nav_booking') }} <i class="fa-solid fa-arrow-right"></i></a>
                     </article>
                 @empty
-                    <p>No services available yet.</p>
+                    <p>{{ App\Models\ContentBlock::get('services_empty_text', 'No services available yet.') }}</p>
                 @endforelse
             </div>
         </div>

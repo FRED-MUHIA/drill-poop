@@ -19,13 +19,13 @@
                 <article class="project-card">
                     <img src="{{ $project->image_src ?? App\Models\ContentBlock::imageUrl('projects_hero_image') }}" alt="{{ $project->title }}">
                     <div>
-                        <span>Drillpop Project</span>
+                        <span>{{ App\Models\ContentBlock::get('projects_card_label', 'Drillpop Project') }}</span>
                         <h2>{{ $project->title }}</h2>
                         <p>{{ $project->summary }}</p>
                     </div>
                 </article>
             @empty
-                <p>No projects available yet.</p>
+                <p>{{ App\Models\ContentBlock::get('projects_empty_text', 'No projects available yet.') }}</p>
             @endforelse
         </div>
     </section>

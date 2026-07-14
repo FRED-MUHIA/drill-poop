@@ -18,7 +18,7 @@
     <header class="site-header">
         <div class="header-top">
             <div class="container header-top-inner">
-                <a class="brand" href="{{ route('home') }}" aria-label="Drillpop home">
+                <a class="brand" href="{{ route('home') }}" aria-label="{{ App\Models\ContentBlock::get('brand_name', 'Drillpop') }} home">
                     @php($logo = App\Models\ContentBlock::get('logo_image'))
                     @if($logo)
                         <img src="{{ App\Models\ContentBlock::imageUrl('logo_image') }}" alt="{{ App\Models\ContentBlock::get('brand_name') }}" style="height:48px;width:auto">
@@ -64,8 +64,8 @@
                 </nav>
 
                 <div class="nav-tools" aria-label="Quick tools">
-                    <a href="{{ route('shop') }}" aria-label="Search products"><i class="fa-solid fa-magnifying-glass"></i></a>
-                    <button class="cart-trigger" id="cartTrigger" type="button" aria-label="Open shopping cart">
+                    <a href="{{ route('shop') }}" aria-label="{{ App\Models\ContentBlock::get('shop_search_placeholder', 'Search products') }}"><i class="fa-solid fa-magnifying-glass"></i></a>
+                    <button class="cart-trigger" id="cartTrigger" type="button" aria-label="{{ App\Models\ContentBlock::get('header_cart_title', 'Shopping cart') }}">
                         <i class="fa-solid fa-bag-shopping"></i>
                         <span class="cart-count" id="cartCount">0</span>
                     </button>
@@ -89,7 +89,7 @@
 
         <div class="container footer-main">
             <div class="footer-brand">
-                <a class="brand" href="{{ route('home') }}" aria-label="Drillpop home">
+                <a class="brand" href="{{ route('home') }}" aria-label="{{ App\Models\ContentBlock::get('brand_name', 'Drillpop') }} home">
                     @php($logo = App\Models\ContentBlock::get('logo_image'))
                     @if($logo)
                         <img src="{{ App\Models\ContentBlock::imageUrl('logo_image') }}" alt="{{ App\Models\ContentBlock::get('brand_name') }}" style="height:48px;width:auto">
@@ -146,19 +146,26 @@
     </footer>
 
     <div class="cart-backdrop" id="cartBackdrop" hidden></div>
-    <aside class="cart-drawer" id="cartDrawer" aria-labelledby="cartTitle" aria-hidden="true">
+    <aside class="cart-drawer" id="cartDrawer" aria-labelledby="cartTitle" aria-hidden="true"
+        data-empty-title="{{ App\Models\ContentBlock::get('header_cart_empty', 'Your cart is ready') }}"
+        data-empty-text="{{ App\Models\ContentBlock::get('header_cart_empty_sub', 'Add a few dependable tools and they will show up here.') }}"
+        data-checkout-email="{{ App\Models\ContentBlock::get('site_email', 'orders@drillpop.com') }}"
+        data-checkout-subject="{{ App\Models\ContentBlock::get('header_cart_subject', 'Drillpop product order') }}"
+        data-checkout-intro="{{ App\Models\ContentBlock::get('header_cart_email_intro', 'Hello Drillpop, I would like to order:') }}"
+        data-checkout-total-label="{{ App\Models\ContentBlock::get('header_cart_email_total', 'Estimated subtotal:') }}"
+        data-added-suffix="{{ App\Models\ContentBlock::get('header_cart_added_suffix', 'added to your cart') }}">
         <div class="cart-drawer-head">
             <div>
                 <span>{{ App\Models\ContentBlock::get('header_cart_label') }}</span>
                 <h2 id="cartTitle">{{ App\Models\ContentBlock::get('header_cart_title') }}</h2>
             </div>
-            <button id="cartClose" type="button" aria-label="Close shopping cart"><i class="fa-solid fa-xmark"></i></button>
+            <button id="cartClose" type="button" aria-label="{{ App\Models\ContentBlock::get('header_cart_title', 'Shopping cart') }}"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <div class="cart-items" id="cartItems"></div>
         <div class="cart-drawer-foot" id="cartFooter" hidden>
-            <div class="cart-subtotal"><span>Subtotal</span><strong id="cartSubtotal">$0.00</strong></div>
-            <p>Taxes and delivery are confirmed with your order.</p>
-            <a class="cart-checkout" href="mailto:orders@drillpop.com?subject=Drillpop%20product%20order">Request order</a>
+            <div class="cart-subtotal"><span>{{ App\Models\ContentBlock::get('header_cart_subtotal', 'Subtotal') }}</span><strong id="cartSubtotal">KSH 0.00</strong></div>
+            <p>{{ App\Models\ContentBlock::get('header_cart_taxes', 'Taxes and delivery are confirmed with your order.') }}</p>
+            <a class="cart-checkout" href="mailto:{{ App\Models\ContentBlock::get('site_email', 'orders@drillpop.com') }}?subject={{ rawurlencode(App\Models\ContentBlock::get('header_cart_subject', 'Drillpop product order')) }}">{{ App\Models\ContentBlock::get('header_cart_checkout', 'Request order') }}</a>
         </div>
     </aside>
 

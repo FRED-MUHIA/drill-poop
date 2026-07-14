@@ -128,6 +128,16 @@ const initShopCart = () => {
 
     if (!drawer || !itemsElement) return;
 
+    const cartCopy = {
+        emptyTitle: drawer.dataset.emptyTitle || 'Your cart is ready',
+        emptyText: drawer.dataset.emptyText || 'Add a few dependable tools and they will show up here.',
+        checkoutEmail: drawer.dataset.checkoutEmail || 'orders@drillpop.com',
+        checkoutSubject: drawer.dataset.checkoutSubject || 'Drillpop product order',
+        checkoutIntro: drawer.dataset.checkoutIntro || 'Hello Drillpop, I would like to order:',
+        checkoutTotalLabel: drawer.dataset.checkoutTotalLabel || 'Estimated subtotal:',
+        addedSuffix: drawer.dataset.addedSuffix || 'added to your cart',
+    };
+
     const readCart = () => {
         try {
             const stored = JSON.parse(localStorage.getItem(storageKey) || '[]');
@@ -148,10 +158,10 @@ const initShopCart = () => {
         '"': '&quot;',
     })[character]);
 
-    const formatMoney = (value) => new Intl.NumberFormat('en-US', {
-        style: 'currency',
-        currency: 'USD',
-    }).format(value);
+    const formatMoney = (value) => `KSH ${new Intl.NumberFormat('en-KE', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+    }).format(value)}`;
 
     const saveCart = () => {
         try {
@@ -195,8 +205,8 @@ const initShopCart = () => {
             itemsElement.innerHTML = `
                 <div class="cart-empty">
                     <i class="fa-solid fa-bag-shopping"></i>
-                    <h3>Your cart is ready</h3>
-                    <p>Add a few dependable tools and they will show up here.</p>
+                    <h3>${escapeHtml(cartCopy.emptyTitle)}</h3>
+                    <p>${escapeHtml(cartCopy.emptyText)}</p>
                 </div>`;
             if (footer) footer.hidden = true;
             return;
@@ -222,7 +232,7 @@ const initShopCart = () => {
             const checkout = footer.querySelector('.cart-checkout');
             if (checkout) {
                 const summary = cart.map((item) => `${item.quantity}x ${item.name}`).join(', ');
-                checkout.href = `mailto:orders@drillpop.com?subject=${encodeURIComponent('Drillpop product order')}&body=${encodeURIComponent(`Hello Drillpop, I would like to order: ${summary}. Estimated subtotal: ${formatMoney(subtotal)}.`)}`;
+                checkout.href = `mailto:${cartCopy.checkoutEmail}?subject=${encodeURIComponent(cartCopy.checkoutSubject)}&body=${encodeURIComponent(`${cartCopy.checkoutIntro} ${summary}. ${cartCopy.checkoutTotalLabel} ${formatMoney(subtotal)}.`)}`;
             }
         }
     };
@@ -258,7 +268,7 @@ const initShopCart = () => {
 
             saveCart();
             renderCart();
-            showToast(`${product.name} added to your cart`);
+            showToast(`${product.name} ${cartCopy.addedSuffix}`);
             openCart();
         });
     });
