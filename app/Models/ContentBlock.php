@@ -42,8 +42,20 @@ class ContentBlock extends Model
             return $default;
         }
 
-        $url = Storage::url($path);
-        $version = '?v=' . md5($path . (file_exists(Storage::disk('public')->path($path)) ? filemtime(Storage::disk('public')->path($path)) : ''));
+        if (str_starts_with($path, 'http')) {
+            return $path;
+        }
+
+        if (str_starts_with($path, '/')) {
+            return asset(ltrim($path, '/'));
+        }
+
+        if (! Storage::disk('public')->exists($path)) {
+            return asset($path);
+        }
+
+        $url = Storage::disk('public')->url($path);
+        $version = '?v=' . md5($path . filemtime(Storage::disk('public')->path($path)));
 
         return $url . $version;
     }

@@ -9,7 +9,7 @@
                 <h1>{{ App\Models\ContentBlock::get('services_hero_title') }}</h1>
                 <p>{{ App\Models\ContentBlock::get('services_hero_text') }}</p>
             </div>
-            <img src="{{ App\Models\ContentBlock::get('services_hero_image') }}" alt="Painter working on a home wall">
+            <img src="{{ App\Models\ContentBlock::imageUrl('services_hero_image') }}" alt="Painter working on a home wall">
         </div>
     </section>
 

@@ -8,6 +8,7 @@ use App\Models\Service;
 use App\Models\Testimonial;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class HomeController extends Controller
@@ -24,7 +25,9 @@ class HomeController extends Controller
                 ->orderBy('sort_order')
                 ->get()
                 ->keyBy('key')
-                ->map(fn ($block) => $block->value);
+                ->map(fn ($block) => Str::of($block->key)->lower()->contains('image')
+                    ? ContentBlock::imageUrl($block->key)
+                    : $block->value);
         } else {
             $content = collect();
         }

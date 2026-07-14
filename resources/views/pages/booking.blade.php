@@ -9,7 +9,7 @@
                 <h1>{{ App\Models\ContentBlock::get('booking_hero_title') }}</h1>
                 <p>{{ App\Models\ContentBlock::get('booking_hero_text') }}</p>
             </div>
-            <img src="{{ App\Models\ContentBlock::get('booking_hero_image') }}" alt="Cleaner preparing a home service visit">
+            <img src="{{ App\Models\ContentBlock::imageUrl('booking_hero_image') }}" alt="Cleaner preparing a home service visit">
         </div>
     </section>
 

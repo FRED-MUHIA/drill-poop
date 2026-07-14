@@ -7,6 +7,8 @@ use App\Models\ContentBlock;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class ContentBlockController extends Controller
@@ -49,31 +51,47 @@ class ContentBlockController extends Controller
 
         abort_if($blocks->isEmpty(), 404);
 
-        return view('admin.content.edit', compact('blocks', 'page'));
+        $blocks->each(function (ContentBlock $block) use ($page): void {
+            $block->builder_section = $this->sectionFor($block, $page);
+            $block->builder_is_media = $this->isMediaBlock($block);
+            $block->builder_input = $this->inputTypeFor($block);
+            $block->builder_preview_url = $this->mediaPreviewUrl($block->value);
+            $block->builder_short_label = $this->shortLabel($block, $page);
+        });
+
+        $sections = $blocks->groupBy('builder_section');
+        $previewUrl = $this->previewUrlForPage($page);
+
+        return view('admin.content.edit', compact('blocks', 'page', 'sections', 'previewUrl'));
     }
 
     public function update(Request $request, string $page): RedirectResponse
     {
-        $blocks = ContentBlock::where('page', $page)->get()->keyBy('id');
+        $blocks = ContentBlock::where('page', $page)
+            ->whereNotIn('key', self::REMOVED_CONTENT_KEYS)
+            ->get()
+            ->keyBy('id');
 
-        foreach ($request->input('blocks', []) as $id => $data) {
-            if (! $blocks->has((int) $id)) continue;
+        foreach ($blocks as $id => $block) {
+            $data = $request->input("blocks.{$id}", []);
 
-            $block = $blocks->get((int) $id);
+            if (! is_array($data)) {
+                $data = [];
+            }
 
             $value = $block->value;
 
-            if ($block->type === 'image') {
+            if ($this->isMediaBlock($block)) {
                 if ($request->hasFile("blocks.{$id}.file")) {
-                    if ($value && Storage::disk('public')->exists($value)) {
-                        Storage::disk('public')->delete($value);
-                    }
+                    $this->deleteStoredMedia($value);
+
                     $value = $request->file("blocks.{$id}.file")->store('content', 'public');
                 } elseif (! empty($data['remove_image'])) {
-                    if ($value && Storage::disk('public')->exists($value)) {
-                        Storage::disk('public')->delete($value);
-                    }
+                    $this->deleteStoredMedia($value);
+
                     $value = '';
+                } elseif (array_key_exists('value', $data)) {
+                    $value = trim((string) $data['value']);
                 }
             } else {
                 $value = $data['value'] ?? $value;
@@ -84,5 +102,122 @@ class ContentBlockController extends Controller
 
         return redirect()->route('admin.content.edit', $page)
             ->with('success', 'Website content updated successfully.');
+    }
+
+    private function isMediaBlock(ContentBlock $block): bool
+    {
+        return $block->type === 'image'
+            || Str::of($block->key)->lower()->endsWith(['_image', '_image_url', '_logo', '_favicon'])
+            || Str::of($block->key)->lower()->contains(['_image_', 'image_url']);
+    }
+
+    private function inputTypeFor(ContentBlock $block): string
+    {
+        if ($this->isMediaBlock($block)) {
+            return 'media';
+        }
+
+        if ($block->type === 'textarea' || $block->type === 'html') {
+            return 'textarea';
+        }
+
+        if (Str::of($block->key)->lower()->endsWith(['_url', '_link'])) {
+            return 'url';
+        }
+
+        if (Str::of($block->key)->lower()->contains(['email'])) {
+            return 'email';
+        }
+
+        if (Str::of($block->key)->lower()->contains(['phone'])) {
+            return 'tel';
+        }
+
+        return 'text';
+    }
+
+    private function sectionFor(ContentBlock $block, string $page): string
+    {
+        $key = Str::of($block->key)->after($page.'_')->lower()->toString();
+
+        $sections = [
+            'hero' => 'Hero',
+            'appointment' => 'Appointment Form',
+            'form' => 'Appointment Form',
+            'about' => 'About',
+            'standard' => 'Standard',
+            'feature' => 'Features',
+            'services' => 'Services',
+            'stat' => 'Stats',
+            'cta' => 'Call to Action',
+            'coupon' => 'Coupons',
+            'client' => 'Clients',
+            'card' => 'Cards',
+            'note' => 'Booking Note',
+            'catalog' => 'Catalog',
+            'support' => 'Support',
+            'slide' => 'Slides',
+            'perk' => 'Perks',
+            'link' => 'Links',
+            'service' => 'Services',
+            'cart' => 'Cart',
+        ];
+
+        foreach ($sections as $prefix => $section) {
+            if (str_starts_with($key, $prefix.'_') || $key === $prefix) {
+                return $section;
+            }
+        }
+
+        return Str::of($key ?: $block->page ?: 'general')
+            ->replace('_', ' ')
+            ->title()
+            ->toString();
+    }
+
+    private function shortLabel(ContentBlock $block, string $page): string
+    {
+        $label = Str::of($block->label)
+            ->replaceMatches('/^'.preg_quote(Str::title($page), '/').'\s+—\s+/i', '')
+            ->replaceMatches('/^(Header|Footer|Nav|Site|Shop|About|Services|Projects|Contact|Booking)\s+—\s+/i', '')
+            ->toString();
+
+        return $label ?: $block->label;
+    }
+
+    private function mediaPreviewUrl(?string $value): string
+    {
+        if (! $value) {
+            return '';
+        }
+
+        if (str_starts_with($value, 'http')) {
+            return $value;
+        }
+
+        if (str_starts_with($value, '/')) {
+            return asset(ltrim($value, '/'));
+        }
+
+        if (Storage::disk('public')->exists($value)) {
+            return Storage::disk('public')->url($value);
+        }
+
+        return asset($value);
+    }
+
+    private function deleteStoredMedia(?string $value): void
+    {
+        if ($value && ! str_starts_with($value, 'http') && ! str_starts_with($value, '/') && Storage::disk('public')->exists($value)) {
+            Storage::disk('public')->delete($value);
+        }
+    }
+
+    private function previewUrlForPage(string $page): ?string
+    {
+        return match ($page) {
+            'site', 'nav', 'header', 'footer', 'home' => route('home'),
+            default => Route::has($page) ? route($page) : null,
+        };
     }
 }

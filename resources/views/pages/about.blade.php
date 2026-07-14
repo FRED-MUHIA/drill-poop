@@ -10,7 +10,7 @@
                 <p>{{ App\Models\ContentBlock::get('about_hero_text') }}</p>
                 <a class="primary-btn" href="{{ route('booking') }}">{{ App\Models\ContentBlock::get('about_hero_btn') }} <i class="fa-regular fa-circle-right"></i></a>
             </div>
-            <img src="{{ App\Models\ContentBlock::get('about_hero_image') }}" alt="Drillpop technician repairing a sink">
+            <img src="{{ App\Models\ContentBlock::imageUrl('about_hero_image') }}" alt="Drillpop technician repairing a sink">
         </div>
     </section>
 
