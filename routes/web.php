@@ -21,6 +21,19 @@ use App\Models\Project;
 use App\Models\Service;
 use App\Models\Testimonial;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
+
+Route::get('/storage/{path}', function (string $path) {
+    abort_if($path === '' || str_contains($path, '..') || str_contains($path, "\0"), 404);
+
+    $disk = Storage::disk('public');
+
+    abort_unless($disk->exists($path), 404);
+
+    return response()->file($disk->path($path), [
+        'Cache-Control' => 'public, max-age=31536000',
+    ]);
+})->where('path', '.*')->name('storage.public');
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/about', fn () => view('pages.about'))->name('about');
