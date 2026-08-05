@@ -44,7 +44,7 @@ class HomeController extends Controller
         return Service::query()
             ->orderByDesc('is_featured')
             ->orderBy('sort_order')
-            ->take(6)
+            ->take(7)
             ->get();
     }
 
@@ -55,9 +55,10 @@ class HomeController extends Controller
         }
 
         return Project::query()
+            ->where('is_featured', true)
             ->orderByDesc('is_featured')
             ->orderBy('sort_order')
-            ->take(4)
+            ->take(8)
             ->get();
     }
 

@@ -10,6 +10,6 @@
     <div class="receipt-hero"><small>Amount received</small><strong>KSH {{ number_format($receipt->amount, 2) }}</strong><span>on {{ $receipt->receipt_date->format('F d, Y') }}</span></div>
     <div class="document-meta receipt-meta"><section><small>Received from</small><h3>{{ $receipt->invoice->customer_name }}</h3><p>{{ $receipt->invoice->customer_email }}@if($receipt->invoice->customer_email && $receipt->invoice->customer_phone)<br>@endif{{ $receipt->invoice->customer_phone }}</p></section><section><dl><div><dt>Invoice</dt><dd>{{ $receipt->invoice->invoice_number }}</dd></div><div><dt>Payment method</dt><dd>{{ ucwords(str_replace('_', ' ', $receipt->payment_method)) }}</dd></div><div><dt>Reference</dt><dd>{{ $receipt->reference ?: '—' }}</dd></div><div><dt>Received by</dt><dd>{{ $receipt->receiver?->name ?? 'Drillpop Admin' }}</dd></div></dl></section></div>
     @if($receipt->notes)<div class="receipt-notes"><small>Notes</small><p>{{ $receipt->notes }}</p></div>@endif
-    <footer class="document-footer"><p>Thank you. This receipt confirms your payment.</p><span>info@drillpop.com · 1-800-456-7890</span></footer>
+    <footer class="document-footer"><p>Thank you. This receipt confirms your payment.</p><span>{{ App\Models\ContentBlock::get('site_email', 'info@drillpop.co.ke') }} · {{ App\Models\ContentBlock::get('site_phone', '0797 339764') }}</span></footer>
 </article>
 @endsection

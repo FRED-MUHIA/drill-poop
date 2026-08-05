@@ -1,15 +1,24 @@
 @extends('layouts.app')
 
+@section('title', App\Models\ContentBlock::get('booking_meta_title', 'Book an Installation Visit | Drillpop Solutions'))
+@section('meta_description', App\Models\ContentBlock::get('booking_meta_description', 'Schedule a Drillpop installation visit for Starlink, CCTV, biometric access control, gate intercoms, TV mounting, internet extension, or network booster work.'))
+@section('meta_image', App\Models\ContentBlock::imageUrl('booking_hero_image', asset('images/projects/hero-tv-mounting-drilling.webp')))
+
 @section('content')
 <main class="page-shell">
-    <section class="page-hero compact" data-reveal>
+    <section class="page-hero compact booking-hero-flow" data-reveal>
         <div class="container page-hero-grid">
             <div>
                 <span class="section-kicker light">{{ App\Models\ContentBlock::get('booking_hero_kicker') }}</span>
                 <h1>{{ App\Models\ContentBlock::get('booking_hero_title') }}</h1>
                 <p>{{ App\Models\ContentBlock::get('booking_hero_text') }}</p>
             </div>
-            <img src="{{ App\Models\ContentBlock::imageUrl('booking_hero_image') }}" alt="Cleaner preparing a home service visit">
+            <aside class="booking-hero-panel" aria-label="Booking process">
+                <span><i class="fa-solid fa-list-check"></i> Choose service</span>
+                <span><i class="fa-regular fa-calendar-check"></i> Pick your preferred time</span>
+                <span><i class="fa-solid fa-phone-volume"></i> We confirm the visit</span>
+                <a href="#booking-form">Start booking <i class="fa-solid fa-arrow-down"></i></a>
+            </aside>
         </div>
     </section>
 
@@ -26,7 +35,7 @@
                 </div>
             </div>
 
-            <aside class="appointment-panel page-form-panel" aria-label="Schedule an appointment">
+            <aside class="appointment-panel page-form-panel" id="booking-form" aria-label="Schedule an appointment">
                 <h2><span>{{ App\Models\ContentBlock::get('booking_note_kicker') }}</span> {{ App\Models\ContentBlock::get('home_appointment_title', 'an Appointment') }}</h2>
 
                 @if (session('booking_success'))
@@ -40,7 +49,7 @@
                     <input type="text" name="phone" placeholder="{{ App\Models\ContentBlock::get('home_form_phone_plh') }}" value="{{ old('phone') }}" required>
                     <input type="text" name="location" placeholder="{{ App\Models\ContentBlock::get('home_form_address_plh') }}" value="{{ old('location') }}" required>
                     <select name="service_id" aria-label="Select service" required>
-                        <option value="">{{ App\Models\ContentBlock::get('home_form_service_plh') }}</option>
+                        <option value="">{{ App\Models\ContentBlock::get('home_form_service_plh', 'Select a service') }}</option>
                         @foreach ($services as $service)
                             <option value="{{ $service->id }}" @selected((string) old('service_id') === (string) $service->id)>{{ $service->name }}</option>
                         @endforeach

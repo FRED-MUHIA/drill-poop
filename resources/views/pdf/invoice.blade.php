@@ -5,10 +5,10 @@
     <title>{{ $invoice->invoice_number }} — Drillpop Solutions</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Ubuntu', Arial, sans-serif; color: #17354f; font-size: 11px; line-height: 1.5; background: #f4f7f9; }
+        body { font-family: 'Inter', Arial, sans-serif; color: #17354f; font-size: 11px; line-height: 1.5; background: #f4f7f9; }
         .print-shell { max-width: 900px; margin: 20px auto; background: #fff; padding: 40px 50px; border-radius: 12px; box-shadow: 0 20px 48px rgba(16,63,120,.1); }
         .doc-head { display: flex; align-items: flex-start; justify-content: space-between; padding-bottom: 24px; border-bottom: 3px solid #15549b; margin-bottom: 24px; }
         .doc-brand { display: flex; align-items: center; gap: 10px; }
@@ -121,7 +121,7 @@
 
         <div class="footer">
             <p>Thank you for choosing Drillpop Solutions.</p>
-            <span>info@drillpop.com &middot; 1-800-456-7890</span>
+            <span>{{ App\Models\ContentBlock::get('site_email', 'info@drillpop.co.ke') }} &middot; {{ App\Models\ContentBlock::get('site_phone', '0797 339764') }}</span>
             <div class="verify-badge">Verification code: {{ $invoice->verification_code }}</div>
         </div>
     </div>

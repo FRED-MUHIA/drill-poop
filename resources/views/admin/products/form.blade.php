@@ -15,7 +15,7 @@
         <div class="form-grid two">
             <label class="span-two">Product name<input type="text" name="name" value="{{ old('name', $product->name) }}" required></label>
             <label>SKU<input type="text" name="sku" value="{{ old('sku', $product->sku) }}" placeholder="DP-TOOL-001" required></label>
-            <label>Category<input type="text" name="category" value="{{ old('category', $product->category) }}" placeholder="Power Tools" required></label>
+            <label>Category<input type="text" name="category" value="{{ old('category', $product->category) }}" placeholder="Starlink Installation" required></label>
             <label>Price (KSH)<input type="number" step="0.01" min="0" name="price" value="{{ old('price', $product->price) }}" required></label>
             <label>Previous price (KSH)<input type="number" step="0.01" min="0" name="old_price" value="{{ old('old_price', $product->old_price) }}"></label>
             <label>Stock quantity<input type="number" min="0" name="stock" value="{{ old('stock', $product->stock ?? 0) }}" required></label>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 270" role="img" aria-labelledby="title desc">
+  <title id="title">Drillpop Solutions logo</title>
+  <desc id="desc">Drillpop Solutions wordmark with a blue and green circular dp symbol.</desc>
+  <defs>
+    <linearGradient id="markGradient" x1="20%" y1="10%" x2="82%" y2="92%">
+      <stop offset="0%" stop-color="#147BC0"/>
+      <stop offset="52%" stop-color="#1789B1"/>
+      <stop offset="100%" stop-color="#2DBD76"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" fill-rule="evenodd">
+    <circle cx="135" cy="135" r="128" fill="url(#markGradient)"/>
+    <g transform="translate(42 73) scale(.78)" fill="#fff">
+      <path d="M99 22c12.6 0 22.8 10.2 22.8 22.8v109.4H40.9C18.3 154.2 0 135.9 0 113.3V78.4c0-22.6 18.3-40.9 40.9-40.9 6.6 0 13.1 1.6 18.9 4.6l39.2 20.3V22Zm-35 64.8c-4.4-2.3-9.7.9-9.7 5.8v40.2h45.1V96.9L64 86.8Z"/>
+      <path d="M132.7 24.8c0-12.6 10.2-22.8 22.8-22.8h68.8C247 2 265.4 20.4 265.4 43v67.7c0 21.7-20.8 37.4-41.6 31.4l-91.1-26.4V88.6l84.6 24.6c5.8 1.7 11.6-2.7 11.6-8.8V49.8c0-6.2-5-11.2-11.2-11.2h-48.4v87.7h-36.6V24.8Z"/>
+      <path d="M133.7 134.6h36.4v34.6l-18.2 18.2-18.2-18.2v-34.6Zm18.2 14.8-12.1 12.1 12.1 12.1 12.1-12.1-12.1-12.1Z"/>
+    </g>
+    <g>
+      <text x="310" y="155" fill="#2DBD76" font-family="Inter, Arial, Helvetica, sans-serif" font-size="136" font-weight="900" letter-spacing="-6">Drillpop</text>
+      <text x="430" y="232" fill="#147BC0" font-family="Inter, Arial, Helvetica, sans-serif" font-size="58" font-weight="900" letter-spacing="33">SOLUTIONS</text>
+    </g>
+  </g>
+</svg>

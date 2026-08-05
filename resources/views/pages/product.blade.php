@@ -1,6 +1,8 @@
 @extends('layouts.app')
 
 @section('title', $product['name'].' | '.App\Models\ContentBlock::get('site_name', 'Drillpop').' '.App\Models\ContentBlock::get('nav_shop', 'Shop'))
+@section('meta_description', \Illuminate\Support\Str::limit(strip_tags($product['description'] ?? $product['name']), 155))
+@section('meta_image', $product['image'])
 
 @section('content')
 @php($cartProduct = ['slug' => $product['slug'], 'name' => $product['name'], 'price' => $product['price'], 'image' => $product['image']])

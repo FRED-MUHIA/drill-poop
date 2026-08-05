@@ -11,26 +11,26 @@ class ShopTest extends TestCase
         $this->get('/shop')
             ->assertOk()
             ->assertSee('Shop our essentials')
-            ->assertSee('18V Cordless Drill Driver');
+            ->assertSee('Biometric Access Control Kit');
     }
 
     public function test_products_can_be_filtered_and_searched(): void
     {
-        $this->get('/shop?category=painting')
+        $this->get('/shop?category=starlink-installation')
             ->assertOk()
-            ->assertSee('Multi-Surface Paint Kit')
-            ->assertDontSee('Compact Circular Saw');
+            ->assertSee('Starlink Mounting Accessories')
+            ->assertDontSee('CCTV Camera Installation Kit');
 
-        $this->get('/shop?q=laser')
+        $this->get('/shop?q=intercom')
             ->assertOk()
-            ->assertSee('Laser Distance Measurer');
+            ->assertSee('Gate Intercom System Kit');
     }
 
     public function test_product_detail_page_displays_purchase_information(): void
     {
-        $this->get('/shop/18v-cordless-drill-driver')
+        $this->get('/shop/biometric-access-control-kit')
             ->assertOk()
-            ->assertSee('18V Cordless Drill Driver')
+            ->assertSee('Biometric Access Control Kit')
             ->assertSee('Add to cart');
     }
 

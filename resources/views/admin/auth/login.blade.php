@@ -4,13 +4,13 @@
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Admin Login | Drillpop Solutions</title>
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
 </head>
 <body class="admin-login-page">
     <main class="admin-login-card">
-        <a class="admin-brand login-brand" href="{{ route('home') }}"><span><i class="fa-solid fa-screwdriver-wrench"></i></span><div><strong>DRILLPOP</strong><small>SOLUTIONS</small></div></a>
+        <a class="admin-brand login-brand" href="{{ route('home') }}"><span><i class="fa-solid fa-network-wired"></i></span><div><strong>DRILLPOP</strong><small>SOLUTIONS</small></div></a>
         <div class="login-copy"><span>Secure access</span><h1>Welcome back.</h1><p>Sign in to manage your products and financial records.</p></div>
         @if ($errors->any())<div class="admin-alert error"><i class="fa-solid fa-circle-exclamation"></i>{{ $errors->first() }}</div>@endif
         <form class="admin-form" method="POST" action="{{ route('admin.login.store') }}">

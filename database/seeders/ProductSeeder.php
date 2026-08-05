@@ -11,32 +11,28 @@ class ProductSeeder extends Seeder
     public function run(): void
     {
         $products = [
-            ['18V Cordless Drill Driver', 'DP-DRL-18V', 'Power Tools', 129, 159, 14, 'Best seller', '/images/slides/shop-drill.png', ['45 Nm max torque', '13 mm keyless chuck', 'Two-speed gearbox', 'Battery, charger, and case included']],
-            ['Professional Hand Tool Kit', 'DP-HTK-072', 'Hand Tools', 89, null, 21, 'Workshop pick', '/images/slides/shop-toolkit.png', ['72-piece set', 'Chrome vanadium steel', 'Non-slip comfort grips', 'Impact-resistant carry case']],
-            ['Laser Distance Measurer', 'DP-LDM-040', 'Measuring', 54, 69, 9, 'Save $15', 'https://images.unsplash.com/photo-1581147036324-c1c89c2c8b5c?auto=format&fit=crop&w=900&q=88', ['40 m measuring range', '±2 mm accuracy', 'Backlit display', 'Pocket-sized body']],
-            ['Compact Circular Saw', 'DP-SAW-710', 'Power Tools', 118, null, 7, 'Pro grade', 'https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&fit=crop&w=900&q=88', ['115 mm blade', '0–45° bevel adjustment', 'Dust extraction port', 'Parallel guide included']],
-            ['Heavy-Duty Adjustable Wrench', 'DP-WRN-250', 'Hand Tools', 26, 32, 32, null, 'https://images.unsplash.com/photo-1580402427914-a6cc60d7d44f?auto=format&fit=crop&w=900&q=88', ['250 mm length', '34 mm jaw capacity', 'Laser-etched scale', 'Comfort-grip handle']],
-            ['Multi-Surface Paint Kit', 'DP-PNT-009', 'Painting', 38, null, 18, 'Complete kit', 'https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=900&q=88', ['9-inch roller frame', 'Two roller sleeves', 'Angled trim brush', 'Tray and protective sheet']],
-            ['Digital Spirit Level', 'DP-LVL-400', 'Measuring', 72, null, 11, 'New', 'https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=900&q=88', ['400 mm aluminium body', '0.1° display resolution', 'Magnetic base', 'Audio level indicator']],
-            ['Contractor Safety Pack', 'DP-SFT-004', 'Safety Gear', 46, 58, 25, 'Site essential', 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=900&q=88', ['Vented safety helmet', 'Anti-fog safety glasses', 'Ear defenders', 'Cut-resistant work gloves']],
+            ['Biometric Access Control Kit', 'DP-DRL-18V', 'Access Control', 129, 159, 14, 'Access control', '/images/projects/network-power-equipment-setup.webp', 'Fingerprint and card access equipment for secure entry installations.', ['Fingerprint reader support', 'Card and PIN entry', 'Door lock relay ready', 'Suitable for office and apartment entries']],
+            ['CCTV Camera Installation Kit', 'DP-HTK-072', 'CCTV', 89, null, 21, 'Security pick', '/images/projects/evening-roof-starlink-installation.webp', 'Core camera and cabling essentials for reliable CCTV installations.', ['Indoor and outdoor camera support', 'DVR/NVR compatible cabling', 'Mounting accessories', 'Clean monitoring setup']],
+            ['Gate Intercom System Kit', 'DP-LDM-040', 'Intercom Systems', 54, 69, 9, 'Gate access', 'https://images.unsplash.com/photo-1581147036324-c1c89c2c8b5c?auto=format&fit=crop&w=900&q=88', 'Gate communication equipment for entrance audio or video intercom setup.', ['Audio/video intercom ready', 'Gate entrance mounting', 'Power and signal connection support', 'Clear visitor communication']],
+            ['Heavy-Duty TV Wall Mount', 'DP-SAW-710', 'TV Mounting', 118, null, 7, 'TV mounting', '/images/projects/featured-tv-bracket-installation.webp', 'Strong wall bracket for clean and secure TV mounting installations.', ['Tilt and fixed mounting options', 'Cable routing support', 'Suitable for homes and offices', 'Clean wall finish']],
+            ['Internet Extension Cable Kit', 'DP-WRN-250', 'Internet Extension', 26, 32, 32, null, 'https://images.unsplash.com/photo-1580402427914-a6cc60d7d44f?auto=format&fit=crop&w=900&q=88', 'Networking cable and accessories for extending internet coverage across a property.', ['Ethernet extension support', 'Router and access point ready', 'Indoor cable routing', 'Improves room-to-room connectivity']],
+            ['Starlink Mounting Accessories', 'DP-PNT-009', 'Starlink Installation', 38, null, 18, 'Starlink ready', '/images/projects/featured-starlink-chimney-installation.webp', 'Mounting accessories for stable Starlink dish placement and cable routing.', ['Roof and wall mounting support', 'Cable routing assistance', 'Open-sky positioning', 'Stable exterior installation']],
+            ['Network Booster Setup Kit', 'DP-LVL-400', 'Network Boosters', 72, null, 11, 'Coverage boost', 'https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=900&q=88', 'Equipment support for improving weak network coverage zones.', ['Signal extension support', 'Strategic placement ready', 'Home and office coverage', 'Works with network improvement setups']],
+            ['Installation Safety Pack', 'DP-SFT-004', 'Installation Safety', 46, 58, 25, 'Site essential', 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=900&q=88', 'Basic safety gear for technicians handling rooftop, mounting, and network installation work.', ['Reflective safety vest', 'Eye and ear protection', 'Work gloves', 'Useful for installation sites']],
         ];
 
-        foreach ($products as $index => [$name, $sku, $category, $price, $oldPrice, $stock, $badge, $image, $features]) {
+        foreach ($products as $index => [$name, $sku, $category, $price, $oldPrice, $stock, $badge, $image, $description, $features]) {
             Product::updateOrCreate(['sku' => $sku], [
                 'name' => $name,
                 'slug' => Str::slug($name),
                 'category' => $category,
                 'category_slug' => Str::slug($category),
-                'description' => match ($sku) {
-                    'DP-DRL-18V' => 'A balanced, job-ready drill with two speeds, LED work light, and an all-day 2.0Ah battery.',
-                    'DP-HTK-072' => 'The everyday essentials for repairs, assembly, and maintenance in one rugged carry case.',
-                    default => 'Professional-quality equipment selected by the Drillpop team for dependable everyday work.',
-                },
+                'description' => $description,
                 'price' => $price,
                 'old_price' => $oldPrice,
                 'stock' => $stock,
                 'badge' => $badge,
-                'image_url' => str_starts_with($image, 'http') ? $image : $image,
+                'image_url' => $image,
                 'rating' => 4.8,
                 'reviews' => 28 + ($index * 7),
                 'features' => $features,

@@ -62,7 +62,7 @@ class ProjectController extends Controller
             'location' => ['nullable', 'string', 'max:200'],
             'completed_at' => ['nullable', 'date'],
             'summary' => ['required', 'string', 'max:3000'],
-            'image_url' => ['nullable', 'url', 'max:1000'],
+            'image_url' => ['nullable', 'string', 'max:1000'],
             'project_image' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp', 'max:5120'],
             'budget' => ['nullable', 'numeric', 'min:0'],
             'is_featured' => ['boolean'],

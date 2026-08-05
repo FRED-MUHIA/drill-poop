@@ -7,7 +7,7 @@
     <title>@yield('title', 'Admin') | Drillpop Solutions</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v={{ filemtime(public_path('css/admin.css')) }}">
     @stack('styles')
@@ -20,7 +20,7 @@
                 @if($logo)
                     <img src="{{ App\Models\ContentBlock::imageUrl('logo_image') }}" alt="Drillpop" style="max-height:56px;width:auto;max-width:180px;border-radius:6px">
                 @else
-                    <span><i class="fa-solid fa-screwdriver-wrench"></i></span>
+                    <span><i class="fa-solid fa-network-wired"></i></span>
                 @endif
             </a>
             <nav class="admin-nav" aria-label="Admin navigation">
@@ -32,7 +32,7 @@
                 <a class="{{ request()->routeIs('admin.customers.*') ? 'active' : '' }}" href="{{ route('admin.customers.index') }}"><i class="fa-solid fa-address-book"></i> Customers</a>
                 <hr class="admin-nav-divider">
                 <a class="{{ request()->routeIs('admin.content.*') ? 'active' : '' }}" href="{{ route('admin.content.index') }}"><i class="fa-solid fa-pencil"></i> Website Content</a>
-                <a class="{{ request()->routeIs('admin.services.*') ? 'active' : '' }}" href="{{ route('admin.services.index') }}"><i class="fa-solid fa-wrench"></i> Services</a>
+                <a class="{{ request()->routeIs('admin.services.*') ? 'active' : '' }}" href="{{ route('admin.services.index') }}"><i class="fa-solid fa-satellite-dish"></i> Services</a>
                 <a class="{{ request()->routeIs('admin.projects.*') ? 'active' : '' }}" href="{{ route('admin.projects.index') }}"><i class="fa-solid fa-hard-hat"></i> Projects</a>
                 <a class="{{ request()->routeIs('admin.testimonials.*') ? 'active' : '' }}" href="{{ route('admin.testimonials.index') }}"><i class="fa-solid fa-quote-right"></i> Testimonials</a>
             </nav>

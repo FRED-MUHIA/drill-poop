@@ -1,6 +1,8 @@
 @extends('layouts.app')
 
-@section('title', App\Models\ContentBlock::get('shop_catalog_subtitle', 'Shop Tools').' | '.App\Models\ContentBlock::get('site_name', 'Drillpop'))
+@section('title', App\Models\ContentBlock::get('shop_meta_title', 'Shop Installation Equipment | Drillpop Solutions'))
+@section('meta_description', App\Models\ContentBlock::get('shop_meta_description', 'Shop selected installation essentials for security, connectivity, Starlink, CCTV, access control, intercoms, TV mounting, internet extension, and network booster work.'))
+@section('meta_image', App\Models\ContentBlock::imageUrl('shop_slide_1_image', asset('images/projects/hero-starlink-coastal-installation.webp')))
 
 @section('content')
 <main class="page-shell shop-page">
@@ -19,9 +21,9 @@
             </div>
             @php
                 $shopSlides = [
-                    ['image' => App\Models\ContentBlock::imageUrl('shop_slide_1_image', asset('images/slides/shop-power-tools.png')), 'alt' => App\Models\ContentBlock::get('shop_slide_1_alt', 'Professional power tools'), 'price' => App\Models\ContentBlock::get('shop_slide_1_price', 'KSH 89')],
-                    ['image' => App\Models\ContentBlock::imageUrl('shop_slide_2_image', asset('images/slides/shop-drill.png')), 'alt' => App\Models\ContentBlock::get('shop_slide_2_alt', 'Cordless drill ready for use'), 'price' => App\Models\ContentBlock::get('shop_slide_2_price', 'KSH 129')],
-                    ['image' => App\Models\ContentBlock::imageUrl('shop_slide_3_image', asset('images/slides/shop-toolkit.png')), 'alt' => App\Models\ContentBlock::get('shop_slide_3_alt', 'Professional hand tool collection'), 'price' => App\Models\ContentBlock::get('shop_slide_3_price', 'KSH 54')],
+                    ['image' => App\Models\ContentBlock::imageUrl('shop_slide_1_image', asset('images/projects/rooftop-starlink-installation.webp')), 'alt' => App\Models\ContentBlock::get('shop_slide_1_alt', 'Installation equipment for connectivity work'), 'price' => App\Models\ContentBlock::get('shop_slide_1_price', 'KSH 89')],
+                    ['image' => App\Models\ContentBlock::imageUrl('shop_slide_2_image', asset('images/projects/network-power-equipment-setup.webp')), 'alt' => App\Models\ContentBlock::get('shop_slide_2_alt', 'Mounting equipment for installation work'), 'price' => App\Models\ContentBlock::get('shop_slide_2_price', 'KSH 129')],
+                    ['image' => App\Models\ContentBlock::imageUrl('shop_slide_3_image', asset('images/projects/coastal-starlink-installation.webp')), 'alt' => App\Models\ContentBlock::get('shop_slide_3_alt', 'Security and network installation equipment'), 'price' => App\Models\ContentBlock::get('shop_slide_3_price', 'KSH 54')],
                 ];
             @endphp
             <div class="shop-hero-visual image-slider shop-image-slider" data-image-slider data-interval="4000" aria-label="Featured shop products">
@@ -46,14 +48,14 @@
             <div class="catalog-heading" data-reveal>
                 <div>
                     <span class="shop-eyebrow dark">{{ App\Models\ContentBlock::get('shop_catalog_title') }}</span>
-                    <h2>{{ App\Models\ContentBlock::get('shop_catalog_subtitle') }}</h2>
+                    <h2>{{ App\Models\ContentBlock::get('shop_catalog_subtitle', 'Shop our essentials') }}</h2>
                 </div>
                 <p>{{ App\Models\ContentBlock::get('shop_text') }}</p>
             </div>
 
             <form class="shop-toolbar" method="GET" action="{{ route('shop') }}" data-reveal>
                 <div class="category-tabs" aria-label="Product categories">
-                    <a class="{{ $activeCategory === '' ? 'active' : '' }}" href="{{ route('shop', array_filter(['q' => $search])) }}">{{ App\Models\ContentBlock::get('shop_all_tools', 'All tools') }}</a>
+                    <a class="{{ $activeCategory === '' ? 'active' : '' }}" href="{{ route('shop', array_filter(['q' => $search])) }}">{{ App\Models\ContentBlock::get('shop_all_tools', 'All equipment') }}</a>
                     @foreach ($categories as $slug => $category)
                         <a class="{{ $activeCategory === $slug ? 'active' : '' }}" href="{{ route('shop', array_filter(['category' => $slug, 'q' => $search])) }}">{{ $category }}</a>
                     @endforeach
@@ -71,7 +73,7 @@
             @if ($products->isEmpty())
                 <div class="shop-empty" data-reveal>
                     <i class="fa-solid fa-toolbox"></i>
-                    <h2>{{ App\Models\ContentBlock::get('shop_empty_title', 'No tools found') }}</h2>
+                    <h2>{{ App\Models\ContentBlock::get('shop_empty_title', 'No equipment found') }}</h2>
                     <p>{{ App\Models\ContentBlock::get('shop_empty_text', 'Try a different search or browse the complete collection.') }}</p>
                     <a href="{{ route('shop') }}">{{ App\Models\ContentBlock::get('shop_empty_button', 'View all products') }}</a>
                 </div>

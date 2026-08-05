@@ -37,6 +37,10 @@ class Project extends Model
             return asset(ltrim($this->image_url, '/'));
         }
 
+        if (file_exists(public_path($this->image_url))) {
+            return asset($this->image_url);
+        }
+
         return Storage::url($this->image_url);
     }
 }

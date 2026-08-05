@@ -24,7 +24,7 @@ class Product extends Model
     public function getImageSrcAttribute(): string
     {
         if (! $this->image_url) {
-            return asset('images/slides/shop-toolkit.png');
+            return asset('images/projects/network-power-equipment-setup.webp');
         }
 
         if (str_starts_with($this->image_url, 'http')) {
@@ -33,6 +33,10 @@ class Product extends Model
 
         if (str_starts_with($this->image_url, '/')) {
             return asset(ltrim($this->image_url, '/'));
+        }
+
+        if (file_exists(public_path($this->image_url))) {
+            return asset($this->image_url);
         }
 
         return asset('storage/'.$this->image_url);

@@ -14,7 +14,7 @@
         <div class="panel-head"><div><h3>Project details</h3></div></div>
         <div class="form-grid two">
             <label class="span-two">Title<input type="text" name="title" value="{{ old('title', $project->title) }}" required></label>
-            <label>Location<input type="text" name="location" value="{{ old('location', $project->location) }}" placeholder="City, State"></label>
+            <label>Location / category label<input type="text" name="location" value="{{ old('location', $project->location) }}" placeholder="TV Mounting"></label>
             <label>Completed date<input type="date" name="completed_at" value="{{ old('completed_at', $project->completed_at?->format('Y-m-d')) }}"></label>
             <label class="span-two">Summary<textarea name="summary" rows="5">{{ old('summary', $project->summary) }}</textarea></label>
             <label>Budget ($)<input type="number" step="0.01" min="0" name="budget" value="{{ old('budget', $project->budget) }}"></label>
@@ -25,7 +25,7 @@
             <div class="panel-head"><div><h3>Project image</h3><p>PNG, JPG or WebP up to 5 MB.</p></div></div>
             <div class="image-preview" id="projectImagePreview">@if($project->exists && $project->image_src)<img src="{{ $project->image_src }}" alt="Current project image">@else<i class="fa-regular fa-image"></i><span>No image selected</span>@endif</div>
             <label class="file-field"><i class="fa-solid fa-upload"></i><span>Upload image</span><input id="projectImage" type="file" name="project_image" accept="image/png,image/jpeg,image/webp"></label>
-            <label>Or image URL<input type="url" name="image_url" value="{{ old('image_url', str_starts_with($project->image_url ?? '', 'http') ? $project->image_url : '') }}" placeholder="https://..."></label>
+            <label>Or image URL / public path<input type="text" name="image_url" value="{{ old('image_url', $project->image_url) }}" placeholder="https://... or /images/projects/example.jpg"></label>
         </section>
         <section class="admin-panel form-panel">
             <div class="panel-head"><div><h3>Display</h3></div></div>

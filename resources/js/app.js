@@ -16,21 +16,194 @@ const readHomepageProps = () => {
     }
 };
 
+const initThemeToggle = () => {
+    const toggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    const storageKey = 'drillpop-theme';
+
+    if (!toggle) {
+        return;
+    }
+
+    const applyTheme = (theme) => {
+        const isDark = theme === 'dark';
+        root.dataset.theme = isDark ? 'dark' : 'light';
+        toggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+        toggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        toggle.innerHTML = `<i class="fa-solid ${isDark ? 'fa-sun' : 'fa-moon'}"></i>`;
+    };
+
+    applyTheme(root.dataset.theme || 'light');
+
+    toggle.addEventListener('click', () => {
+        const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        try {
+            localStorage.setItem(storageKey, nextTheme);
+        } catch {
+            // Some privacy modes block storage; the current page can still switch theme.
+        }
+        applyTheme(nextTheme);
+    });
+};
+
 const initMenu = () => {
     const toggle = document.getElementById('menuToggle');
     const links = document.getElementById('menuLinks');
+    const header = document.querySelector('.site-header');
 
     if (!toggle || !links) {
         return;
     }
 
-    toggle.addEventListener('click', () => {
-        document.body.classList.toggle('nav-open');
-    });
+    const focusableSelector = 'a[href], button:not([disabled])';
+    const setMenu = (open) => {
+        document.body.classList.toggle('nav-open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        links.setAttribute('aria-hidden', open ? 'false' : 'true');
+        document.body.classList.toggle('menu-open', open);
+        if (open) links.querySelector(focusableSelector)?.focus();
+    };
+
+    toggle.addEventListener('click', () => setMenu(!document.body.classList.contains('nav-open')));
 
     links.querySelectorAll('a').forEach((link) => {
         link.addEventListener('click', () => {
-            document.body.classList.remove('nav-open');
+            setMenu(false);
+        });
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') setMenu(false);
+
+        if (event.key === 'Tab' && document.body.classList.contains('nav-open')) {
+            const focusable = Array.from(links.querySelectorAll(focusableSelector));
+            if (!focusable.length) return;
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        }
+    });
+
+    let lastScrollY = window.scrollY;
+    const syncHeader = () => {
+        if (!header) return;
+
+        const currentScrollY = window.scrollY;
+        const isScrollingDown = currentScrollY > lastScrollY;
+        const shouldHide = isScrollingDown && currentScrollY > 140 && !document.body.classList.contains('nav-open');
+
+        header.classList.toggle('is-stuck', currentScrollY > 8);
+        header.classList.toggle('is-hidden', shouldHide);
+        lastScrollY = currentScrollY;
+    };
+
+    syncHeader();
+    window.addEventListener('scroll', syncHeader, { passive: true });
+};
+
+const initHomeHeroSlider = () => {
+    document.querySelectorAll('[data-home-slider]').forEach((slider) => {
+        if (slider.dataset.sliderReady === 'true') {
+            return;
+        }
+
+        const slides = Array.from(slider.querySelectorAll('[data-home-slide]'));
+        const dots = Array.from(slider.querySelectorAll('[data-home-slider-dot]'));
+        const prev = slider.querySelector('[data-home-slider-prev]');
+        const next = slider.querySelector('[data-home-slider-next]');
+        const interval = Number.parseInt(slider.dataset.interval || '7000', 10);
+        let activeIndex = Math.max(0, slides.findIndex((slide) => slide.classList.contains('active')));
+        let timer;
+        let pointerStartX = 0;
+
+        if (slides.length < 2) return;
+        slider.dataset.sliderReady = 'true';
+        slider.setAttribute('tabindex', '0');
+
+        const showSlide = (index) => {
+            activeIndex = (index + slides.length) % slides.length;
+            slides.forEach((slide, slideIndex) => {
+                const isActive = slideIndex === activeIndex;
+                slide.classList.toggle('active', isActive);
+                slide.setAttribute('aria-hidden', isActive ? 'false' : 'true');
+            });
+            dots.forEach((dot, dotIndex) => {
+                const isActive = dotIndex === activeIndex;
+                dot.classList.toggle('active', isActive);
+                dot.setAttribute('aria-current', isActive ? 'true' : 'false');
+            });
+        };
+
+        const stop = () => window.clearInterval(timer);
+        const start = () => {
+            stop();
+            if (!document.hidden) {
+                timer = window.setInterval(() => showSlide(activeIndex + 1), interval);
+            }
+        };
+
+        prev?.addEventListener('click', () => { showSlide(activeIndex - 1); start(); });
+        next?.addEventListener('click', () => { showSlide(activeIndex + 1); start(); });
+        dots.forEach((dot, index) => dot.addEventListener('click', () => { showSlide(index); start(); }));
+
+        slider.addEventListener('keydown', (event) => {
+            if (event.key === 'ArrowLeft') {
+                event.preventDefault();
+                showSlide(activeIndex - 1);
+                start();
+            }
+            if (event.key === 'ArrowRight') {
+                event.preventDefault();
+                showSlide(activeIndex + 1);
+                start();
+            }
+        });
+
+        slider.addEventListener('pointerdown', (event) => {
+            pointerStartX = event.clientX;
+        }, { passive: true });
+        slider.addEventListener('pointerup', (event) => {
+            const delta = event.clientX - pointerStartX;
+            if (Math.abs(delta) > 48) {
+                showSlide(delta > 0 ? activeIndex - 1 : activeIndex + 1);
+                start();
+            }
+        }, { passive: true });
+
+        slider.addEventListener('focusin', stop);
+        slider.addEventListener('focusout', start);
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) stop();
+            else start();
+        });
+        showSlide(activeIndex);
+        start();
+    });
+};
+
+const initQuickBooking = () => {
+    document.querySelectorAll('[data-quick-booking]').forEach((form) => {
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const target = document.getElementById('schedule-service');
+            const fullForm = target?.querySelector('.modern-appointment-form');
+
+            ['service_id', 'preferred_date', 'preferred_time', 'location'].forEach((name) => {
+                const source = form.elements.namedItem(name);
+                const destination = fullForm?.elements.namedItem(name);
+                if (source && destination && source.value) destination.value = source.value;
+            });
+
+            target?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+            window.setTimeout(() => fullForm?.querySelector('[name="full_name"]')?.focus(), 350);
         });
     });
 };
@@ -299,15 +472,23 @@ const initShopCart = () => {
     renderCart();
 };
 
+const bootInteractions = () => {
+    initThemeToggle();
+    initMenu();
+    initReveal();
+    initHomeHeroSlider();
+    initQuickBooking();
+    initImageSliders();
+    initShopCart();
+};
+
 const homepage = document.getElementById('homepage-app');
 
 if (homepage) {
     createApp(Homepage, readHomepageProps()).mount(homepage);
+    nextTick(() => {
+        window.requestAnimationFrame(bootInteractions);
+    });
+} else {
+    bootInteractions();
 }
-
-nextTick(() => {
-    initMenu();
-    initReveal();
-    initImageSliders();
-    initShopCart();
-});

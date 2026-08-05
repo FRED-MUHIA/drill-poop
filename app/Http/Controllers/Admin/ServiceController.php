@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Service;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
@@ -46,6 +47,11 @@ class ServiceController extends Controller
     public function destroy(Service $service): RedirectResponse
     {
         $name = $service->name;
+
+        if ($service->image_url && ! str_starts_with($service->image_url, 'http') && ! str_starts_with($service->image_url, '/')) {
+            Storage::disk('public')->delete($service->image_url);
+        }
+
         $service->delete();
 
         return back()->with('success', "{$name} removed.");
@@ -53,12 +59,13 @@ class ServiceController extends Controller
 
     private function validatedData(Request $request, ?Service $service = null): array
     {
-        return $request->validate([
+        $data = $request->validate([
             'name' => ['required', 'string', 'max:120'],
             'short_description' => ['required', 'string', 'max:300'],
             'description' => ['nullable', 'string', 'max:5000'],
             'icon' => ['nullable', 'string', 'max:80'],
             'image_url' => ['nullable', 'string', 'max:1000'],
+            'service_image' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp', 'max:5120'],
             'is_featured' => ['boolean'],
             'sort_order' => ['integer', 'min:0'],
         ]) + [
@@ -66,6 +73,24 @@ class ServiceController extends Controller
             'is_featured' => $request->boolean('is_featured'),
             'sort_order' => $request->integer('sort_order', 0),
         ];
+
+        if ($request->hasFile('service_image')) {
+            if ($service?->image_url && ! str_starts_with($service->image_url, 'http') && ! str_starts_with($service->image_url, '/')) {
+                Storage::disk('public')->delete($service->image_url);
+            }
+
+            $data['image_url'] = $request->file('service_image')->store('services', 'public');
+        } elseif ($service?->image_url && ! str_starts_with($service->image_url, 'http') && ! str_starts_with($service->image_url, '/')) {
+            if ($request->filled('image_url')) {
+                Storage::disk('public')->delete($service->image_url);
+            } else {
+                $data['image_url'] = $service->image_url;
+            }
+        }
+
+        unset($data['service_image']);
+
+        return $data;
     }
 
     private function uniqueSlug(string $name, ?Service $service): string
