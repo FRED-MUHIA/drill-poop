@@ -43,6 +43,10 @@ class ContentBlock extends Model
         }
 
         if (str_starts_with($path, 'http')) {
+            if (! static::isLikelyImageUrl($path)) {
+                return $default;
+            }
+
             return $path;
         }
 
@@ -58,6 +62,21 @@ class ContentBlock extends Model
         $version = '?v=' . md5($path . filemtime(Storage::disk('public')->path($path)));
 
         return $url . $version;
+    }
+
+    private static function isLikelyImageUrl(string $path): bool
+    {
+        $cleanPath = strtolower((string) parse_url($path, PHP_URL_PATH));
+
+        if ($cleanPath === '') {
+            return false;
+        }
+
+        if (str_contains($cleanPath, '/s/photos/')) {
+            return false;
+        }
+
+        return preg_match('/\.(jpg|jpeg|png|webp|gif|svg|avif)$/', $cleanPath) === 1;
     }
 
     public static function getPage(string $page): array

@@ -7,6 +7,16 @@ use Illuminate\Support\Facades\Storage;
 
 class Service extends Model
 {
+    private const FALLBACK_IMAGES = [
+        'starlink-installation' => 'images/projects/hero-starlink-coastal-installation.webp',
+        'biometric-access-control-installation' => 'images/projects/service-biometric-access-control.webp',
+        'cctv-installation' => 'images/projects/service-cctv-system.webp',
+        'gate-intercom-system-installation' => 'images/projects/service-gate-intercom-system.webp',
+        'tv-mounting' => 'images/projects/service-tv-mounting-media-wall.webp',
+        'internet-extension' => 'images/projects/service-internet-extension.webp',
+        'network-boosters-installation' => 'images/projects/service-network-boosters.webp',
+    ];
+
     protected $fillable = [
         'name',
         'slug',
@@ -25,10 +35,14 @@ class Service extends Model
     public function getImageSrcAttribute(): ?string
     {
         if (! $this->image_url) {
-            return null;
+            return $this->fallbackImageUrl();
         }
 
         if (str_starts_with($this->image_url, 'http')) {
+            if (! $this->isLikelyImageUrl($this->image_url)) {
+                return $this->fallbackImageUrl();
+            }
+
             return $this->image_url;
         }
 
@@ -41,5 +55,27 @@ class Service extends Model
         }
 
         return Storage::url($this->image_url);
+    }
+
+    private function fallbackImageUrl(): ?string
+    {
+        $path = self::FALLBACK_IMAGES[$this->slug] ?? null;
+
+        return $path ? asset($path) : null;
+    }
+
+    private function isLikelyImageUrl(string $path): bool
+    {
+        $cleanPath = strtolower((string) parse_url($path, PHP_URL_PATH));
+
+        if ($cleanPath === '') {
+            return false;
+        }
+
+        if (str_contains($cleanPath, '/s/photos/')) {
+            return false;
+        }
+
+        return preg_match('/\.(jpg|jpeg|png|webp|gif|svg|avif)$/', $cleanPath) === 1;
     }
 }
