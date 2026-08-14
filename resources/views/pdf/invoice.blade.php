@@ -10,8 +10,8 @@
         .head { width: 100%; border-bottom: 3px solid #15549b; padding-bottom: 18px; margin-bottom: 24px; }
         .head td { vertical-align: top; }
         .brand-wrap { width: 100%; border-collapse: collapse; }
-        .logo-cell { width: 112px; padding-right: 12px; }
-        .logo { width: 104px; max-height: 54px; object-fit: contain; }
+        .logo-cell { width: 170px; padding-right: 12px; }
+        .logo { width: 160px; max-height: 58px; object-fit: contain; }
         .logo-fallback { width: 46px; height: 46px; padding-top: 13px; background: #20b8b8; color: #15549b; text-align: center; font-weight: 700; }
         .brand { font-size: 18px; font-weight: 700; letter-spacing: 2px; color: #15549b; }
         .brand small { display: block; margin-top: 2px; color: #159697; font-size: 8px; letter-spacing: 2px; }

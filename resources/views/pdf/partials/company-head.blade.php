@@ -11,10 +11,6 @@
                             <div class="logo-fallback">DP</div>
                         @endif
                     </td>
-                    <td>
-                        <div class="brand">{{ $company['name'] }}<small>{{ $company['subtitle'] }}</small></div>
-                        <div class="company-lines">{{ $company['phone'] }}<br>{{ $company['email'] }}<br>{{ $company['address'] }}</div>
-                    </td>
                 </tr>
             </table>
         </td>

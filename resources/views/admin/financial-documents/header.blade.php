@@ -6,11 +6,6 @@
         @else
             <span><i class="fa-solid fa-screwdriver-wrench"></i></span>
         @endif
-        <div>
-            <strong>{{ $company['name'] }}</strong>
-            <small>{{ $company['subtitle'] }}</small>
-            <em>{{ $company['phone'] }} · {{ $company['email'] }} · {{ $company['address'] }}</em>
-        </div>
     </div>
     <div class="document-title">
         <span class="status {{ $statusClass }}">{{ $statusLabel }}</span>
