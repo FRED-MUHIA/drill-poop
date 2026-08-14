@@ -3,13 +3,17 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Mail\InvoiceMail;
 use App\Models\Customer;
 use App\Models\Invoice;
+use App\Support\FinancialDocumentPdf;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
+use Throwable;
 
 class InvoiceController extends Controller
 {
@@ -51,6 +55,7 @@ class InvoiceController extends Controller
         $invoice = DB::transaction(function () use ($data, $request) {
             $items = collect($data['items'])->map(function ($item) {
                 $item['total'] = round((float) $item['quantity'] * (float) $item['unit_price'], 2);
+
                 return $item;
             });
             $subtotal = round($items->sum('total'), 2);
@@ -80,9 +85,34 @@ class InvoiceController extends Controller
         return view('admin.invoices.show', compact('invoice'));
     }
 
+    public function send(Invoice $invoice): RedirectResponse
+    {
+        if (! $invoice->customer_email) {
+            return back()->withErrors(['email' => 'Add a customer email before sending this invoice.']);
+        }
+
+        $invoice->load(['items', 'receipts', 'creator']);
+
+        try {
+            Mail::to($invoice->customer_email, $invoice->customer_name)->send(new InvoiceMail($invoice));
+        } catch (Throwable $exception) {
+            report($exception);
+
+            return back()->withErrors(['email' => 'Invoice email could not be sent. Check the SMTP password and mail settings, then try again.']);
+        }
+
+        return back()->with('success', "Invoice {$invoice->invoice_number} sent to {$invoice->customer_email}.");
+    }
+
+    public function download(Invoice $invoice)
+    {
+        return FinancialDocumentPdf::invoice($invoice)->download("{$invoice->invoice_number}.pdf");
+    }
+
     private function nextNumber(): string
     {
         $sequence = (Invoice::max('id') ?? 0) + 1;
+
         return 'INV-'.now()->format('Y').'-'.str_pad((string) $sequence, 5, '0', STR_PAD_LEFT);
     }
 }

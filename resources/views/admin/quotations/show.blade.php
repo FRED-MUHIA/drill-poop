@@ -3,7 +3,19 @@
 @section('page-title', 'Quotation '.$quotation->quotation_number)
 
 @section('content')
-<div class="admin-heading no-print"><div><h2>{{ $quotation->quotation_number }}</h2><p>Created {{ $quotation->created_at->format('M d, Y \a\t g:i A') }}</p></div><div class="heading-actions"><a class="admin-secondary" href="{{ route('admin.quotations.edit', $quotation) }}"><i class="fa-solid fa-pen"></i> Edit</a><button class="admin-primary" type="button" onclick="window.print()"><i class="fa-solid fa-print"></i> Print</button></div></div>
+<div class="admin-heading no-print">
+    <div><h2>{{ $quotation->quotation_number }}</h2><p>Created {{ $quotation->created_at->format('M d, Y \a\t g:i A') }}</p></div>
+    <div class="heading-actions">
+        @if($quotation->customer_email)
+            <form method="POST" action="{{ route('admin.quotations.send', $quotation) }}">@csrf<button class="admin-primary" type="submit"><i class="fa-solid fa-paper-plane"></i> Email quotation</button></form>
+        @else
+            <button class="admin-secondary" type="button" disabled title="Add a customer email before sending"><i class="fa-solid fa-paper-plane"></i> Email quotation</button>
+        @endif
+        <a class="admin-secondary" href="{{ route('admin.quotations.download', $quotation) }}"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+        <a class="admin-secondary" href="{{ route('admin.quotations.edit', $quotation) }}"><i class="fa-solid fa-pen"></i> Edit</a>
+        <button class="admin-secondary" type="button" onclick="window.print()"><i class="fa-solid fa-print"></i> Print</button>
+    </div>
+</div>
 
 <article class="financial-document invoice-document">
     <header class="document-head"><div class="document-brand"><span><i class="fa-solid fa-screwdriver-wrench"></i></span><div><strong>DRILLPOP</strong><small>SOLUTIONS</small></div></div><div class="document-title"><span class="status {{ $quotation->status }}">{{ ucfirst($quotation->status) }}</span><h1>QUOTATION</h1><strong>{{ $quotation->quotation_number }}</strong></div></header>

@@ -2,10 +2,14 @@
 
 namespace Tests\Feature;
 
+use App\Mail\InvoiceMail;
+use App\Mail\QuotationMail;
+use App\Mail\ReceiptMail;
 use App\Models\Invoice;
-use App\Models\Product;
+use App\Models\Quotation;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
 class AdminDashboardTest extends TestCase
@@ -72,5 +76,71 @@ class AdminDashboardTest extends TestCase
         $this->get(route('admin.invoices.show', $invoice))->assertOk()->assertSee('Test Customer');
         $receipt = $invoice->receipts()->firstOrFail();
         $this->get(route('admin.receipts.show', $receipt))->assertOk()->assertSee('Payment received');
+    }
+
+    public function test_admin_can_email_invoices_quotations_and_receipts(): void
+    {
+        Mail::fake();
+
+        $admin = User::factory()->create(['is_admin' => true]);
+        $this->actingAs($admin);
+
+        $this->post('/admin/invoices', [
+            'customer_name' => 'Billing Contact',
+            'customer_email' => 'billing@example.com',
+            'issue_date' => now()->toDateString(),
+            'due_date' => now()->addDays(7)->toDateString(),
+            'tax_rate' => 0,
+            'items' => [
+                ['description' => 'Installation labour', 'quantity' => 1, 'unit_price' => 1500],
+            ],
+        ])->assertRedirect();
+
+        $invoice = Invoice::firstOrFail();
+
+        $this->post(route('admin.invoices.send', $invoice))
+            ->assertRedirect()
+            ->assertSessionHasNoErrors();
+
+        Mail::assertSent(InvoiceMail::class, fn (InvoiceMail $mail) => $mail->hasTo('billing@example.com'));
+        $this->get(route('admin.invoices.download', $invoice))->assertOk();
+
+        $this->post('/admin/receipts', [
+            'invoice_id' => $invoice->id,
+            'receipt_date' => now()->toDateString(),
+            'amount' => 1500,
+            'payment_method' => 'mobile_money',
+            'reference' => 'MPESA-TEST',
+        ])->assertRedirect();
+
+        $receipt = $invoice->receipts()->firstOrFail();
+
+        $this->post(route('admin.receipts.send', $receipt))
+            ->assertRedirect()
+            ->assertSessionHasNoErrors();
+
+        Mail::assertSent(ReceiptMail::class, fn (ReceiptMail $mail) => $mail->hasTo('billing@example.com'));
+        $this->get(route('admin.receipts.download', $receipt))->assertOk();
+
+        $this->post('/admin/quotations', [
+            'customer_name' => 'Quote Contact',
+            'customer_email' => 'quote@example.com',
+            'issue_date' => now()->toDateString(),
+            'expiry_date' => now()->addDays(30)->toDateString(),
+            'tax_rate' => 0,
+            'items' => [
+                ['description' => 'Starlink mounting', 'quantity' => 1, 'unit_price' => 2500],
+            ],
+        ])->assertRedirect();
+
+        $quotation = Quotation::firstOrFail();
+
+        $this->post(route('admin.quotations.send', $quotation))
+            ->assertRedirect()
+            ->assertSessionHasNoErrors();
+
+        Mail::assertSent(QuotationMail::class, fn (QuotationMail $mail) => $mail->hasTo('quote@example.com'));
+        $this->get(route('admin.quotations.download', $quotation))->assertOk();
+        $this->assertSame('sent', $quotation->fresh()->status);
     }
 }

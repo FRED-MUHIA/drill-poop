@@ -1,10 +1,5 @@
 <?php
 
-use App\Http\Controllers\BookingController;
-use App\Http\Controllers\HomeController;
-use App\Http\Controllers\InvoiceDownloadController;
-use App\Http\Controllers\InvoiceVerifyController;
-use App\Http\Controllers\ShopController;
 use App\Http\Controllers\Admin\AuthController as AdminAuthController;
 use App\Http\Controllers\Admin\ContentBlockController as AdminContentBlockController;
 use App\Http\Controllers\Admin\CustomerController as AdminCustomerController;
@@ -16,10 +11,13 @@ use App\Http\Controllers\Admin\QuotationController as AdminQuotationController;
 use App\Http\Controllers\Admin\ReceiptController as AdminReceiptController;
 use App\Http\Controllers\Admin\ServiceController as AdminServiceController;
 use App\Http\Controllers\Admin\TestimonialController as AdminTestimonialController;
-use App\Models\ContentBlock;
+use App\Http\Controllers\BookingController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\InvoiceDownloadController;
+use App\Http\Controllers\InvoiceVerifyController;
+use App\Http\Controllers\ShopController;
 use App\Models\Project;
 use App\Models\Service;
-use App\Models\Testimonial;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 
@@ -58,9 +56,15 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/', AdminDashboardController::class)->name('dashboard');
         Route::post('/logout', [AdminAuthController::class, 'destroy'])->name('logout');
         Route::resource('products', AdminProductController::class)->except('show');
+        Route::post('/invoices/{invoice}/send', [AdminInvoiceController::class, 'send'])->name('invoices.send');
+        Route::get('/invoices/{invoice}/download', [AdminInvoiceController::class, 'download'])->name('invoices.download');
         Route::resource('invoices', AdminInvoiceController::class)->only(['index', 'create', 'store', 'show']);
+        Route::post('/quotations/{quotation}/send', [AdminQuotationController::class, 'send'])->name('quotations.send');
+        Route::get('/quotations/{quotation}/download', [AdminQuotationController::class, 'download'])->name('quotations.download');
         Route::resource('quotations', AdminQuotationController::class);
         Route::resource('customers', AdminCustomerController::class)->except('show');
+        Route::post('/receipts/{receipt}/send', [AdminReceiptController::class, 'send'])->name('receipts.send');
+        Route::get('/receipts/{receipt}/download', [AdminReceiptController::class, 'download'])->name('receipts.download');
         Route::resource('receipts', AdminReceiptController::class)->only(['index', 'create', 'store', 'show']);
         Route::resource('services', AdminServiceController::class)->except('show');
         Route::resource('projects', AdminProjectController::class)->except('show');

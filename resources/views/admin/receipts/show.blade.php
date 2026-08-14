@@ -3,7 +3,19 @@
 @section('page-title', 'Receipt '.$receipt->receipt_number)
 
 @section('content')
-<div class="admin-heading no-print"><div><h2>{{ $receipt->receipt_number }}</h2><p>Payment recorded {{ $receipt->created_at->format('M d, Y \a\t g:i A') }}</p></div><div class="heading-actions"><a class="admin-secondary" href="{{ route('admin.invoices.show', $receipt->invoice) }}"><i class="fa-solid fa-file-invoice"></i> Invoice</a><button class="admin-primary" type="button" onclick="window.print()"><i class="fa-solid fa-print"></i> Print receipt</button></div></div>
+<div class="admin-heading no-print">
+    <div><h2>{{ $receipt->receipt_number }}</h2><p>Payment recorded {{ $receipt->created_at->format('M d, Y \a\t g:i A') }}</p></div>
+    <div class="heading-actions">
+        @if($receipt->invoice->customer_email)
+            <form method="POST" action="{{ route('admin.receipts.send', $receipt) }}">@csrf<button class="admin-primary" type="submit"><i class="fa-solid fa-paper-plane"></i> Email receipt</button></form>
+        @else
+            <button class="admin-secondary" type="button" disabled title="Add a customer email before sending"><i class="fa-solid fa-paper-plane"></i> Email receipt</button>
+        @endif
+        <a class="admin-secondary" href="{{ route('admin.receipts.download', $receipt) }}"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+        <a class="admin-secondary" href="{{ route('admin.invoices.show', $receipt->invoice) }}"><i class="fa-solid fa-file-invoice"></i> Invoice</a>
+        <button class="admin-secondary" type="button" onclick="window.print()"><i class="fa-solid fa-print"></i> Print receipt</button>
+    </div>
+</div>
 
 <article class="financial-document receipt-document">
     <header class="document-head"><div class="document-brand"><span><i class="fa-solid fa-screwdriver-wrench"></i></span><div><strong>DRILLPOP</strong><small>SOLUTIONS</small></div></div><div class="document-title"><span class="status paid">Payment received</span><h1>RECEIPT</h1><strong>{{ $receipt->receipt_number }}</strong></div></header>

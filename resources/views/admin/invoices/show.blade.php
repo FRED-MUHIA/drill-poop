@@ -3,7 +3,19 @@
 @section('page-title', 'Invoice '.$invoice->invoice_number)
 
 @section('content')
-<div class="admin-heading no-print"><div><h2>{{ $invoice->invoice_number }}</h2><p>Created {{ $invoice->created_at->format('M d, Y \a\t g:i A') }}</p></div><div class="heading-actions"><button class="admin-secondary" type="button" onclick="window.print()"><i class="fa-solid fa-print"></i> Print</button>@if($invoice->balance > 0)<a class="admin-primary" href="{{ route('admin.receipts.create', ['invoice' => $invoice->id]) }}"><i class="fa-solid fa-receipt"></i> Record payment</a>@endif</div></div>
+<div class="admin-heading no-print">
+    <div><h2>{{ $invoice->invoice_number }}</h2><p>Created {{ $invoice->created_at->format('M d, Y \a\t g:i A') }}</p></div>
+    <div class="heading-actions">
+        @if($invoice->customer_email)
+            <form method="POST" action="{{ route('admin.invoices.send', $invoice) }}">@csrf<button class="admin-primary" type="submit"><i class="fa-solid fa-paper-plane"></i> Email invoice</button></form>
+        @else
+            <button class="admin-secondary" type="button" disabled title="Add a customer email before sending"><i class="fa-solid fa-paper-plane"></i> Email invoice</button>
+        @endif
+        <a class="admin-secondary" href="{{ route('admin.invoices.download', $invoice) }}"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+        <button class="admin-secondary" type="button" onclick="window.print()"><i class="fa-solid fa-print"></i> Print</button>
+        @if($invoice->balance > 0)<a class="admin-primary" href="{{ route('admin.receipts.create', ['invoice' => $invoice->id]) }}"><i class="fa-solid fa-receipt"></i> Record payment</a>@endif
+    </div>
+</div>
 
 <article class="financial-document invoice-document">
     <header class="document-head"><div class="document-brand"><span><i class="fa-solid fa-screwdriver-wrench"></i></span><div><strong>DRILLPOP</strong><small>SOLUTIONS</small></div></div><div class="document-title"><span class="status {{ $invoice->status }}">{{ ucfirst($invoice->status) }}</span><h1>INVOICE</h1><strong>{{ $invoice->invoice_number }}</strong></div></header>
@@ -36,7 +48,7 @@
         </div>
         <div>
             <label style="font-weight:700;font-size:12px;color:#6b7d8c;margin-bottom:4px;display:block">Download PDF</label>
-            <a class="admin-primary small" href="{{ route('invoice.download', $invoice) }}" style="display:inline-flex"><i class="fa-solid fa-file-pdf"></i> Download invoice</a>
+            <a class="admin-primary small" href="{{ route('admin.invoices.download', $invoice) }}" style="display:inline-flex"><i class="fa-solid fa-file-pdf"></i> Download invoice</a>
         </div>
     </div>
 </section>@endif

@@ -3,19 +3,23 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Mail\QuotationMail;
 use App\Models\Quotation;
+use App\Support\FinancialDocumentPdf;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
+use Throwable;
 
 class QuotationController extends Controller
 {
     public function index(Request $request): View
     {
-        if (!Schema::hasTable('quotations')) {
+        if (! Schema::hasTable('quotations')) {
             return view('admin.quotations.index', [
                 'quotations' => new LengthAwarePaginator([], 0, 15),
                 'status' => '',
@@ -55,6 +59,7 @@ class QuotationController extends Controller
         $quotation = DB::transaction(function () use ($data, $request) {
             $items = collect($data['items'])->map(function ($item) {
                 $item['total'] = round((float) $item['quantity'] * (float) $item['unit_price'], 2);
+
                 return $item;
             });
             $subtotal = round($items->sum('total'), 2);
@@ -82,6 +87,34 @@ class QuotationController extends Controller
         $quotation->load(['items', 'creator']);
 
         return view('admin.quotations.show', compact('quotation'));
+    }
+
+    public function send(Quotation $quotation): RedirectResponse
+    {
+        if (! $quotation->customer_email) {
+            return back()->withErrors(['email' => 'Add a customer email before sending this quotation.']);
+        }
+
+        $quotation->load(['items', 'creator']);
+
+        try {
+            Mail::to($quotation->customer_email, $quotation->customer_name)->send(new QuotationMail($quotation));
+        } catch (Throwable $exception) {
+            report($exception);
+
+            return back()->withErrors(['email' => 'Quotation email could not be sent. Check the SMTP password and mail settings, then try again.']);
+        }
+
+        if ($quotation->status === 'draft') {
+            $quotation->update(['status' => 'sent']);
+        }
+
+        return back()->with('success', "Quotation {$quotation->quotation_number} sent to {$quotation->customer_email}.");
+    }
+
+    public function download(Quotation $quotation)
+    {
+        return FinancialDocumentPdf::quotation($quotation)->download("{$quotation->quotation_number}.pdf");
     }
 
     public function edit(Quotation $quotation): View
@@ -112,6 +145,7 @@ class QuotationController extends Controller
         DB::transaction(function () use ($data, $quotation) {
             $items = collect($data['items'])->map(function ($item) {
                 $item['total'] = round((float) $item['quantity'] * (float) $item['unit_price'], 2);
+
                 return $item;
             });
             $subtotal = round($items->sum('total'), 2);
@@ -143,6 +177,7 @@ class QuotationController extends Controller
     private function nextNumber(): string
     {
         $sequence = (Quotation::max('id') ?? 0) + 1;
+
         return 'QTN-'.now()->format('Y').'-'.str_pad((string) $sequence, 5, '0', STR_PAD_LEFT);
     }
 }

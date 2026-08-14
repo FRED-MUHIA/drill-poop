@@ -100,6 +100,7 @@ Artisan::command('app:repair-image-urls {--dry-run : Preview changes without sav
 
     if ($changes === []) {
         $this->info('No stale image URLs found.');
+
         return;
     }
 
@@ -119,27 +120,29 @@ Artisan::command('app:repair-image-urls {--dry-run : Preview changes without sav
     );
 })->purpose('Replace stale external image URLs with bundled local image paths');
 
-function shouldRepairImageUrl(string $value): bool
-{
-    $value = trim($value);
+if (! function_exists('shouldRepairImageUrl')) {
+    function shouldRepairImageUrl(string $value): bool
+    {
+        $value = trim($value);
 
-    if ($value === '' || str_starts_with($value, '/') || str_starts_with($value, 'images/')) {
-        return false;
+        if ($value === '' || str_starts_with($value, '/') || str_starts_with($value, 'images/')) {
+            return false;
+        }
+
+        if (! str_starts_with($value, 'http')) {
+            return false;
+        }
+
+        $path = strtolower((string) parse_url($value, PHP_URL_PATH));
+
+        if ($path === '') {
+            return true;
+        }
+
+        if (str_contains($path, '/s/photos/')) {
+            return true;
+        }
+
+        return preg_match('/\.(jpg|jpeg|png|webp|gif|svg|avif)$/', $path) !== 1;
     }
-
-    if (! str_starts_with($value, 'http')) {
-        return false;
-    }
-
-    $path = strtolower((string) parse_url($value, PHP_URL_PATH));
-
-    if ($path === '') {
-        return true;
-    }
-
-    if (str_contains($path, '/s/photos/')) {
-        return true;
-    }
-
-    return preg_match('/\.(jpg|jpeg|png|webp|gif|svg|avif)$/', $path) !== 1;
 }

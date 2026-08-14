@@ -3,17 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\Invoice;
-use Illuminate\View\View;
+use App\Support\FinancialDocumentPdf;
 
 class InvoiceDownloadController extends Controller
 {
-    public function download(Invoice $invoice): View
+    public function download(Invoice $invoice)
     {
-        $invoice->load(['items', 'receipts', 'creator']);
-
-        return view('pdf.invoice', [
-            'invoice' => $invoice,
-            'currency' => 'KSH',
-        ]);
+        return FinancialDocumentPdf::invoice($invoice)->download("{$invoice->invoice_number}.pdf");
     }
 }
