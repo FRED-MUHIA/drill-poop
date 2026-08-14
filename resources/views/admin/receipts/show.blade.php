@@ -18,10 +18,10 @@
 </div>
 
 <article class="financial-document receipt-document">
-    <header class="document-head"><div class="document-brand"><span><i class="fa-solid fa-screwdriver-wrench"></i></span><div><strong>DRILLPOP</strong><small>SOLUTIONS</small></div></div><div class="document-title"><span class="status paid">Payment received</span><h1>RECEIPT</h1><strong>{{ $receipt->receipt_number }}</strong></div></header>
+    @include('admin.financial-documents.header', ['title' => 'RECEIPT', 'number' => $receipt->receipt_number, 'statusClass' => 'paid', 'statusLabel' => 'Payment received'])
     <div class="receipt-hero"><small>Amount received</small><strong>KSH {{ number_format($receipt->amount, 2) }}</strong><span>on {{ $receipt->receipt_date->format('F d, Y') }}</span></div>
     <div class="document-meta receipt-meta"><section><small>Received from</small><h3>{{ $receipt->invoice->customer_name }}</h3><p>{{ $receipt->invoice->customer_email }}@if($receipt->invoice->customer_email && $receipt->invoice->customer_phone)<br>@endif{{ $receipt->invoice->customer_phone }}</p></section><section><dl><div><dt>Invoice</dt><dd>{{ $receipt->invoice->invoice_number }}</dd></div><div><dt>Payment method</dt><dd>{{ ucwords(str_replace('_', ' ', $receipt->payment_method)) }}</dd></div><div><dt>Reference</dt><dd>{{ $receipt->reference ?: '—' }}</dd></div><div><dt>Received by</dt><dd>{{ $receipt->receiver?->name ?? 'Drillpop Admin' }}</dd></div></dl></section></div>
     @if($receipt->notes)<div class="receipt-notes"><small>Notes</small><p>{{ $receipt->notes }}</p></div>@endif
-    <footer class="document-footer"><p>Thank you. This receipt confirms your payment.</p><span>{{ App\Models\ContentBlock::get('site_email', 'info@drillpop.co.ke') }} · {{ App\Models\ContentBlock::get('site_phone', '0797 339764') }}</span></footer>
+    @include('admin.financial-documents.footer', ['message' => 'Thank you. This receipt confirms your payment.'])
 </article>
 @endsection

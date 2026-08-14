@@ -14,6 +14,7 @@ class FinancialDocumentPdf
         $invoice->loadMissing(['items', 'receipts', 'creator']);
 
         return Pdf::loadView('pdf.invoice', [
+            'company' => CompanyProfile::forPdf(),
             'invoice' => $invoice,
             'currency' => $invoice->currency ?? 'KSH',
         ])->setPaper('a4');
@@ -24,6 +25,7 @@ class FinancialDocumentPdf
         $quotation->loadMissing(['items', 'creator']);
 
         return Pdf::loadView('pdf.quotation', [
+            'company' => CompanyProfile::forPdf(),
             'quotation' => $quotation,
             'currency' => 'KSH',
         ])->setPaper('a4');
@@ -34,6 +36,7 @@ class FinancialDocumentPdf
         $receipt->loadMissing(['invoice.items', 'invoice.receipts', 'receiver']);
 
         return Pdf::loadView('pdf.receipt', [
+            'company' => CompanyProfile::forPdf(),
             'receipt' => $receipt,
             'currency' => $receipt->invoice->currency ?? 'KSH',
         ])->setPaper('a4');

@@ -74,9 +74,26 @@ class AdminDashboardTest extends TestCase
         $this->assertDatabaseHas('receipts', ['invoice_id' => $invoice->id, 'amount' => 132]);
         $this->assertSame('paid', $invoice->fresh()->status);
 
-        $this->get(route('admin.invoices.show', $invoice))->assertOk()->assertSee('Test Customer');
+        $this->get(route('admin.invoices.show', $invoice))
+            ->assertOk()
+            ->assertSee('Test Customer')
+            ->assertSee('drillpop-logo.svg')
+            ->assertSee('info@drillpop.co.ke')
+            ->assertSee('0797 339764');
+
+        $this->get(route('invoice.share', $invoice->verification_code))
+            ->assertOk()
+            ->assertSee('drillpop-logo.svg')
+            ->assertSee('info@drillpop.co.ke')
+            ->assertSee('0797 339764');
+
         $receipt = $invoice->receipts()->firstOrFail();
-        $this->get(route('admin.receipts.show', $receipt))->assertOk()->assertSee('Payment received');
+        $this->get(route('admin.receipts.show', $receipt))
+            ->assertOk()
+            ->assertSee('Payment received')
+            ->assertSee('drillpop-logo.svg')
+            ->assertSee('info@drillpop.co.ke')
+            ->assertSee('0797 339764');
     }
 
     public function test_admin_can_email_invoices_quotations_and_receipts(): void
@@ -135,6 +152,12 @@ class AdminDashboardTest extends TestCase
         ])->assertRedirect();
 
         $quotation = Quotation::firstOrFail();
+
+        $this->get(route('admin.quotations.show', $quotation))
+            ->assertOk()
+            ->assertSee('drillpop-logo.svg')
+            ->assertSee('info@drillpop.co.ke')
+            ->assertSee('0797 339764');
 
         $this->post(route('admin.quotations.send', $quotation))
             ->assertRedirect()

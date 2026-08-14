@@ -14,8 +14,10 @@
         .doc-head { display: flex; align-items: flex-start; justify-content: space-between; padding-bottom: 24px; border-bottom: 3px solid #15549b; margin-bottom: 24px; }
         .doc-brand { display: flex; align-items: center; gap: 10px; }
         .doc-brand .logo { width: 44px; height: 44px; display: grid; place-items: center; border: 3px solid #5bc3aa; border-radius: 10px 3px; background: #20b8b8; color: #15549b; font-size: 16px; font-weight: 700; }
+        .doc-logo { width: 128px; max-height: 58px; object-fit: contain; object-position: left center; }
         .doc-brand strong { display: block; font-size: 17px; letter-spacing: 2px; }
         .doc-brand small { display: block; margin-top: 2px; color: #159697; font-size: 8px; letter-spacing: 2px; }
+        .doc-brand em { display: block; max-width: 390px; margin-top: 8px; color: #6b7d8c; font-size: 9px; font-style: normal; line-height: 1.55; }
         .doc-title { text-align: right; }
         .doc-title h1 { font-size: 28px; letter-spacing: 4px; color: #15549b; margin: 6px 0 2px; }
         .doc-title strong { font-size: 11px; color: #6b7d8c; }
@@ -53,6 +55,7 @@
     </style>
 </head>
 <body>
+    @php($company = App\Support\CompanyProfile::forWeb())
     <div class="print-shell">
         <div class="share-header">
             <i class="fa-regular fa-file-invoice"></i> Shared invoice from <strong>Drillpop Solutions</strong>
@@ -60,8 +63,12 @@
 
         <div class="doc-head">
             <div class="doc-brand">
-                <div class="logo">DP</div>
-                <div><strong>DRILLPOP</strong><small>SOLUTIONS</small></div>
+                @if($company['logo'])
+                    <img class="doc-logo" src="{{ $company['logo'] }}" alt="{{ $company['site_name'] }}">
+                @else
+                    <div class="logo">DP</div>
+                @endif
+                <div><strong>{{ $company['name'] }}</strong><small>{{ $company['subtitle'] }}</small><em>{{ $company['phone'] }} · {{ $company['email'] }} · {{ $company['address'] }}</em></div>
             </div>
             <div class="doc-title">
                 <span class="status {{ $invoice->status }}">{{ ucfirst($invoice->status) }}</span>
@@ -113,7 +120,7 @@
 
         <div class="footer">
             <p>Thank you for choosing Drillpop Solutions.</p>
-            <span>{{ App\Models\ContentBlock::get('site_email', 'info@drillpop.co.ke') }} &middot; {{ App\Models\ContentBlock::get('site_phone', '0797 339764') }}</span>
+            <span>{{ $company['phone'] }} &middot; {{ $company['email'] }} &middot; {{ $company['address'] }}</span>
             <div class="verify-badge">&check; Verified &middot; {{ $invoice->verification_code }}</div>
         </div>
     </div>
