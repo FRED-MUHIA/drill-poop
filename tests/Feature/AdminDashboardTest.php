@@ -10,6 +10,7 @@ use App\Models\Quotation;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
 class AdminDashboardTest extends TestCase
@@ -142,5 +143,29 @@ class AdminDashboardTest extends TestCase
         Mail::assertSent(QuotationMail::class, fn (QuotationMail $mail) => $mail->hasTo('quote@example.com'));
         $this->get(route('admin.quotations.download', $quotation))->assertOk();
         $this->assertSame('sent', $quotation->fresh()->status);
+    }
+
+    public function test_missing_quotation_tables_do_not_crash_admin_requests(): void
+    {
+        $admin = User::factory()->create(['is_admin' => true]);
+
+        Schema::dropIfExists('quotation_items');
+        Schema::dropIfExists('quotations');
+
+        $this->actingAs($admin)->get('/admin/quotations/create')
+            ->assertRedirect(route('admin.quotations.index'))
+            ->assertSessionHasErrors('quotations');
+
+        $this->post('/admin/quotations', [
+            'customer_name' => 'Quote Contact',
+            'customer_email' => 'quote@example.com',
+            'issue_date' => now()->toDateString(),
+            'expiry_date' => now()->addDays(30)->toDateString(),
+            'tax_rate' => 0,
+            'items' => [
+                ['description' => 'Starlink mounting', 'quantity' => 1, 'unit_price' => 2500],
+            ],
+        ])->assertRedirect(route('admin.quotations.index'))
+            ->assertSessionHasErrors('quotations');
     }
 }

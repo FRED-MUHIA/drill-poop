@@ -19,7 +19,7 @@ class QuotationController extends Controller
 {
     public function index(Request $request): View
     {
-        if (! Schema::hasTable('quotations')) {
+        if (! $this->quotationsTableIsReady()) {
             return view('admin.quotations.index', [
                 'quotations' => new LengthAwarePaginator([], 0, 15),
                 'status' => '',
@@ -34,13 +34,23 @@ class QuotationController extends Controller
         return view('admin.quotations.index', compact('quotations', 'status'));
     }
 
-    public function create(): View
+    public function create(): View|RedirectResponse
     {
+        if (! $this->quotationsTableIsReady()) {
+            return redirect()->route('admin.quotations.index')
+                ->withErrors(['quotations' => 'Quotation tables are missing. Please run the latest database migrations before creating quotations.']);
+        }
+
         return view('admin.quotations.create');
     }
 
     public function store(Request $request): RedirectResponse
     {
+        if (! $this->quotationsTableIsReady()) {
+            return redirect()->route('admin.quotations.index')
+                ->withErrors(['quotations' => 'Quotation tables are missing. Please run the latest database migrations before creating quotations.']);
+        }
+
         $data = $request->validate([
             'customer_name' => ['required', 'string', 'max:160'],
             'customer_email' => ['nullable', 'email', 'max:160'],
@@ -179,5 +189,10 @@ class QuotationController extends Controller
         $sequence = (Quotation::max('id') ?? 0) + 1;
 
         return 'QTN-'.now()->format('Y').'-'.str_pad((string) $sequence, 5, '0', STR_PAD_LEFT);
+    }
+
+    private function quotationsTableIsReady(): bool
+    {
+        return Schema::hasTable('quotations') && Schema::hasTable('quotation_items');
     }
 }
