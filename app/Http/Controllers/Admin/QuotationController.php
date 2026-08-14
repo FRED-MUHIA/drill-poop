@@ -99,16 +99,16 @@ class QuotationController extends Controller
         return view('admin.quotations.show', compact('quotation'));
     }
 
-    public function send(Quotation $quotation): RedirectResponse
+    public function send(Request $request, Quotation $quotation): RedirectResponse
     {
-        if (! $quotation->customer_email) {
-            return back()->withErrors(['email' => 'Add a customer email before sending this quotation.']);
-        }
+        $data = $request->validate([
+            'recipient_email' => ['required', 'email', 'max:160'],
+        ]);
 
         $quotation->load(['items', 'creator']);
 
         try {
-            Mail::to($quotation->customer_email, $quotation->customer_name)->send(new QuotationMail($quotation));
+            Mail::to($data['recipient_email'], $quotation->customer_name)->send(new QuotationMail($quotation));
         } catch (Throwable $exception) {
             report($exception);
 
@@ -119,7 +119,7 @@ class QuotationController extends Controller
             $quotation->update(['status' => 'sent']);
         }
 
-        return back()->with('success', "Quotation {$quotation->quotation_number} sent to {$quotation->customer_email}.");
+        return back()->with('success', "Quotation {$quotation->quotation_number} sent to {$data['recipient_email']}.");
     }
 
     public function download(Quotation $quotation)

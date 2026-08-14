@@ -116,7 +116,9 @@ class AdminDashboardTest extends TestCase
 
         $invoice = Invoice::firstOrFail();
 
-        $this->post(route('admin.invoices.send', $invoice))
+        $this->post(route('admin.invoices.send', $invoice), [
+            'recipient_email' => 'billing@example.com',
+        ])
             ->assertRedirect()
             ->assertSessionHasNoErrors();
 
@@ -133,7 +135,9 @@ class AdminDashboardTest extends TestCase
 
         $receipt = $invoice->receipts()->firstOrFail();
 
-        $this->post(route('admin.receipts.send', $receipt))
+        $this->post(route('admin.receipts.send', $receipt), [
+            'recipient_email' => 'billing@example.com',
+        ])
             ->assertRedirect()
             ->assertSessionHasNoErrors();
 
@@ -159,11 +163,13 @@ class AdminDashboardTest extends TestCase
             ->assertSee('info@drillpop.co.ke')
             ->assertSee('0797 339764');
 
-        $this->post(route('admin.quotations.send', $quotation))
+        $this->post(route('admin.quotations.send', $quotation), [
+            'recipient_email' => 'override@example.com',
+        ])
             ->assertRedirect()
             ->assertSessionHasNoErrors();
 
-        Mail::assertSent(QuotationMail::class, fn (QuotationMail $mail) => $mail->hasTo('quote@example.com'));
+        Mail::assertSent(QuotationMail::class, fn (QuotationMail $mail) => $mail->hasTo('override@example.com'));
         $this->get(route('admin.quotations.download', $quotation))->assertOk();
         $this->assertSame('sent', $quotation->fresh()->status);
     }

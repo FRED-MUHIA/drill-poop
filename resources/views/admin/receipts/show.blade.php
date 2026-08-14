@@ -6,11 +6,7 @@
 <div class="admin-heading no-print">
     <div><h2>{{ $receipt->receipt_number }}</h2><p>Payment recorded {{ $receipt->created_at->format('M d, Y \a\t g:i A') }}</p></div>
     <div class="heading-actions">
-        @if($receipt->invoice->customer_email)
-            <form method="POST" action="{{ route('admin.receipts.send', $receipt) }}">@csrf<button class="admin-primary" type="submit"><i class="fa-solid fa-paper-plane"></i> Email receipt</button></form>
-        @else
-            <button class="admin-secondary" type="button" disabled title="Add a customer email before sending"><i class="fa-solid fa-paper-plane"></i> Email receipt</button>
-        @endif
+        @include('admin.financial-documents.email-form', ['action' => route('admin.receipts.send', $receipt), 'email' => $receipt->invoice->customer_email, 'label' => 'Email receipt'])
         <a class="admin-secondary" href="{{ route('admin.receipts.download', $receipt) }}"><i class="fa-solid fa-file-pdf"></i> PDF</a>
         <a class="admin-secondary" href="{{ route('admin.invoices.show', $receipt->invoice) }}"><i class="fa-solid fa-file-invoice"></i> Invoice</a>
         <button class="admin-secondary" type="button" onclick="window.print()"><i class="fa-solid fa-print"></i> Print receipt</button>

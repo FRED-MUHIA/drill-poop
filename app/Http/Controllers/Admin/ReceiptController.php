@@ -77,23 +77,23 @@ class ReceiptController extends Controller
         return view('admin.receipts.show', compact('receipt'));
     }
 
-    public function send(Receipt $receipt): RedirectResponse
+    public function send(Request $request, Receipt $receipt): RedirectResponse
     {
+        $data = $request->validate([
+            'recipient_email' => ['required', 'email', 'max:160'],
+        ]);
+
         $receipt->load(['invoice.items', 'invoice.receipts', 'receiver']);
 
-        if (! $receipt->invoice->customer_email) {
-            return back()->withErrors(['email' => 'Add a customer email to the invoice before sending this receipt.']);
-        }
-
         try {
-            Mail::to($receipt->invoice->customer_email, $receipt->invoice->customer_name)->send(new ReceiptMail($receipt));
+            Mail::to($data['recipient_email'], $receipt->invoice->customer_name)->send(new ReceiptMail($receipt));
         } catch (Throwable $exception) {
             report($exception);
 
             return back()->withErrors(['email' => 'Receipt email could not be sent. Check the SMTP password and mail settings, then try again.']);
         }
 
-        return back()->with('success', "Receipt {$receipt->receipt_number} sent to {$receipt->invoice->customer_email}.");
+        return back()->with('success', "Receipt {$receipt->receipt_number} sent to {$data['recipient_email']}.");
     }
 
     public function download(Receipt $receipt)

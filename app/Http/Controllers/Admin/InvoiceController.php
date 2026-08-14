@@ -85,23 +85,23 @@ class InvoiceController extends Controller
         return view('admin.invoices.show', compact('invoice'));
     }
 
-    public function send(Invoice $invoice): RedirectResponse
+    public function send(Request $request, Invoice $invoice): RedirectResponse
     {
-        if (! $invoice->customer_email) {
-            return back()->withErrors(['email' => 'Add a customer email before sending this invoice.']);
-        }
+        $data = $request->validate([
+            'recipient_email' => ['required', 'email', 'max:160'],
+        ]);
 
         $invoice->load(['items', 'receipts', 'creator']);
 
         try {
-            Mail::to($invoice->customer_email, $invoice->customer_name)->send(new InvoiceMail($invoice));
+            Mail::to($data['recipient_email'], $invoice->customer_name)->send(new InvoiceMail($invoice));
         } catch (Throwable $exception) {
             report($exception);
 
             return back()->withErrors(['email' => 'Invoice email could not be sent. Check the SMTP password and mail settings, then try again.']);
         }
 
-        return back()->with('success', "Invoice {$invoice->invoice_number} sent to {$invoice->customer_email}.");
+        return back()->with('success', "Invoice {$invoice->invoice_number} sent to {$data['recipient_email']}.");
     }
 
     public function download(Invoice $invoice)
