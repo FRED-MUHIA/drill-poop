@@ -33,11 +33,13 @@ class QuotationMail extends Mailable
 
     public function attachments(): array
     {
+        $document = FinancialDocumentPdf::quotation($this->quotation);
+
         return [
             Attachment::fromData(
-                fn () => FinancialDocumentPdf::quotation($this->quotation)->output(),
-                "{$this->quotation->quotation_number}.pdf"
-            )->withMime('application/pdf'),
+                fn () => $document->output(),
+                $document->filename()
+            )->withMime($document->mime()),
         ];
     }
 }

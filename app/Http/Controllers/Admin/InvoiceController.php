@@ -106,7 +106,7 @@ class InvoiceController extends Controller
 
     public function download(Invoice $invoice)
     {
-        return FinancialDocumentPdf::invoice($invoice)->download("{$invoice->invoice_number}.pdf");
+        return FinancialDocumentPdf::invoice($invoice)->download();
     }
 
     private function nextNumber(): string

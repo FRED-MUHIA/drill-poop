@@ -33,11 +33,13 @@ class InvoiceMail extends Mailable
 
     public function attachments(): array
     {
+        $document = FinancialDocumentPdf::invoice($this->invoice);
+
         return [
             Attachment::fromData(
-                fn () => FinancialDocumentPdf::invoice($this->invoice)->output(),
-                "{$this->invoice->invoice_number}.pdf"
-            )->withMime('application/pdf'),
+                fn () => $document->output(),
+                $document->filename()
+            )->withMime($document->mime()),
         ];
     }
 }

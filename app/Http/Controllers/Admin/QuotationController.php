@@ -124,7 +124,7 @@ class QuotationController extends Controller
 
     public function download(Quotation $quotation)
     {
-        return FinancialDocumentPdf::quotation($quotation)->download("{$quotation->quotation_number}.pdf");
+        return FinancialDocumentPdf::quotation($quotation)->download();
     }
 
     public function edit(Quotation $quotation): View

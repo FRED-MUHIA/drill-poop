@@ -98,7 +98,7 @@ class ReceiptController extends Controller
 
     public function download(Receipt $receipt)
     {
-        return FinancialDocumentPdf::receipt($receipt)->download("{$receipt->receipt_number}.pdf");
+        return FinancialDocumentPdf::receipt($receipt)->download();
     }
 
     private function nextNumber(): string

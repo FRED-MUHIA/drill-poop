@@ -33,11 +33,13 @@ class ReceiptMail extends Mailable
 
     public function attachments(): array
     {
+        $document = FinancialDocumentPdf::receipt($this->receipt);
+
         return [
             Attachment::fromData(
-                fn () => FinancialDocumentPdf::receipt($this->receipt)->output(),
-                "{$this->receipt->receipt_number}.pdf"
-            )->withMime('application/pdf'),
+                fn () => $document->output(),
+                $document->filename()
+            )->withMime($document->mime()),
         ];
     }
 }
