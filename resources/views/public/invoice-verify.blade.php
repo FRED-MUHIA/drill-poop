@@ -52,6 +52,17 @@
         .verify-badge { margin-top: 12px; text-align: center; font-size: 9px; color: #159697; }
         .share-header { text-align: center; margin-bottom: 20px; font-size: 12px; color: #6b7d8c; }
         .share-header strong { color: #15549b; }
+        @media (max-width: 620px) {
+            body { padding: 10px; }
+            .print-shell { padding: 30px 22px; }
+            .doc-head { flex-direction: column; align-items: flex-start; gap: 18px; }
+            .doc-brand, .doc-title { width: 100%; }
+            .doc-logo { width: min(190px, 72vw); max-height: 64px; }
+            .doc-title { text-align: left; }
+            .doc-title h1 { font-size: 22px; letter-spacing: 3px; line-height: 1.15; overflow-wrap: anywhere; }
+            .doc-title strong { display: block; margin-top: 8px; }
+            .meta { flex-direction: column; gap: 24px; }
+        }
     </style>
 </head>
 <body>
