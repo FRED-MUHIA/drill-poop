@@ -58,7 +58,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('products', AdminProductController::class)->except('show');
         Route::post('/invoices/{invoice}/send', [AdminInvoiceController::class, 'send'])->name('invoices.send');
         Route::get('/invoices/{invoice}/download', [AdminInvoiceController::class, 'download'])->name('invoices.download');
-        Route::resource('invoices', AdminInvoiceController::class)->only(['index', 'create', 'store', 'show']);
+        Route::resource('invoices', AdminInvoiceController::class)->only(['index', 'create', 'store', 'show', 'edit', 'update']);
         Route::post('/quotations/{quotation}/send', [AdminQuotationController::class, 'send'])->name('quotations.send');
         Route::get('/quotations/{quotation}/download', [AdminQuotationController::class, 'download'])->name('quotations.download');
         Route::resource('quotations', AdminQuotationController::class);

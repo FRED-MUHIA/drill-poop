@@ -36,21 +36,7 @@ class InvoiceController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
-        $data = $request->validate([
-            'customer_id' => ['nullable', 'integer', 'exists:customers,id'],
-            'customer_name' => ['required', 'string', 'max:160'],
-            'customer_email' => ['nullable', 'email', 'max:160'],
-            'customer_phone' => ['nullable', 'string', 'max:50'],
-            'customer_address' => ['nullable', 'string', 'max:500'],
-            'issue_date' => ['required', 'date'],
-            'due_date' => ['nullable', 'date', 'after_or_equal:issue_date'],
-            'tax_rate' => ['required', 'numeric', 'between:0,100'],
-            'notes' => ['nullable', 'string', 'max:2000'],
-            'items' => ['required', 'array', 'min:1'],
-            'items.*.description' => ['required', 'string', 'max:255'],
-            'items.*.quantity' => ['required', 'numeric', 'gt:0'],
-            'items.*.unit_price' => ['required', 'numeric', 'min:0'],
-        ]);
+        $data = $request->validate($this->rules());
 
         $invoice = DB::transaction(function () use ($data, $request) {
             $items = collect($data['items'])->map(function ($item) {
@@ -85,6 +71,47 @@ class InvoiceController extends Controller
         return view('admin.invoices.show', compact('invoice'));
     }
 
+    public function edit(Invoice $invoice): View
+    {
+        $invoice->load('items')->loadSum('receipts', 'amount');
+
+        return view('admin.invoices.edit', [
+            'invoice' => $invoice,
+            'customers' => Schema::hasTable('customers') ? Customer::orderBy('name')->get() : collect(),
+        ]);
+    }
+
+    public function update(Request $request, Invoice $invoice): RedirectResponse
+    {
+        $data = $request->validate($this->rules([
+            'status' => ['required', 'string', 'in:unpaid,partial,paid,overdue'],
+        ]));
+
+        DB::transaction(function () use ($data, $invoice) {
+            $items = collect($data['items'])->map(function ($item) {
+                $item['total'] = round((float) $item['quantity'] * (float) $item['unit_price'], 2);
+
+                return $item;
+            });
+            $subtotal = round($items->sum('total'), 2);
+            $taxAmount = round($subtotal * ((float) $data['tax_rate'] / 100), 2);
+            $total = $subtotal + $taxAmount;
+
+            $invoice->update([
+                ...collect($data)->except('items')->all(),
+                'status' => $this->statusAfterUpdate($invoice, $total, $data['status']),
+                'subtotal' => $subtotal,
+                'tax_amount' => $taxAmount,
+                'total' => $total,
+            ]);
+            $invoice->items()->delete();
+            $invoice->items()->createMany($items->all());
+        });
+
+        return redirect()->route('admin.invoices.show', $invoice)
+            ->with('success', 'Invoice updated.');
+    }
+
     public function send(Request $request, Invoice $invoice): RedirectResponse
     {
         $data = $request->validate([
@@ -114,5 +141,40 @@ class InvoiceController extends Controller
         $sequence = (Invoice::max('id') ?? 0) + 1;
 
         return 'INV-'.now()->format('Y').'-'.str_pad((string) $sequence, 5, '0', STR_PAD_LEFT);
+    }
+
+    private function rules(array $extra = []): array
+    {
+        return [
+            'customer_id' => ['nullable', 'integer', 'exists:customers,id'],
+            'customer_name' => ['required', 'string', 'max:160'],
+            'customer_email' => ['nullable', 'email', 'max:160'],
+            'customer_phone' => ['nullable', 'string', 'max:50'],
+            'customer_address' => ['nullable', 'string', 'max:500'],
+            'issue_date' => ['required', 'date'],
+            'due_date' => ['nullable', 'date', 'after_or_equal:issue_date'],
+            'tax_rate' => ['required', 'numeric', 'between:0,100'],
+            'notes' => ['nullable', 'string', 'max:2000'],
+            'items' => ['required', 'array', 'min:1'],
+            'items.*.description' => ['required', 'string', 'max:255'],
+            'items.*.quantity' => ['required', 'numeric', 'gt:0'],
+            'items.*.unit_price' => ['required', 'numeric', 'min:0'],
+            ...$extra,
+        ];
+    }
+
+    private function statusAfterUpdate(Invoice $invoice, float $total, string $requestedStatus): string
+    {
+        $paidAmount = (float) $invoice->receipts()->sum('amount');
+
+        if ($paidAmount >= $total - 0.001) {
+            return 'paid';
+        }
+
+        if ($paidAmount > 0) {
+            return 'partial';
+        }
+
+        return $requestedStatus === 'paid' || $requestedStatus === 'partial' ? 'unpaid' : $requestedStatus;
     }
 }

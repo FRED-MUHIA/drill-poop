@@ -96,6 +96,59 @@ class AdminDashboardTest extends TestCase
             ->assertSee('0797 339764');
     }
 
+    public function test_admin_can_edit_and_update_an_invoice(): void
+    {
+        $admin = User::factory()->create(['is_admin' => true]);
+
+        $this->actingAs($admin)->post('/admin/invoices', [
+            'customer_name' => 'Original Customer',
+            'customer_email' => 'original@example.com',
+            'issue_date' => now()->toDateString(),
+            'due_date' => now()->addDays(14)->toDateString(),
+            'tax_rate' => 0,
+            'items' => [
+                ['description' => 'Original labour', 'quantity' => 1, 'unit_price' => 100],
+            ],
+        ])->assertRedirect();
+
+        $invoice = Invoice::firstOrFail();
+
+        $this->get(route('admin.invoices.edit', $invoice))
+            ->assertOk()
+            ->assertSee('Original Customer')
+            ->assertSee('Original labour');
+
+        $this->put(route('admin.invoices.update', $invoice), [
+            'customer_name' => 'Updated Customer',
+            'customer_email' => 'updated@example.com',
+            'customer_phone' => '0700000000',
+            'customer_address' => 'Updated address',
+            'issue_date' => now()->toDateString(),
+            'due_date' => now()->addDays(21)->toDateString(),
+            'status' => 'overdue',
+            'tax_rate' => 10,
+            'notes' => 'Updated terms',
+            'items' => [
+                ['description' => 'Updated labour', 'quantity' => 2, 'unit_price' => 150],
+                ['description' => 'Updated materials', 'quantity' => 1, 'unit_price' => 25],
+            ],
+        ])->assertRedirect(route('admin.invoices.show', $invoice));
+
+        $invoice->refresh();
+
+        $this->assertSame('Updated Customer', $invoice->customer_name);
+        $this->assertSame('overdue', $invoice->status);
+        $this->assertEquals(325.00, (float) $invoice->subtotal);
+        $this->assertEquals(32.50, (float) $invoice->tax_amount);
+        $this->assertEquals(357.50, (float) $invoice->total);
+        $this->assertEquals(2, $invoice->items()->count());
+        $this->assertDatabaseHas('invoice_items', [
+            'invoice_id' => $invoice->id,
+            'description' => 'Updated materials',
+            'total' => 25.00,
+        ]);
+    }
+
     public function test_admin_can_email_invoices_quotations_and_receipts(): void
     {
         Mail::fake();

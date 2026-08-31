@@ -17,7 +17,7 @@
             <td><strong>KSH {{ number_format($invoice->total, 2) }}</strong></td>
             <td>KSH {{ number_format(max(0, $invoice->total - ($invoice->receipts_sum_amount ?? 0)), 2) }}</td>
             <td><span class="status {{ $invoice->status }}">{{ ucfirst($invoice->status) }}</span></td>
-            <td><a class="icon-action" href="{{ route('admin.invoices.show', $invoice) }}" aria-label="View invoice"><i class="fa-solid fa-arrow-right"></i></a></td>
+            <td><a class="icon-action" href="{{ route('admin.invoices.edit', $invoice) }}" aria-label="Edit invoice"><i class="fa-solid fa-pen-to-square"></i></a></td>
         </tr>@empty<tr><td colspan="7" class="empty-row">No invoices found.</td></tr>@endforelse
     </tbody></table></div>
     @if ($invoices->hasPages())<div class="admin-pagination">@if($invoices->onFirstPage())<span>Previous</span>@else<a href="{{ $invoices->previousPageUrl() }}">Previous</a>@endif <small>Page {{ $invoices->currentPage() }} of {{ $invoices->lastPage() }}</small> @if($invoices->hasMorePages())<a href="{{ $invoices->nextPageUrl() }}">Next</a>@else<span>Next</span>@endif</div>@endif

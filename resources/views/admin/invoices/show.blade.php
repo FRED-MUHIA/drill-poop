@@ -7,6 +7,7 @@
     <div><h2>{{ $invoice->invoice_number }}</h2><p>Created {{ $invoice->created_at->format('M d, Y \a\t g:i A') }}</p></div>
     <div class="heading-actions">
         @include('admin.financial-documents.email-form', ['action' => route('admin.invoices.send', $invoice), 'email' => $invoice->customer_email, 'label' => 'Email invoice'])
+        <a class="admin-secondary" href="{{ route('admin.invoices.edit', $invoice) }}"><i class="fa-solid fa-pen-to-square"></i> Edit</a>
         <a class="admin-secondary" href="{{ route('admin.invoices.download', $invoice) }}"><i class="fa-solid fa-file-pdf"></i> PDF</a>
         <button class="admin-secondary" type="button" onclick="window.print()"><i class="fa-solid fa-print"></i> Print</button>
         @if($invoice->balance > 0)<a class="admin-primary" href="{{ route('admin.receipts.create', ['invoice' => $invoice->id]) }}"><i class="fa-solid fa-receipt"></i> Record payment</a>@endif
