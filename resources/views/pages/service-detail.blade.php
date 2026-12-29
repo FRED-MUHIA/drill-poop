@@ -6,6 +6,7 @@
     $phoneLink = 'tel:' . preg_replace('/[^0-9+]/', '', $phone);
     $whatsappUrl = App\Models\ContentBlock::get('social_whatsapp_url', 'https://wa.me/254797339764');
     $serviceDescription = trim($service->description ?: $service->short_description);
+    $serviceIntro = \Illuminate\Support\Str::limit(trim($service->short_description ?: $service->description), 220);
     $included = [
         'A clear check of your site and requirements',
         'A written labour and materials quote before work starts',
@@ -44,17 +45,41 @@
     <section class="service-detail-hero">
         <div class="container">
             <div class="service-detail-banner">
-                <span class="service-detail-eyebrow">{{ strtoupper($serviceName) }} — NAIROBI & ACROSS KENYA</span>
-                <h1>{{ $serviceName }} in Kenya, Done Properly</h1>
-                <p>{{ $serviceDescription }}</p>
-                <div class="service-detail-actions">
-                    <a class="service-action-light" href="#service-pricing">Get a {{ $serviceName }} Quote</a>
-                    <a class="service-action-green" href="{{ $whatsappUrl }}" target="_blank" rel="noopener">WhatsApp Drillpop</a>
-                    <a class="service-action-light" href="{{ $phoneLink }}">Call {{ $phone }}</a>
+                <div class="service-detail-banner-copy">
+                    <span class="service-detail-eyebrow">{{ strtoupper($serviceName) }} — NAIROBI & ACROSS KENYA</span>
+                    <h1>{{ $serviceName }} in Kenya, Done Properly</h1>
+                    <p>{{ $serviceIntro }}</p>
+                    <div class="service-detail-actions">
+                        <a class="service-action-light" href="#service-pricing">Get a {{ $serviceName }} Quote</a>
+                        <a class="service-action-green" href="{{ $whatsappUrl }}" target="_blank" rel="noopener">WhatsApp Drillpop</a>
+                        <a class="service-action-light" href="{{ $phoneLink }}">Call {{ $phone }}</a>
+                    </div>
+                    <div class="service-detail-highlights" aria-label="Service highlights">
+                        <span>Nairobi and across Kenya</span>
+                        <span>Clear quote before work</span>
+                        <span>Tested handover</span>
+                    </div>
                 </div>
+                @if($service->image_src)
+                    <div class="service-detail-banner-image">
+                        <img src="{{ $service->image_src }}" alt="{{ $serviceName }} by Drillpop Solutions">
+                    </div>
+                @endif
             </div>
         </div>
     </section>
+
+    @if($serviceDescription !== $serviceIntro)
+        <section class="service-detail-intro-section">
+            <div class="container">
+                <div class="service-detail-intro-card">
+                    <span class="service-detail-tag">ABOUT THE SERVICE</span>
+                    <h2>What to expect from {{ $serviceName }}</h2>
+                    <p>{{ $serviceDescription }}</p>
+                </div>
+            </div>
+        </section>
+    @endif
 
     <section class="service-detail-section" id="service-pricing">
         <div class="container">
