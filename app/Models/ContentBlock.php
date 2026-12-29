@@ -54,6 +54,12 @@ class ContentBlock extends Model
             return asset(ltrim($path, '/'));
         }
 
+        // Content blocks can point to assets shipped directly in public/. Avoid
+        // booting Flysystem to check storage/app/public for those known files.
+        if (is_file(public_path($path))) {
+            return asset($path);
+        }
+
         if (! Storage::disk('public')->exists($path)) {
             return asset($path);
         }

@@ -51,6 +51,9 @@
                     <h2>{{ App\Models\ContentBlock::get('shop_catalog_subtitle', 'Shop our essentials') }}</h2>
                 </div>
                 <p>{{ App\Models\ContentBlock::get('shop_text') }}</p>
+                <button class="page-cart-trigger" id="cartTrigger" type="button" aria-label="{{ App\Models\ContentBlock::get('header_cart_title', 'Shopping cart') }}">
+                    <i class="fa-solid fa-bag-shopping"></i> Cart <span class="cart-count" id="cartCount">0</span>
+                </button>
             </div>
 
             <form class="shop-toolbar" method="GET" action="{{ route('shop') }}" data-reveal>

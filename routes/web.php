@@ -16,6 +16,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InvoiceDownloadController;
 use App\Http\Controllers\InvoiceVerifyController;
 use App\Http\Controllers\ShopController;
+use App\Http\Controllers\ServiceDetailController;
 use App\Models\Project;
 use App\Models\Service;
 use Illuminate\Support\Facades\Route;
@@ -38,6 +39,7 @@ Route::get('/about', fn () => view('pages.about', [
     'services' => Service::orderByDesc('is_featured')->orderBy('sort_order')->get(),
 ]))->name('about');
 Route::get('/services', fn () => view('pages.services', ['services' => Service::orderByDesc('is_featured')->orderBy('sort_order')->get()]))->name('services');
+Route::get('/services/{service:slug}', [ServiceDetailController::class, 'show'])->name('services.show');
 Route::get('/projects', fn () => view('pages.projects', ['projects' => Project::where('is_featured', true)->orderBy('sort_order')->get()]))->name('projects');
 Route::get('/booking', [BookingController::class, 'create'])->name('booking');
 Route::get('/contact', fn () => view('pages.contact'))->name('contact');

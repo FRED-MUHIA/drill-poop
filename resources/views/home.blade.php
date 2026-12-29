@@ -2,11 +2,11 @@
 
 @section('title', App\Models\ContentBlock::get('home_meta_title', 'Drillpop Solutions | Starlink, CCTV, Access Control & Network Installation'))
 @section('meta_description', App\Models\ContentBlock::get('home_meta_description', 'Book Drillpop Solutions for Starlink installation, CCTV, biometric access control, gate intercoms, TV mounting, internet extension, and network boosters.'))
-@section('meta_image', App\Models\ContentBlock::imageUrl('home_hero_slide_1_image', asset('images/projects/hero-starlink-coastal-installation.webp')))
+@section('meta_image', App\Models\ContentBlock::imageUrl('home_hero_slide_1_image', asset('images/projects/hillside-starlink-installation.webp')))
 
 @section('head')
     @php
-        $firstHeroImage = App\Models\ContentBlock::imageUrl('home_hero_slide_1_image', asset('images/projects/hero-starlink-coastal-installation.webp'));
+        $firstHeroImage = App\Models\ContentBlock::imageUrl('home_hero_slide_1_image', asset('images/projects/hillside-starlink-installation.webp'));
     @endphp
     <link rel="preload" as="image" href="{{ $firstHeroImage }}" fetchpriority="high">
 @endsection
@@ -18,7 +18,7 @@
             '@type' => 'LocalBusiness',
             'name' => App\Models\ContentBlock::get('site_name', 'Drillpop'),
             'url' => route('home'),
-            'image' => App\Models\ContentBlock::imageUrl('home_hero_slide_1_image', asset('images/projects/hero-starlink-coastal-installation.webp')),
+            'image' => App\Models\ContentBlock::imageUrl('home_hero_slide_1_image', asset('images/projects/hillside-starlink-installation.webp')),
             'logo' => App\Models\ContentBlock::imageUrl('logo_image', asset('images/drillpop-logo.svg')),
             'telephone' => App\Models\ContentBlock::get('site_phone', '0797 339764'),
             'email' => App\Models\ContentBlock::get('site_email', 'info@drillpop.co.ke'),
@@ -46,11 +46,11 @@
     $phone = App\Models\ContentBlock::get('site_phone', '0797 339764');
     $heroSlides = [
         [
-            'image' => App\Models\ContentBlock::imageUrl('home_hero_slide_1_image', asset('images/projects/hero-starlink-coastal-installation.webp')),
-            'alt' => App\Models\ContentBlock::get('home_hero_slide_1_alt', 'Starlink installed on a coastal rooftop'),
-            'label' => App\Models\ContentBlock::get('home_hero_kicker', 'Starlink Installation'),
-            'heading' => App\Models\ContentBlock::get('home_hero_title', 'Reliable Starlink Setup for Homes and Businesses'),
-            'description' => App\Models\ContentBlock::get('home_hero_text', 'Get professional Starlink mounting, open-sky positioning, cable routing, and connection setup from the Drillpop team.'),
+            'image' => App\Models\ContentBlock::imageUrl('home_hero_slide_1_image', asset('images/projects/hillside-starlink-installation.webp')),
+            'alt' => App\Models\ContentBlock::get('home_hero_slide_1_alt', 'Starlink installation completed on a Kenyan rooftop'),
+            'label' => App\Models\ContentBlock::get('home_hero_kicker', 'Drillpop installers · Nairobi & across Kenya'),
+            'heading' => App\Models\ContentBlock::get('home_hero_title', 'Starlink, CCTV, WiFi & Security Installation in Kenya'),
+            'description' => App\Models\ContentBlock::get('home_hero_text', 'One installation team for homes and businesses: clear quotations, neat finishing and a tested handover. Send your location and we’ll reply.'),
             'position' => 'center center',
             'origin' => 'center center',
         ],
@@ -121,7 +121,7 @@
             'name' => $s->name,
             'description' => $s->short_description,
             'image' => $s->image_src,
-            'url' => route('services') . '#service-' . $s->slug,
+            'url' => route('services.show', $s->slug),
         ])->values(),
         'projects' => $projects->map(fn ($p) => [
             'title' => $p->title,
@@ -137,14 +137,24 @@
             'rating' => $t->rating,
             'avatar' => $t->avatar_url,
         ])->values(),
+        'products' => $products->map(fn ($product) => [
+            'slug' => $product['slug'],
+            'name' => $product['name'],
+            'category' => $product['category'],
+            'price' => $product['price'],
+            'image' => $product['image'],
+            'url' => route('products.show', $product['slug']),
+        ])->values(),
         'heroSlides' => $heroSlides,
         'site' => [
             'phone' => $phone,
             'phoneUrl' => 'tel:' . preg_replace('/[^0-9+]/', '', $phone),
+            'whatsappUrl' => App\Models\ContentBlock::get('social_whatsapp_url', 'https://wa.me/254797339764'),
             'email' => App\Models\ContentBlock::get('site_email', 'info@drillpop.co.ke'),
             'serviceArea' => App\Models\ContentBlock::get('site_service_area', ''),
         ],
         'content' => $content->toArray(),
+        'sectionVisibility' => $sectionVisibility->toArray(),
         'old' => [
             'full_name' => old('full_name', ''),
             'email' => old('email', ''),

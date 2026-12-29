@@ -46,7 +46,7 @@
                         @endif
                         <h3>{{ $service->name }}</h3>
                         <p>{{ $service->short_description }}</p>
-                        <a href="{{ route('booking') }}">{{ App\Models\ContentBlock::get('nav_booking') }} <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="{{ route('services.show', $service->slug) }}">View service details <i class="fa-solid fa-arrow-right"></i></a>
                     </article>
                 @empty
                     <p>{{ App\Models\ContentBlock::get('services_empty_text', 'No services available yet.') }}</p>

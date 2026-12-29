@@ -1,19 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <script>
-        (() => {
-            try {
-                const storedTheme = localStorage.getItem('drillpop-theme');
-                document.documentElement.dataset.theme = storedTheme || 'light';
-            } catch {
-                document.documentElement.dataset.theme = 'light';
-            }
-        })();
-    </script>
     @php
         $seoTitle = html_entity_decode(trim($__env->yieldContent('title', config('app.name', 'Drillpop Solutions'))), ENT_QUOTES, 'UTF-8');
         $seoDescription = html_entity_decode(trim($__env->yieldContent('meta_description', 'Drillpop Solutions provides biometric access control, CCTV, intercom, TV mounting, internet extension, Starlink, and network booster installation services.')), ENT_QUOTES, 'UTF-8');
@@ -37,71 +27,33 @@
     <link rel="preconnect" href="https://images.unsplash.com">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer">
-    <link rel="stylesheet" href="{{ asset('css/site.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/site.css') }}?v={{ filemtime(public_path('css/site.css')) }}">
     @yield('head')
     @yield('structured_data')
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <header class="site-header">
-        <div class="header-top">
-            <div class="container header-top-inner">
-                <a class="brand header-brand" href="{{ route('home') }}" aria-label="{{ App\Models\ContentBlock::get('brand_name', 'Drillpop') }} home">
-                    @php($logo = App\Models\ContentBlock::get('logo_image'))
-                    @if($logo)
-                        <img src="{{ App\Models\ContentBlock::imageUrl('logo_image') }}" alt="{{ App\Models\ContentBlock::get('brand_name') }}">
-                    @else
-                        <span class="brand-worker brand-monogram">dp</span>
-                        <span>
-                            <strong>{{ App\Models\ContentBlock::get('brand_name') }}</strong>
-                            <small>{{ App\Models\ContentBlock::get('brand_subtitle') }}</small>
-                        </span>
-                    @endif
-                </a>
-                <div class="header-contact">
-                    <a class="contact-item" href="mailto:{{ App\Models\ContentBlock::get('site_email') }}">
-                        <i class="fa-solid fa-envelope-open-text"></i>
-                        <span><small>{{ App\Models\ContentBlock::get('header_email_label') }}:</small>{{ App\Models\ContentBlock::get('site_email') }}</span>
-                    </a>
-                    <span class="contact-divider"></span>
-                    <a class="contact-item" href="tel:{{ preg_replace('/[^0-9+]/', '', App\Models\ContentBlock::get('site_phone')) }}">
-                        <i class="fa-solid fa-phone-volume"></i>
-                        <span><small>{{ App\Models\ContentBlock::get('header_phone_label') }}:</small>{{ App\Models\ContentBlock::get('site_phone') }}</span>
-                    </a>
-                </div>
+    @php($serviceMenuItems = App\Support\ServiceMenuLinks::all())
+    <header class="site-header home-site-header">
+        <div class="container home-header-inner">
+            <a class="brand header-brand" href="{{ route('home') }}" aria-label="{{ App\Models\ContentBlock::get('brand_name', 'Drillpop') }} home">
+                <span class="brand-worker brand-monogram" aria-hidden="true">dp</span>
+                <span><strong>{{ App\Models\ContentBlock::get('brand_name', 'DRILLPOP') }}</strong></span>
+            </a>
+            <nav class="menu-links home-menu-links" id="menuLinks" aria-label="Main navigation" aria-hidden="false">
+                <a class="{{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">{{ App\Models\ContentBlock::get('nav_home', 'Home') }}</a>
+                @foreach($serviceMenuItems as $serviceMenuItem)
+                    <a class="{{ $serviceMenuItem['active'] ? 'active' : '' }}" href="{{ $serviceMenuItem['url'] }}">{{ $serviceMenuItem['label'] }}</a>
+                @endforeach
+            </nav>
+            <div class="home-header-actions">
+                <a class="home-header-phone" href="tel:{{ preg_replace('/[^0-9+]/', '', App\Models\ContentBlock::get('site_phone', '0797 339764')) }}"><i class="fa-solid fa-phone"></i><span>{{ App\Models\ContentBlock::get('site_phone', '0797 339764') }}</span></a>
+                <a class="home-whatsapp" href="{{ App\Models\ContentBlock::get('social_whatsapp_url', 'https://wa.me/254797339764') }}" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                <a class="appointment-link" href="{{ route('booking') }}">{{ App\Models\ContentBlock::get('header_book_btn', 'Book or enquire') }} <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
             </div>
-        </div>
-
-        <div class="nav-wrap">
-            <div class="container nav-inner">
-                <nav class="menu-links" id="menuLinks" aria-label="Main navigation" aria-hidden="false">
-                    <a class="{{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">{{ App\Models\ContentBlock::get('nav_home') }}</a>
-                    <a class="{{ request()->routeIs('about') ? 'active' : '' }}" href="{{ route('about') }}">{{ App\Models\ContentBlock::get('nav_about') }}</a>
-                    <a class="{{ request()->routeIs('services') ? 'active' : '' }}" href="{{ route('services') }}">{{ App\Models\ContentBlock::get('nav_services') }}</a>
-                    <a class="{{ request()->routeIs('shop', 'products.*') ? 'active' : '' }}" href="{{ route('shop') }}">{{ App\Models\ContentBlock::get('nav_shop') }}</a>
-                    <a class="{{ request()->routeIs('projects') ? 'active' : '' }}" href="{{ route('projects') }}">{{ App\Models\ContentBlock::get('nav_projects') }}</a>
-                    <a class="{{ request()->routeIs('booking') ? 'active' : '' }}" href="{{ route('booking') }}">{{ App\Models\ContentBlock::get('nav_booking') }}</a>
-                    <a class="{{ request()->routeIs('contact') ? 'active' : '' }}" href="{{ route('contact') }}">{{ App\Models\ContentBlock::get('nav_contact') }}</a>
-                </nav>
-
-                <div class="nav-tools" aria-label="Quick tools">
-                    <a class="icon-link" href="{{ route('shop') }}" aria-label="{{ App\Models\ContentBlock::get('shop_search_placeholder', 'Search products') }}"><i class="fa-solid fa-magnifying-glass"></i></a>
-                    <button class="cart-trigger" id="cartTrigger" type="button" aria-label="{{ App\Models\ContentBlock::get('header_cart_title', 'Shopping cart') }}">
-                        <i class="fa-solid fa-bag-shopping"></i>
-                        <span class="cart-count" id="cartCount">0</span>
-                    </button>
-                    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
-                        <i class="fa-solid fa-moon"></i>
-                    </button>
-                </div>
-
-                <a class="appointment-link" href="{{ route('booking') }}">{{ App\Models\ContentBlock::get('header_book_btn') }}</a>
-                <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-controls="menuLinks" aria-expanded="false">
-                    <i class="fa-solid fa-bars"></i>
-                </button>
-            </div>
+            <button class="menu-toggle home-menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-controls="menuLinks" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
         </div>
     </header>
 

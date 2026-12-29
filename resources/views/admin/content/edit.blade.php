@@ -195,14 +195,16 @@ document.addEventListener('DOMContentLoaded', () => {
                                                 </details>
                                             </div>
                                         </div>
-                                        <label class="toggle-field compact-toggle" title="Show or hide this content">
+                                        <label class="toggle-field compact-toggle" title="{{ $block->builder_input === 'section' ? 'Show or hide this homepage section' : 'Show or hide this content' }}">
                                             <input type="hidden" name="blocks[{{ $block->id }}][is_active]" value="0">
                                             <input type="checkbox" name="blocks[{{ $block->id }}][is_active]" value="1" @checked($block->is_active)>
                                             <span></span>
                                         </label>
                                     </div>
 
-                                    @if($block->builder_is_media)
+                                    @if($block->builder_input === 'section')
+                                        <p class="builder-section-help">Turn this section on or off on the homepage.</p>
+                                    @elseif($block->builder_is_media)
                                         <div class="builder-media" data-media-block>
                                             <div class="builder-media-preview" data-media-preview>
                                                 <img src="{{ $block->builder_preview_url }}" alt="" {{ ! $block->builder_preview_url ? 'hidden' : '' }}>

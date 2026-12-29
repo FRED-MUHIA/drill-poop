@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\ContentBlock;
 use App\Models\Project;
+use App\Models\Product;
 use App\Models\Service;
 use App\Models\Testimonial;
 use Illuminate\Support\Collection;
@@ -18,6 +19,7 @@ class HomeController extends Controller
         $services = $this->services();
         $projects = $this->projects();
         $testimonials = $this->testimonials();
+        $products = $this->products();
 
         if (Schema::hasTable('content_blocks')) {
             $content = ContentBlock::where('page', 'home')
@@ -28,11 +30,16 @@ class HomeController extends Controller
                 ->map(fn ($block) => Str::of($block->key)->lower()->contains('image')
                     ? ContentBlock::imageUrl($block->key)
                     : $block->value);
+            $sectionVisibility = ContentBlock::where('page', 'home')
+                ->where('type', 'section')
+                ->get()
+                ->mapWithKeys(fn ($block) => [$block->key => $block->is_active]);
         } else {
             $content = collect();
+            $sectionVisibility = collect();
         }
 
-        return view('home', compact('services', 'projects', 'testimonials', 'content'));
+        return view('home', compact('services', 'projects', 'testimonials', 'products', 'content', 'sectionVisibility'));
     }
 
     private function services(): Collection
@@ -44,7 +51,7 @@ class HomeController extends Controller
         return Service::query()
             ->orderByDesc('is_featured')
             ->orderBy('sort_order')
-            ->take(7)
+            ->take(8)
             ->get();
     }
 
@@ -72,5 +79,20 @@ class HomeController extends Controller
             ->orderBy('sort_order')
             ->take(6)
             ->get();
+    }
+
+    private function products(): Collection
+    {
+        if (! Schema::hasTable('products')) {
+            return collect();
+        }
+
+        return Product::query()
+            ->where('is_active', true)
+            ->orderByDesc('is_featured')
+            ->orderBy('name')
+            ->take(3)
+            ->get()
+            ->map(fn (Product $product) => $product->toCatalogArray());
     }
 }

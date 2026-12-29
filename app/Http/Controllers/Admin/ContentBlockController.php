@@ -27,6 +27,44 @@ class ContentBlockController extends Controller
         'home_article_tag',
         'home_article_date',
         'home_article_link',
+        'home_hero_btn_url',
+        'home_services_all_btn',
+        'home_services_all_url',
+        'home_about_image_2',
+        'home_form_name_plh',
+        'home_form_email_plh',
+        'home_form_phone_plh',
+        'home_form_address_plh',
+        'home_form_date_label',
+        'home_form_comments_plh',
+        'home_feature_3',
+        'home_feature_4',
+        'home_feature_cert_sub',
+        'home_clients_kicker',
+        'home_client_1',
+        'home_client_2',
+        'home_client_3',
+        'home_client_4',
+        'home_client_5',
+        'home_stat_1_number',
+        'home_stat_1_label',
+        'home_stat_2_number',
+        'home_stat_2_label',
+        'home_stat_3_number',
+        'home_stat_3_label',
+        'home_stat_4_number',
+        'home_stat_4_label',
+        'home_coupons_kicker',
+        'home_coupons_title',
+        'home_coupons_text',
+        'home_coupon_1_amount',
+        'home_coupon_1_off',
+        'home_coupon_1_title',
+        'home_coupon_1_tag',
+        'home_coupon_2_amount',
+        'home_coupon_2_off',
+        'home_coupon_2_title',
+        'home_coupon_2_tag',
     ];
 
     public function index(): View
@@ -113,6 +151,10 @@ class ContentBlockController extends Controller
 
     private function inputTypeFor(ContentBlock $block): string
     {
+        if ($block->type === 'section') {
+            return 'section';
+        }
+
         if ($this->isMediaBlock($block)) {
             return 'media';
         }
@@ -141,10 +183,17 @@ class ContentBlockController extends Controller
         $key = Str::of($block->key)->after($page.'_')->lower()->toString();
 
         $sections = [
+            'section' => 'Section Visibility',
             'hero' => 'Hero',
             'appointment' => 'Appointment Form',
+            'booking' => 'Appointment Form',
             'form' => 'Appointment Form',
             'about' => 'About',
+            'recent' => 'Recent Jobs',
+            'equipment' => 'Equipment',
+            'why' => 'Why Choose Us',
+            'trust' => 'Trust Highlights',
+            'testimonials' => 'Testimonials',
             'standard' => 'Standard',
             'feature' => 'Features',
             'services' => 'Services',

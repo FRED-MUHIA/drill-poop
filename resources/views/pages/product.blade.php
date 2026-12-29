@@ -50,6 +50,9 @@
                         data-product="{{ json_encode($cartProduct) }}">
                         <i class="fa-solid fa-bag-shopping"></i> {{ App\Models\ContentBlock::get('product_add_to_cart', 'Add to cart') }}
                     </button>
+                    <button class="page-cart-trigger" id="cartTrigger" type="button" aria-label="{{ App\Models\ContentBlock::get('header_cart_title', 'Shopping cart') }}">
+                        <i class="fa-solid fa-bag-shopping"></i> Cart <span class="cart-count" id="cartCount">0</span>
+                    </button>
                 </div>
                 <p class="stock-note"><i class="fa-solid fa-circle-check"></i> {{ App\Models\ContentBlock::get('product_stock_prefix', 'In stock') }} — {{ $product['stock'] }} {{ App\Models\ContentBlock::get('product_stock_suffix', 'ready to dispatch') }}</p>
 
